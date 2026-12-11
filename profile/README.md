@@ -25,7 +25,10 @@ the roadmap.
 [![Get Started](https://img.shields.io/badge/🛠_Get_Started-Quickstart-f778ba?style=flat-square)](https://embeddedos-org.github.io/getting-started.html)
 [![Hardware Lab](https://img.shields.io/badge/🔬_Hardware_Lab-Boards-bc8cff?style=flat-square)](https://embeddedos-org.github.io/hardware-lab.html)
 [![License](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](https://opensource.org/licenses/MIT)
-
+[![501(c)(3) Nonprofit](https://img.shields.io/badge/501(c)(3)-EIN%2041--4821627-blue?style=flat-square)](https://apps.irs.gov/app/eos/)
+[![Website Status](https://img.shields.io/website?url=https%3A%2F%2Fembeddedos.org&style=flat-square&label=embeddedos.org)](https://embeddedos.org)
+[![Community Forum](https://img.shields.io/badge/Discourse-Community%20Forum-blueviolet?style=flat-square)](https://embeddedos.discourse.group)
+[![Docs](https://img.shields.io/badge/Docs-Mintlify-00b894?style=flat-square)](https://embedded-operating-systems-research-foundation.mintlify.site)
 <br>
 
 **13 Products** · **14 Books** · **60+ Apps** · **41 Product Profiles** · **52+ Platforms** · **300+ APIs**
