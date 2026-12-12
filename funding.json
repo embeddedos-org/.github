@@ -7,7 +7,7 @@
     "name": "EoS Foundation",
     "email": "grants@embeddedos.org",
     "phone": "+917567114807",
-    "description": "EoS Foundation is a 501(c)(3) public charity building free, open-source embedded systems infrastructure. Our flagship project, EoS, is a production-grade real-time operating system written in pure C11 under the MIT license. The kernel fits in 15.8 KB of flash and 26.0 KB of RAM on a Cortex-M4, yet supports 171 microcontroller families through our eBuild build system. We maintain 23 repositories totaling roughly 500,000 lines of code, including eBoot (a secure two-stage bootloader with AES and SHA-256/512), EoSim (a simulator covering 153 platforms), eCAD (hardware designs for 125 product lines), and 14 free technical books. Our team of 20-50 volunteer contributors operates with zero full-time employees and under $15,000 in annual revenue. We have a Linux Foundation partnership. EIN: 41-4821627.",
+    "description": "EoS Foundation is a 501(c)(3) public charity building free, open-source embedded systems software and hardware designs. Our flagship project, EoS, is an experimental real-time operating system written in pure C11 under the MIT license; the full library set measures 15.8 KB of flash and 26.0 KB of RAM on a Cortex-M4. The organisation registry lists 26 repositories, including eBoot (an experimental two-stage bootloader with Ed25519 image verification), EoSim (a simulator with 161 platform definitions; its native engine is experimental), and eCAD (125 catalogued hardware product designs, none manufactured), plus 14 free technical books. Our team of 20-50 volunteer contributors operates with zero full-time employees and under $15,000 in annual revenue. EIN: 41-4821627.",
     "webpageUrl": {
       "url": "https://embeddedos.org"
     }
@@ -16,7 +16,7 @@
     {
       "guid": "eos-rtos",
       "name": "EoS - Embedded Operating System",
-      "description": "A production-grade, formally verifiable real-time operating system in pure C11. EoS provides a minimal, secure kernel (15.8 KB flash, 26.0 KB RAM on Cortex-M4) with preemptive multitasking, inter-process communication, and memory protection. The project includes eBuild (a build system supporting 171 MCU families and 84 board descriptors), eBoot (a secure two-stage bootloader implementing AES-128/256, SHA-256/512, with RSA and ECC signature verification in development), EoSim (a cross-platform simulator for 153 target platforms), and eCAD (open hardware designs for 125 product lines including 15 development boards and 4 health monitoring devices at design stage). All software is MIT-licensed.",
+      "description": "An experimental real-time operating system in pure C11. EoS provides a kernel with tasks, synchronization primitives, inter-process communication, multicore support and a heap; the full library set measures 15.8 KB flash and 26.0 KB RAM on Cortex-M4. Kernel ports exist for Arm Cortex-M and Xtensa LX6 / ESP32 and run under QEMU in CI; the only board with recorded on-hardware runs is the ESP32 DevKit. The project includes eBuild (a build tool for embedded projects), eBoot (an experimental two-stage bootloader with Ed25519 image verification and AES-256-GCM decryption of updates), EoSim (a simulator with 161 platform definitions; its native engine is experimental), and eCAD (125 catalogued hardware product designs and 21 EoS development board designs, none manufactured or bench-tested). All software is MIT-licensed.",
       "webpageUrl": {
         "url": "https://embeddedos.org"
       },
@@ -59,7 +59,7 @@
         "guid": "annual-sustainer",
         "status": "active",
         "name": "Annual Sustainability Grant",
-        "description": "Fund one full-time kernel engineer and security auditor for 12 months to complete RSA/ECC signature verification in eBoot, begin formal verification of the kernel memory safety properties, and maintain the 23-repository codebase.",
+        "description": "Fund one full-time kernel engineer and security auditor for 12 months to replace the RSA/ECC signature stubs in EoS, begin formal verification of the kernel memory safety properties, and maintain the 26-repository codebase.",
         "amount": 100000,
         "currency": "USD",
         "frequency": "yearly",

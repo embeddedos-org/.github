@@ -40,7 +40,7 @@ def main():
     all_ok = unit_ok and func_ok and perf_ok and sim_ok
     if all_ok:
         print("\n==============================================================")
-        print("ALL TESTS PASSED SUCCESSFULLY! 100% COVERAGE ACHIEVED.")
+        print("All test suites passed.")
         print("==============================================================")
         sys.exit(0)
     else:

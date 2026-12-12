@@ -43,7 +43,7 @@
     {"name": "eNet", "visibility": "public", "lifecycle": "active", "category": "platform", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
     {"name": "eOffice", "visibility": "public", "lifecycle": "active", "category": "applications", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
     {"name": "eSec", "visibility": "public", "lifecycle": "partial", "category": "platform", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
-    {"name": "eVera", "visibility": "private", "lifecycle": "active", "category": "applications", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
+    {"name": "eVera", "visibility": "public", "lifecycle": "active", "category": "applications", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
     {"name": "ebuild", "visibility": "public", "lifecycle": "active", "category": "tooling", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
     {"name": "embeddedos-org", "visibility": "public", "lifecycle": "active", "category": "organization", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
     {"name": "embeddedos-org.github.io", "visibility": "public", "lifecycle": "active", "category": "documentation", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
@@ -52,6 +52,6 @@
     {"name": "eos-aero", "visibility": "public", "lifecycle": "active", "category": "hardware", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
     {"name": "eos-health", "visibility": "public", "lifecycle": "active", "category": "hardware", "default_branch": "main", "documentation_source": "README.md", "project_v2": null},
     {"name": "eosllm", "visibility": "public", "lifecycle": "active", "category": "platform", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
-    {"name": "www.embeddedos.org", "visibility": "public", "lifecycle": "active", "category": "documentation", "default_branch": "master", "documentation_source": "README.md", "project_v2": null}
+    {"name": "www.embeddedos.org", "visibility": "private", "lifecycle": "active", "category": "documentation", "default_branch": "master", "documentation_source": "README.md", "project_v2": null}
   ]
 }

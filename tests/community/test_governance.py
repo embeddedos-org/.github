@@ -53,7 +53,7 @@ class GovernanceConfigurationTest(unittest.TestCase):
         entries = {entry["name"]: entry for entry in self.registry["repositories"]}
         private = {name for name, entry in entries.items() if entry["visibility"] == "private"}
         main = {name for name, entry in entries.items() if entry["default_branch"] == "main"}
-        self.assertEqual(private, {"eVera", "embeddedos-stack"})
+        self.assertEqual(private, {"embeddedos-stack", "www.embeddedos.org"})
         self.assertEqual(main, {"eos-health"})
 
     def test_trusted_bot_allowlist_is_exact(self):
