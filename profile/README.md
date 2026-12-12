@@ -74,7 +74,7 @@ together. Each one is versioned and released on its own.
 | --- | --- |
 | [**EoSim**](https://github.com/embeddedos-org/EoSim) | Simulation and emulation for embedded targets, with a native engine plus QEMU and Renode targets. |
 | [**EoStudio**](https://github.com/embeddedos-org/EoStudio) | Design IDE with visual editors and code generation. |
-| [**eCAD-Hardware-Products**](https://github.com/embeddedos-org/eCAD-Hardware-Products) | Hardware design data: board designs, datasheets, bills of materials and validation tooling. Maturity varies by design; check each design's own README. |
+| [**ePhysicalAI-PCB-Hardware-Designs**](https://github.com/embeddedos-org/ePhysicalAI-PCB-Hardware-Designs) | Hardware design data: board designs, datasheets, bills of materials and validation tooling. Maturity varies by design; check each design's own README. |
 
 ### Org repositories *(not part of the canonical 13)*
 

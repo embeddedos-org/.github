@@ -39,7 +39,7 @@ class GovernanceConfigurationTest(unittest.TestCase):
     def test_registry_has_exact_authoritative_repositories(self):
         expected = {
             ".github", "EoSim", "EoStudio", "eAI", "eApps", "eBoot", "eBrowser",
-            "eCAD-Hardware-Products", "eDB", "eFirmware", "eFlow", "eIPC", "eNI",
+            "ePhysicalAI-PCB-Hardware-Designs", "eDB", "eFirmware", "eFlow", "eIPC", "eNI",
             "eNet", "eOffice", "eSec", "eVera", "ebuild", "embeddedos-org",
             "embeddedos-org.github.io", "embeddedos-stack", "eos", "eos-aero",
             "eos-health", "eosllm", "www.embeddedos.org",

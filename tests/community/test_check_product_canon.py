@@ -63,3 +63,22 @@ def test_symlink_in_excluded_folder_pointing_outside_is_skipped(tmp_path):
     proc = _run(repo)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert "Scanning 1 file(s)" in proc.stdout
+
+
+def test_renamed_hardware_repo_name_is_flagged_outside_changelog(tmp_path):
+    repo = _make_repo(tmp_path / "work")
+    (repo / "docs" / "roster.md").write_text(
+        "See eCAD-Hardware-Products for board designs.\n", encoding="utf-8")
+    (repo / "CHANGELOG.md").write_text(
+        "- Renamed eCAD-Hardware-Products to ePhysicalAI-PCB-Hardware-Designs.\n",
+        encoding="utf-8")
+    proc = _run(repo)
+    assert proc.returncode == 1, proc.stdout
+    assert "Scanning 1 file(s)" in proc.stdout
+    assert "docs/roster.md:1" in proc.stdout.replace("\\", "/")
+    assert "renamed -> ePhysicalAI-PCB-Hardware-Designs" in proc.stdout
+
+    (repo / "docs" / "roster.md").write_text(
+        "See ePhysicalAI-PCB-Hardware-Designs for board designs.\n", encoding="utf-8")
+    proc = _run(repo)
+    assert proc.returncode == 0, proc.stdout

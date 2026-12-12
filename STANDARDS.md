@@ -79,7 +79,7 @@ A repo's README declares which frameworks it claims to support.
 
 - **Licensing**
   - All source code: [MIT License](https://opensource.org/licenses/MIT) unless a
-    repo's `LICENSE` declares otherwise (`eCAD-Hardware-Products` is
+    repo's `LICENSE` declares otherwise (`ePhysicalAI-PCB-Hardware-Designs` is
     proprietary for the hardware schematics).
   - All documentation/books: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

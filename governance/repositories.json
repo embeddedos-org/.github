@@ -34,7 +34,7 @@
     {"name": "eApps", "visibility": "public", "lifecycle": "active", "category": "applications", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
     {"name": "eBoot", "visibility": "public", "lifecycle": "active", "category": "platform", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
     {"name": "eBrowser", "visibility": "public", "lifecycle": "active", "category": "applications", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
-    {"name": "eCAD-Hardware-Products", "visibility": "public", "lifecycle": "active", "category": "hardware", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
+    {"name": "ePhysicalAI-PCB-Hardware-Designs", "visibility": "public", "lifecycle": "active", "category": "hardware", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
     {"name": "eDB", "visibility": "public", "lifecycle": "active", "category": "applications", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
     {"name": "eFirmware", "visibility": "public", "lifecycle": "active", "category": "platform", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},
     {"name": "eFlow", "visibility": "public", "lifecycle": "planned", "category": "platform", "default_branch": "master", "documentation_source": "README.md", "project_v2": null},

@@ -123,7 +123,7 @@ measured from the live trees on the census date.
 | eApps | 32,652 | |
 | eBrowser | 18,246 | |
 | eOffice | 27,999 | |
-| eCAD-Hardware-Products | 327,085 | largest pair (board catalogue docs) |
+| ePhysicalAI-PCB-Hardware-Designs | 327,085 | largest pair (board catalogue docs) |
 | eFirmware | 18,562 | |
 | eos-aero | 14,548 | |
 | embeddedos-stack | 63,222 | private; pair carries no credential material |
