@@ -4,15 +4,13 @@
 
 <img src="https://raw.githubusercontent.com/embeddedos-org/eos/master/docs/book/cover.png" width="180" alt="EmbeddedOS">
 
-# 🚀 EmbeddedOS
+# EmbeddedOS
 
-### *The Operating System for Every Device — from microcontrollers to spacecraft.*
+### An open-source, modular embedded operating system and the tools around it
 
-A modular, multi-platform embedded OS with on-device AI inference, secure IPC,
-A/B-slot bootloader, browser engine, multi-model database, office suite, mobile
-apps, simulation, and full developer tooling. **Production today:** ARM Cortex-M
-kernel + Linux host backend + STM32F407 BSP. More backends and architectures on
-the roadmap.
+A C11 RTOS kernel and hardware abstraction layer, a bootloader, secure IPC,
+on-device AI, a simulator, build tooling, hardware designs, and a set of
+applications, each in its own independently versioned repository.
 
 <br>
 
@@ -26,74 +24,80 @@ the roadmap.
 [![Hardware Lab](https://img.shields.io/badge/🔬_Hardware_Lab-Boards-bc8cff?style=flat-square)](https://embeddedos-org.github.io/hardware-lab.html)
 [![License](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](https://opensource.org/licenses/MIT)
 
-<br>
-
-**13 Products** · **14 Books** · **60+ Apps** · **41 Product Profiles** · **52+ Platforms** · **300+ APIs**
-
 </div>
 
 ---
 
-## 🧭 What we ship
+## Status
 
-EmbeddedOS is **13 small, independently-versioned product repositories** that
-compose into one coherent stack. Each product is independently useful and
-independently released.
+EmbeddedOS is an **experimental, research-stage** project. The `eos` kernel
+builds and passes its unit tests on Linux hosts, cross-compiles for Arm
+Cortex-M and Cortex-R, and runs under QEMU in CI on Cortex-M3, Cortex-M33 and
+ESP32 (Xtensa LX6). The only board with a recorded on-hardware run is an ESP32
+DevKit; no other board has been observed to boot. Board and product profiles
+are configuration descriptors, not validated ports. Every repository states its
+own maturity in its README; check it before you depend on a component.
 
-### 🔵 Core Platform
+## What we ship
 
-| | Repo | One-liner |
-| --- | --- | --- |
-| ⚙️ | [**eos**](https://github.com/embeddedos-org/eos) | RTOS kernel, HAL (33 interfaces), multicore SMP/AMP, services, GDB stub, loadable drivers. |
-| 🔐 | [**eBoot**](https://github.com/embeddedos-org/eBoot) | A/B embedded bootloader with RFC 8032 Ed25519, staged boot, recovery. STM32F4 production reference. |
-| 📡 | [**eIPC**](https://github.com/embeddedos-org/eIPC) | Secure IPC framework — Go + C SDKs, HMAC-SHA256, replay protection, TCP / Unix / SHM transports. |
-| 🛠 | [**ebuild**](https://github.com/embeddedos-org/ebuild) | Unified build system — SDK generator (14 targets), hardware analyzer, 18 CLI commands. |
+EmbeddedOS is **13 canonical product repositories** that are meant to work
+together. Each one is versioned and released on its own.
 
-### 🟣 AI &amp; Neural
+### Core platform
 
-| | Repo | One-liner |
-| --- | --- | --- |
-| 🧠 | [**eAI**](https://github.com/embeddedos-org/eAI) | On-device AI / LLM inference — 12 curated models, agent loop, LoRA fine-tuning, federated learning. |
-| 🧬 | [**eNI**](https://github.com/embeddedos-org/eNI) | Neural-interface adapter — Neuralink (1024 ch / 30 kHz), EEG, DSP, intent decoder, safety interlocks. |
+| Repo | What it is |
+| --- | --- |
+| [**eos**](https://github.com/embeddedos-org/eos) | RTOS kernel, hardware abstraction layer, driver framework, networking, power and runtime services, in C11. |
+| [**eBoot**](https://github.com/embeddedos-org/eBoot) | Two-stage verified bootloader in C11 with Ed25519 image signatures, A/B slots, anti-rollback and recovery. |
+| [**eIPC**](https://github.com/embeddedos-org/eIPC) | Inter-process communication library in Go with a C SDK: HMAC-SHA256 frame signing, replay protection and capability checks over TCP/TLS and Unix-socket transports. |
+| [**ebuild**](https://github.com/embeddedos-org/ebuild) | Build orchestration, SDK generation and image workflows. |
 
-### 🟢 Apps &amp; Services
+### AI and neural interfaces
 
-| | Repo | One-liner |
-| --- | --- | --- |
-| 📱 | [**eApps**](https://github.com/embeddedos-org/eApps) | Unified app store — 60+ apps across desktop, mobile, web, browser-extensions, CLI, enterprise. |
-| 🗄 | [**eDB**](https://github.com/embeddedos-org/eDB) | Multi-model database — SQL + Document + Key-Value, REST API, AES-256, eBot AI queries. |
-| 🌐 | [**eBrowser**](https://github.com/embeddedos-org/eBrowser) | Embedded web browser engine — HTML5 / CSS, modular rendering / network / input layers. |
-| 📄 | [**eOffice**](https://github.com/embeddedos-org/eOffice) | Office suite — eDocs, eSheets, eSlides, eMail, eDrive, ePlanner, eNotes, eConnect, eForms, eSway. |
+| Repo | What it is |
+| --- | --- |
+| [**eAI**](https://github.com/embeddedos-org/eAI) | On-device AI layer in C11: a model runtime, a CPU tensor backend with optional accelerator hooks, and agent runtimes. |
+| [**eNI**](https://github.com/embeddedos-org/eNI) | Neural-interface adapter for biosignal acquisition, signal processing and intent decoding. |
 
-### 🟠 Tools &amp; Hardware
+### Applications and services
 
-| | Repo | One-liner |
-| --- | --- | --- |
-| 🔬 | [**EoSim**](https://github.com/embeddedos-org/EoSim) | Multi-architecture simulator — 52+ platforms, 12 architectures, native + QEMU + Renode + HIL. |
-| 🎨 | [**EoStudio**](https://github.com/embeddedos-org/EoStudio) | Visual design IDE — 12 editors (3D, CAD, UI, game, hardware), 30+ code generators, LLM-assisted. |
-| 🔩 | [**eCAD-Hardware-Products**](https://github.com/embeddedos-org/eCAD-Hardware-Products) | Hardware designs — KiCad PCBs, EE docs, board datasheets for reference products. |
+| Repo | What it is |
+| --- | --- |
+| [**eApps**](https://github.com/embeddedos-org/eApps) | Application catalog: desktop, mobile, web, browser-extension, CLI and enterprise apps. |
+| [**eDB**](https://github.com/embeddedos-org/eDB) | Multi-model data service (SQL, document, key-value) in Python on SQLite. |
+| [**eBrowser**](https://github.com/embeddedos-org/eBrowser) | Lightweight web browser engine for constrained devices. |
+| [**eOffice**](https://github.com/embeddedos-org/eOffice) | Office suite: documents, spreadsheets, slides, mail, notes and related apps. |
 
-### 🧰 Meta-repos *(not part of canon)*
+### Tools and hardware
 
-| | Repo | Role |
-| --- | --- | --- |
-| 🌐 | [**embeddedos-org.github.io**](https://github.com/embeddedos-org/embeddedos-org.github.io) | Source for [embeddedos-org.github.io](https://embeddedos-org.github.io) — docs, books, stacks, downloads. |
-| ⚙️ | [**.github**](https://github.com/embeddedos-org/.github) | Org-wide configuration: this profile, the default `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue/PR templates, canon validator. |
+| Repo | What it is |
+| --- | --- |
+| [**EoSim**](https://github.com/embeddedos-org/EoSim) | Simulation and emulation for embedded targets, with a native engine plus QEMU and Renode targets. |
+| [**EoStudio**](https://github.com/embeddedos-org/EoStudio) | Design IDE with visual editors and code generation. |
+| [**eCAD-Hardware-Products**](https://github.com/embeddedos-org/eCAD-Hardware-Products) | Hardware design data: board designs, datasheets, bills of materials and validation tooling. Maturity varies by design; check each design's own README. |
+
+### Org repositories *(not part of the canonical 13)*
+
+| Repo | Role |
+| --- | --- |
+| [**embeddedos-org.github.io**](https://github.com/embeddedos-org/embeddedos-org.github.io) | Source for [embeddedos-org.github.io](https://embeddedos-org.github.io): docs, books, stacks, downloads. |
+| [**.github**](https://github.com/embeddedos-org/.github) | Org-wide configuration: this profile, the default `CONTRIBUTING.md`, `SECURITY.md` and `CODE_OF_CONDUCT.md`, issue and PR templates, reusable CI workflows and governance tooling. |
+
+The full list of the organization's repositories is in
+[`governance/repositories.json`](https://github.com/embeddedos-org/.github/blob/master/governance/repositories.json).
 
 ---
 
-## ⚡ 60-second start
+## Quick start
 
 ```bash
-# Pick your path
-
-# 1) Simulator (no hardware needed): install the v3.0.2 release, list the platforms
+# 1) Simulator (no hardware needed): install EoSim v3.0.2 and list its platforms
 pip install "git+https://github.com/embeddedos-org/eosim.git@v3.0.2"
 eosim list
 #    then run a firmware image on one of them:
 #    eosim run stm32f4 --firmware <image> --timeout 30
 
-# 2) Build the kernel for one of 41 product profiles
+# 2) Build the eos kernel on a Linux host for one product profile
 git clone https://github.com/embeddedos-org/eos.git && cd eos
 cmake -B build -DEOS_PRODUCT=robot && cmake --build build
 ```
@@ -102,21 +106,29 @@ Full guide: [embeddedos-org.github.io/getting-started.html](https://embeddedos-o
 
 ---
 
-## 🧑‍💻 Contribute
+## Contribute
 
-Code contributions belong in the relevant downstream product repo (each ships
-its own `CONTRIBUTING.md`). Org-wide policy — the default `CONTRIBUTING.md`,
-`SECURITY.md`, `CODE_OF_CONDUCT.md`, and the issue/PR templates — lives in
+Code contributions belong in the product repository that owns the change; each
+one ships its own `CONTRIBUTING.md`. Org-wide policy (the default
+`CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and the issue and PR
+templates) lives in
 [`embeddedos-org/.github`](https://github.com/embeddedos-org/.github).
+Report vulnerabilities privately, as described in the
+[security policy](https://github.com/embeddedos-org/.github/blob/master/SECURITY.md).
 
-Standards we follow: **MIT** · **Conventional Commits** · **Contributor Covenant 2.1** · **WCAG 2.1** · **SBOM (SPDX, CycloneDX)** · ISO/IEC 27001 · IEC 61508 · ISO 26262 · DO-178C · FIPS 140-3.
+Conventions we follow: **Conventional Commits** · **Semantic Versioning** ·
+**Contributor Covenant 2.1**. Reusable SBOM generation (SPDX and CycloneDX) is
+available to every repository. Other standards are listed in
+[`STANDARDS.md`](https://github.com/embeddedos-org/.github/blob/master/STANDARDS.md)
+as targets; a repository claims one only when it links the evidence.
 
 ---
 
 <div align="center">
 
-[🌐 Website](https://embeddedos-org.github.io) · [📚 Books](https://embeddedos-org.github.io/books.html) · [🏭 Stacks](https://embeddedos-org.github.io/stacks/) · [🏪 Apps](https://embeddedos-org.github.io/eApps/) · [⭐ Star EoS](https://github.com/embeddedos-org/eos)
+[Website](https://embeddedos-org.github.io) · [Books](https://embeddedos-org.github.io/books.html) · [Stacks](https://embeddedos-org.github.io/stacks/) · [Apps](https://embeddedos-org.github.io/eApps/) · [eos on GitHub](https://github.com/embeddedos-org/eos)
 
-**MIT License** · Made with ❤️ by [Srikanth Patchava](https://github.com/embeddedos-org) &amp; Contributors
+Most repositories are **MIT-licensed**; each repository's `LICENSE` file is authoritative.
+Made by [Srikanth Patchava](https://github.com/embeddedos-org) &amp; Contributors
 
 </div>
