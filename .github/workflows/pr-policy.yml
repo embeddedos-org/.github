@@ -1,0 +1,27 @@
+name: PR policy
+
+# Pull-request metadata checks. Plain `pull_request`, not
+# `pull_request_target`: since 2026-12-02 GitHub blocks `pull_request_target`
+# by default in public repositories without an Actions event policy
+# allowlisting it, and blocked runs end in `startup_failure` with zero jobs
+# (embeddedos-org/.github#29). This policy needs no secrets or write token and
+# never runs PR code, so `pull_request` is sufficient.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  # Was linked-issue.yml. Here the reusable workflow is called from this
+  # repository, at the pull request's own commit.
+  policy:
+    concurrency:
+      group: linked-issue-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    uses: ./.github/workflows/linked-issue-policy.yml
+    with:
+      policy_ref: ${{ github.sha }}
