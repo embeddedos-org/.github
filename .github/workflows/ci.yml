@@ -4,6 +4,13 @@ name: CI — .github
 # governance/workflows.json limits each repository to a fixed set of workflow
 # files: add a job here instead of adding a new workflow file.
 #
+# Pull requests get CI/CD only after review. On a pull request only the
+# workflow guard runs until the pull request has an approving review from a
+# maintainer or a trusted review bot (see reusable-approval-gate.yml); the
+# approval itself (pull_request_review) then starts the CI/CD jobs, and later
+# pushes to an approved pull request run them again. A maintainer can start
+# them on any branch by hand with workflow_dispatch.
+#
 # Pushes run only on long-lived branches; a feature branch is checked through
 # its pull request. Before, a push to a branch with an open pull request ran
 # every check twice (once for `push`, once for `pull_request`).
@@ -11,21 +18,36 @@ on:
   push:
     branches: [master, main, develop]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # A review that is not an approval starts a run whose jobs all skip; give it
+  # its own group so it never cancels a CI run that is in progress.
+  group: ci-${{ github.event.pull_request.number || github.ref }}${{ github.event_name == 'pull_request_review' && github.event.review.state != 'approved' && format('-review-{0}', github.run_id) || '' }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
+  # CI/CD gate: 'true' for every non-pull-request event, and for a pull
+  # request with an approving review (scripts/check_pr_approval.py).
+  approval:
+    if: github.event_name != 'pull_request_review' || github.event.review.state == 'approved'
+    uses: ./.github/workflows/reusable-approval-gate.yml
+    with:
+      policy_ref: ${{ github.sha }}
+
   # Path filters for the jobs below. A workflow has one `paths:` list, so
   # per-job filters are computed here from the commit range instead.
   # Pushes with no usable `before` commit, and manual runs, select every job.
   changes:
     name: Detect changed paths
+    needs: approval
+    if: needs.approval.outputs.approved == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -45,7 +67,7 @@ jobs:
           set -euo pipefail
           all=false
           case "$EVENT" in
-            pull_request) range="HEAD^1..HEAD" ;;
+            pull_request|pull_request_review) range="HEAD^1..HEAD" ;;
             push)
               if [[ "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
                 all=true
@@ -66,7 +88,10 @@ jobs:
 
   build-and-test:
     # Ran on pull requests into master/main only.
-    if: github.event_name != 'pull_request' || contains(fromJSON('["master","main"]'), github.base_ref)
+    needs: approval
+    if: >-
+      needs.approval.outputs.approved == 'true'
+      && (github.event.pull_request == null || contains(fromJSON('["master","main"]'), github.event.pull_request.base.ref))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -97,7 +122,10 @@ jobs:
             test_results*.txt
 
   security-scan:
-    if: github.event_name != 'pull_request' || contains(fromJSON('["master","main"]'), github.base_ref)
+    needs: approval
+    if: >-
+      needs.approval.outputs.approved == 'true'
+      && (github.event.pull_request == null || contains(fromJSON('["master","main"]'), github.event.pull_request.base.ref))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -166,6 +194,8 @@ jobs:
   # request that changes the allowlist is checked against its own version.
   workflow-guard:
     name: Workflow allowlist
+    # Runs on every pull request, approved or not; not again for a review.
+    if: github.event_name != 'pull_request_review'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

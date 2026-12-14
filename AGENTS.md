@@ -42,6 +42,10 @@ the affected component.
   `governance/workflows.json` (`ci.yml`, `pr-policy.yml`, `codeql.yml`,
   `scorecard.yml`, `scheduled.yml`, `release.yml`, `docs.yml`). A new file needs
   an exception, with a reason, in that JSON file, approved by a maintainer.
+- On pull requests, CI/CD jobs must depend on `reusable-approval-gate.yml`
+  (`needs: approval`, `if: needs.approval.outputs.approved == 'true'`), so they
+  run only after an approving review. Only review-stage checks (the workflow
+  guard, the linked-issue policy) run before approval.
 - Treat `wiki-templates/` as canonical and `docs/wiki/` as its rendered `.github`
   snapshot. Keep all six pages synchronized.
 - The published GitHub Wiki is currently blocked because

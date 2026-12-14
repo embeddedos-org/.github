@@ -1,0 +1,72 @@
+name: PR approval gate
+
+# Pull requests get CI/CD only after review. Call this first and make every
+# CI/CD job depend on it:
+#
+#   on:
+#     pull_request:
+#       types: [opened, synchronize, reopened, ready_for_review]
+#     pull_request_review:
+#       types: [submitted]
+#   jobs:
+#     approval:
+#       if: github.event_name != 'pull_request_review' || github.event.review.state == 'approved'
+#       uses: embeddedos-org/.github/.github/workflows/reusable-approval-gate.yml@master
+#     build:
+#       needs: approval
+#       if: needs.approval.outputs.approved == 'true'
+#
+# approved is true for a non-draft pull request whose latest reviews include an
+# approval from an owner, member, collaborator or a bot listed under
+# approval.trusted_bot_reviewers in governance/workflows.json, with no
+# outstanding "changes requested". Every non-pull-request event (push, tag,
+# release, schedule, workflow_dispatch) is approved. The decision logic is
+# scripts/check_pr_approval.py, read from this repository's master branch.
+
+on:
+  workflow_call:
+    inputs:
+      policy_ref:
+        description: Ref of embeddedos-org/.github to read the gate script and policy from
+        type: string
+        required: false
+        default: master
+    outputs:
+      approved:
+        description: "'true' when CI/CD may run"
+        value: ${{ jobs.approval.outputs.approved }}
+      reason:
+        description: Why
+        value: ${{ jobs.approval.outputs.reason }}
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  approval:
+    name: Approved for CI/CD
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      approved: ${{ steps.gate.outputs.approved }}
+      reason: ${{ steps.gate.outputs.reason }}
+    steps:
+      - name: Check out the gate script and policy
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: embeddedos-org/.github
+          ref: ${{ inputs.policy_ref }}
+          path: .approval-policy
+          sparse-checkout: |
+            governance/workflows.json
+            scripts/check_pr_approval.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Decide
+        id: gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          APPROVAL_POLICY: .approval-policy/governance/workflows.json
+        run: python3 .approval-policy/scripts/check_pr_approval.py
