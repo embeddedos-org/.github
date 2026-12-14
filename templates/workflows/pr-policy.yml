@@ -1,5 +1,11 @@
-name: Linked issue policy
+name: PR policy
 
+# Pull-request metadata checks: the linked-issue policy, plus any
+# pull-request housekeeping job (for example reviewer auto-assign).
+# governance/workflows.json in embeddedos-org/.github limits each repository
+# to a fixed set of workflow files; this is the only one for pull-request
+# metadata.
+#
 # Plain `pull_request`, not `pull_request_target`: since 2026-12-02 GitHub
 # blocks `pull_request_target` by default in public repositories without an
 # Actions event policy allowlisting it, and blocked runs end in
@@ -19,6 +25,9 @@ permissions:
 
 jobs:
   policy:
+    concurrency:
+      group: linked-issue-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     uses: embeddedos-org/.github/.github/workflows/linked-issue-policy.yml@POLICY_COMMIT_SHA
     with:
       policy_ref: POLICY_COMMIT_SHA

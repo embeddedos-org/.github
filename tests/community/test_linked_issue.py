@@ -111,7 +111,7 @@ class ReusableWorkflowGatesOnPullRequestState(unittest.TestCase):
     WORKFLOW = ROOT / ".github" / "workflows" / "linked-issue-policy.yml"
 
     def _job(self):
-        import yaml  # installed by community-governance-tests.yml
+        import yaml  # installed by the governance-tests job in ci.yml
 
         with self.WORKFLOW.open(encoding="utf-8") as fh:
             doc = yaml.safe_load(fh)

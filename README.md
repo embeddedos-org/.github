@@ -55,23 +55,29 @@ file.
 
 | Path | What it does |
 | --- | --- |
-| [`.github/workflows/linked-issue-policy.yml`](.github/workflows/linked-issue-policy.yml) | Reusable check: every open pull request must close an issue in the same repository. Only actors listed in `governance/repositories.json` (currently `dependabot[bot]`) are exempt. Callers pin it to a full commit SHA; the caller template is [`templates/workflows/linked-issue.yml`](templates/workflows/linked-issue.yml). |
+| [`.github/workflows/linked-issue-policy.yml`](.github/workflows/linked-issue-policy.yml) | Reusable check: every open pull request must close an issue in the same repository. Only actors listed in `governance/repositories.json` (currently `dependabot[bot]`) are exempt. Callers pin it to a full commit SHA; the caller template is [`templates/workflows/pr-policy.yml`](templates/workflows/pr-policy.yml). |
+| [`.github/workflows/reusable-workflow-guard.yml`](.github/workflows/reusable-workflow-guard.yml) | Fails when the caller's `.github/workflows/` contains a file that [`governance/workflows.json`](governance/workflows.json) does not allow. Every repository calls it from its `ci.yml`. |
 | [`.github/workflows/reusable-sbom.yml`](.github/workflows/reusable-sbom.yml) | Generates CycloneDX and SPDX SBOMs for a path and uploads them as artifacts. Opt-in. |
 | [`.github/workflows/reusable-kev-scan.yml`](.github/workflows/reusable-kev-scan.yml) | Fails a build when a component in the caller's SBOM matches an entry in the CISA Known Exploited Vulnerabilities catalog. Matching is conservative, so false positives are possible. Opt-in. |
 | [`.github/workflows/reusable-server-json.yml`](.github/workflows/reusable-server-json.yml) | Validates an MCP `server.json` (required fields, and optionally an exact version match). Opt-in. |
 | [`.github/actions/install-eosim/`](.github/actions/install-eosim/) | Composite action that installs [EoSim](https://github.com/embeddedos-org/EoSim) from a validated git tag (default `3.0.2`) and fails closed on a missing tag. |
-| [`.github/workflows/sync-release-branch.yml`](.github/workflows/sync-release-branch.yml) | Reference copy of the org release-model workflow, meant to be mirrored by product repositories: when a `vX.Y.Z` tag is pushed, the `release` branch is moved to that commit. See [`STANDARDS.md`](STANDARDS.md). |
 
 ### Checks that run on this repository
 
 | Workflow | What it does |
 | --- | --- |
-| [`ci.yml`](.github/workflows/ci.yml) | Runs the `tests/community`, `functional`, `performance` and `simulation` suites with pytest. Also runs a cppcheck pass that never fails the build. |
-| [`community-governance-tests.yml`](.github/workflows/community-governance-tests.yml) | Runs the governance tests when templates, the registry or the governance scripts change. |
-| [`linked-issue.yml`](.github/workflows/linked-issue.yml) | Applies the linked-issue policy to pull requests on this repository. |
-| [`check-canon.yml`](.github/workflows/check-canon.yml) | Runs `scripts/check-product-canon.py`, which fails if Markdown or HTML files use retired product names or wrong product and book counts. |
-| [`lint-readme.yml`](.github/workflows/lint-readme.yml) | markdownlint and an offline lychee link check on Markdown changes. |
-| [`health-check.yml`](.github/workflows/health-check.yml) | Weekly (Mondays 06:00 UTC) broken-link crawl of <https://embeddedos-org.github.io> and the org profile page. |
+| [`ci.yml`](.github/workflows/ci.yml) | Runs the `tests/community`, `functional`, `performance` and `simulation` suites with pytest, plus a cppcheck pass that never fails the build. When the matching files change it also runs the governance tests, `scripts/check-product-canon.py` (retired product names, wrong product and book counts), markdownlint and an offline lychee link check. Its `workflow-guard` job checks this repository against the workflow allowlist. |
+| [`pr-policy.yml`](.github/workflows/pr-policy.yml) | Applies the linked-issue policy to pull requests on this repository. |
+| [`scheduled.yml`](.github/workflows/scheduled.yml) | Weekly (Mondays 06:00 UTC) broken-link crawl of <https://embeddedos-org.github.io> and the org profile page. |
+| [`release.yml`](.github/workflows/release.yml) | On a `vX.Y.Z` tag, moves the `release` branch to that commit. Its `sync-release-branch` job is the reference copy that product repositories carry in their own `release.yml`; see [`STANDARDS.md`](STANDARDS.md). |
+
+### Workflow allowlist
+
+Each repository may only have these workflow files: `ci.yml`, `pr-policy.yml`,
+`codeql.yml`, `scorecard.yml`, `scheduled.yml`, `release.yml` and `docs.yml`.
+The list, what each file is for, and the few per-repository exceptions are in
+[`governance/workflows.json`](governance/workflows.json). Add a job to one of
+these files rather than adding a workflow file; the guard fails CI otherwise.
 
 ### Governance tooling
 
