@@ -6,6 +6,7 @@ import json
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -114,6 +115,19 @@ class PolicyAndFetchTest(unittest.TestCase):
         reviews = MODULE.fetch_reviews("o/r", 7, "tok", opener=opener)
         self.assertEqual(len(reviews), 101)
         self.assertIn("page=2", seen[1])
+
+    def test_skip_summary_does_not_promise_a_full_manual_run(self):
+        # In several repositories a manual run starts only some jobs, so the
+        # summary must not present it as an equivalent of approval.
+        with tempfile.TemporaryDirectory() as tmp:
+            out, summary = Path(tmp) / "out", Path(tmp) / "summary"
+            env = {"GITHUB_OUTPUT": str(out), "GITHUB_STEP_SUMMARY": str(summary)}
+            with unittest.mock.patch.dict("os.environ", env):
+                MODULE.write_outputs(False, "waiting for an approving review")
+            self.assertIn("approved=false", out.read_text(encoding="utf-8"))
+            text = summary.read_text(encoding="utf-8")
+            self.assertIn("approving review", text)
+            self.assertIn("not always the full pull-request set", text)
 
 
 if __name__ == "__main__":

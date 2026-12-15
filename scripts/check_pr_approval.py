@@ -119,9 +119,10 @@ def write_outputs(approved: bool, reason: str) -> None:
             if approved:
                 fh.write(f"CI/CD runs: {reason}.\n")
             else:
-                fh.write(f"CI/CD skipped: {reason}.\n\nIt runs after an approving review. "
-                         "A maintainer can also start it by hand: Actions → the workflow → Run workflow, "
-                         "on this branch.\n")
+                fh.write(f"CI/CD skipped: {reason}.\n\nThe pull request's CI/CD jobs start after an "
+                         "approving review from a maintainer or a trusted review bot. A manual run "
+                         "(Actions → the workflow → Run workflow) starts only the jobs that the "
+                         "workflow allows by hand, which is not always the full pull-request set.\n")
 
 
 def main() -> int:
