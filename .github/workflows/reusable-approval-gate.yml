@@ -11,6 +11,9 @@ name: PR approval gate
 #   jobs:
 #     approval:
 #       if: github.event_name != 'pull_request_review' || github.event.review.state == 'approved'
+#       permissions:            # the caller must grant what this workflow uses
+#         contents: read
+#         pull-requests: read
 #       uses: embeddedos-org/.github/.github/workflows/reusable-approval-gate.yml@master
 #     build:
 #       needs: approval

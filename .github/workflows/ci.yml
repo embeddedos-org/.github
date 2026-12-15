@@ -37,6 +37,11 @@ jobs:
   # request with an approving review (scripts/check_pr_approval.py).
   approval:
     if: github.event_name != 'pull_request_review' || github.event.review.state == 'approved'
+    # The gate reads the pull request's reviews; a called workflow cannot
+    # have more permissions than its caller grants.
+    permissions:
+      contents: read
+      pull-requests: read
     uses: ./.github/workflows/reusable-approval-gate.yml
     with:
       policy_ref: ${{ github.sha }}
