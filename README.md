@@ -57,6 +57,7 @@ file.
 | --- | --- |
 | [`.github/workflows/linked-issue-policy.yml`](.github/workflows/linked-issue-policy.yml) | Reusable check: every open pull request must close an issue in the same repository. Only actors listed in `governance/repositories.json` (currently `dependabot[bot]`) are exempt. Callers pin it to a full commit SHA; the caller template is [`templates/workflows/pr-policy.yml`](templates/workflows/pr-policy.yml). |
 | [`.github/workflows/reusable-workflow-guard.yml`](.github/workflows/reusable-workflow-guard.yml) | Fails when the caller's `.github/workflows/` contains a file that [`governance/workflows.json`](governance/workflows.json) does not allow. Every repository calls it from its `ci.yml`. |
+| [`.github/workflows/reusable-approval-gate.yml`](.github/workflows/reusable-approval-gate.yml) | Holds pull-request CI/CD until the pull request has an approving review from an owner, member, collaborator or a review bot listed under `approval.trusted_bot_reviewers` in [`governance/workflows.json`](governance/workflows.json), with no outstanding "changes requested". Pushes, tags, schedules and manual runs are not gated. Logic: [`scripts/check_pr_approval.py`](scripts/check_pr_approval.py). |
 | [`.github/workflows/reusable-sbom.yml`](.github/workflows/reusable-sbom.yml) | Generates CycloneDX and SPDX SBOMs for a path and uploads them as artifacts. Opt-in. |
 | [`.github/workflows/reusable-kev-scan.yml`](.github/workflows/reusable-kev-scan.yml) | Fails a build when a component in the caller's SBOM matches an entry in the CISA Known Exploited Vulnerabilities catalog. Matching is conservative, so false positives are possible. Opt-in. |
 | [`.github/workflows/reusable-server-json.yml`](.github/workflows/reusable-server-json.yml) | Validates an MCP `server.json` (required fields, and optionally an exact version match). Opt-in. |
@@ -78,6 +79,12 @@ Each repository may only have these workflow files: `ci.yml`, `pr-policy.yml`,
 The list, what each file is for, and the few per-repository exceptions are in
 [`governance/workflows.json`](governance/workflows.json). Add a job to one of
 these files rather than adding a workflow file; the guard fails CI otherwise.
+
+On pull requests, CI/CD runs only after review. Until a maintainer or a
+trusted review bot approves, only the review-stage checks run (the workflow
+guard and the linked-issue policy). The approval starts CI/CD, and later
+pushes to an approved pull request run it again. A maintainer can run CI by
+hand on any branch with "Run workflow".
 
 ### Governance tooling
 
