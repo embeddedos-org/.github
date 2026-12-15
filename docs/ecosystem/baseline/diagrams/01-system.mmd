@@ -1,0 +1,22 @@
+flowchart TB
+  S[Sensor and calibrated capture] --> C[Deterministic controller Z0]
+  C --> D[Actuator driver and power stage]
+  P[Independent protection where required] --> D
+  S --> I[Optional bounded inference Z3]
+  I -->|typed observation| E[Eventd and local state Z2]
+  S -->|typed events| B[MQTT broker Z2]
+  B --> E
+  E --> U[Operator API Z2]
+  E --> A[Scoped agent Z3]
+  A -->|proposal only| W[Durable workflow Z2]
+  U --> W
+  W --> T[Trust policy Z1]
+  T -->|scoped decision| W
+  W --> V[Restricted deviced Z2]
+  V -->|validated request| C
+  C -->|correlated result| V
+  V --> E
+  F[Optional site fleet Z6] -->|desired configuration| E
+  E -->|approved summaries| F
+  F -->|signed artifacts| M[Maintenance Z4]
+  M -->|authorized update| C

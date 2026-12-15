@@ -1,0 +1,19 @@
+{
+  "schema": "eos.media-buffer.v0.proposed",
+  "status": "design_only",
+  "source_id": null,
+  "format": null,
+  "width": null,
+  "height": null,
+  "planes": [],
+  "clock_domain": null,
+  "capture_monotonic_ns": null,
+  "owner": null,
+  "buffer_handle": null,
+  "fence": null,
+  "lease": null,
+  "max_queue": null,
+  "drop_policy": null,
+  "access_class": null,
+  "promotion_allowed": false
+}

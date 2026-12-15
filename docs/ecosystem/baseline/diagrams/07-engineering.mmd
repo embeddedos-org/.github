@@ -1,0 +1,16 @@
+flowchart LR
+  Q[Requirements and hazards] --> A[Architecture and ADR]
+  A --> S[Source RTL firmware software]
+  S --> V[Review and CI tests]
+  V --> H[Physical board HIL and workload evidence]
+  H --> L[Approved release and support ledger]
+  L --> K[Independent signer]
+  K --> P[Publish and verify]
+  P --> M[Operate monitor patch migrate]
+  M --> Q
+  A --> X[Parallel EPU hypothesis]
+  X --> F[FPGA verification and benchmark]
+  F --> G{Benefit funding signoff}
+  G -->|Go| T[ASIC fabrication and characterization]
+  T --> H
+  G -->|No go| M

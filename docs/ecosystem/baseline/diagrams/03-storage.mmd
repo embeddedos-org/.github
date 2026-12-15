@@ -1,0 +1,13 @@
+flowchart LR
+  R[Raw NAND] --> ECC[Controller ECC OOB bad blocks]
+  ECC --> MTD[Raw flash interface]
+  MTD --> UBI[Qualified volume or FTL filesystem]
+  N[NOR] --> NOR[Flash driver and geometry]
+  NOR --> PART[Raw partition or flash filesystem]
+  M[Managed eMMC UFS SSD] --> FTL[Internal controller ECC FTL]
+  FTL --> BLK[Host block driver]
+  BLK --> FS[Partition and block filesystem]
+  UBI --> S[Bounded state and storage contract]
+  PART --> S
+  FS --> S
+  S --> U[Verified staged update and recovery]

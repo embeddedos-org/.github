@@ -1,0 +1,14 @@
+stateDiagram-v2
+  [*] --> BOOT
+  BOOT --> SELF_TEST
+  SELF_TEST --> READY: required checks pass
+  SELF_TEST --> PROTECTIVE: failed check
+  READY --> AUTHORIZED_SESSION: valid authority and mode
+  AUTHORIZED_SESSION --> ACTIVE: validated operation
+  ACTIVE --> READY: complete and reconcile
+  ACTIVE --> PROTECTIVE: fault or expired lease
+  AUTHORIZED_SESSION --> PROTECTIVE: loss of authority
+  READY --> MAINTENANCE: authorized safe transition
+  MAINTENANCE --> BOOT: activate or recover
+  PROTECTIVE --> SELF_TEST: approved recovery
+

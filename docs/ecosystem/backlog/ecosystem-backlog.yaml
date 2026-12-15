@@ -1,0 +1,1797 @@
+# EoS v10.2.1 ecosystem backlog (adoption edition), 2026-12-15.
+# EmbeddedOS (EoS) Research Foundation. Every item is a PROPOSAL.
+# Checks after any edit: YAML parses, ids unique, every depends_on exists,
+# dependency graph acyclic, every item carries all item_schema fields.
+schema: eos.ecosystem-backlog/v10.2.1
+title: EoS v10.2.1 ecosystem backlog (adoption edition)
+date: '2026-12-15'
+author: EmbeddedOS (EoS) Research Foundation
+status: proposed; not an approved execution plan
+original_backlog_preserved: backlog/ebuild-original-backlog.yaml
+supersedes: EoS v10.2 planning/ecosystem-backlog.yaml (eos.ecosystem-planning-overlay/v0-draft)
+namespace_note: EB:Bnn = original eBuild backlog item (never bare Bnn); EB:B02a/EB:B02b and
+  EI11a/EI11b are splits of v10.2 items. EP0-EP6 = engineering planes (formerly EB0-EB6).
+  EIxx = integration work items, not a new count of unique requirements. ES01-ES07 = EnviroSense
+  increments (formerly F01-F07; baseline flow IDs F01-F34 and register F01-F12 are unchanged).
+  Gx/Xx = v10 product and research gates; early-lane = independent engineering release lane.
+  Hardware V0-V4 = unchanged validation contract. ECnn = cross-project contracts in contracts/contract-index.csv.
+item_schema:
+  id: EB:Bnn, EB:Bnna/b or EInn(a/b)
+  status: proposed
+  priority: P0 | P1 | P2
+  owner_role: role description; no personal names
+  owner_repo: one of the 33 embeddedos-org repository names, or a list
+  backup_owner: null = TBD at G0 (open decision 7)
+  gates: list of G0-G9, X1-X4, early-lane
+  depends_on: item IDs in this file
+  adr_refs: org ADR-201..210, baseline ADR-101..114, or repo ADRs
+  contract_refs: EC01-EC18
+  increment: ES01-ES07, a list when an item serves several increments, or null
+  source_refs: v10 IDs, M-items, T-items, public audit IDs
+  acceptance_criteria: list of testable statements
+  evidence: allowlisted workflow:job or receipt path; null until it exists
+  github_issue: owner/repo#n when known, else null
+open_decisions_ref: open-decisions.md (decisions 1-9 are not decided here)
+amendments:
+- Schema renamed from eos.ecosystem-planning-overlay/v0-draft to eos.ecosystem-backlog/v10.2.1;
+  status of every item remains proposed.
+- 'Every item uses one schema: id, title, status, priority, owner_role, owner_repo, backup_owner,
+  gates, depends_on, adr_refs, contract_refs, increment, source_refs, acceptance_criteria,
+  evidence, github_issue. EB items keep original_depends_on for traceability to backlog/ebuild-original-backlog.yaml.'
+- The v10.2 field source_id was replaced by source_refs (v10 IDs, M-items, T-items and public,
+  non-sensitive audit IDs).
+- owner_repo added to every item from the v10.2.1 adoption map; owner_role 'composer' is now
+  owner_repo embeddedos-stack; backup_owner is null, meaning TBD at G0; no people are named.
+- Gates added to every EB item (G0-G9, X1-X4 or early-lane); EI gates kept; EB:B02a, EI04, EI06
+  and EI22 also carry early-lane; EI21 also carries G3 (identity and eIPC service boundaries).
+- EB:B02 split into EB:B02a (HardwareGenerationGate core coverage, depends on EB:B01, github_issue
+  embeddedos-org/ebuild#156) and EB:B02b (hardware-scope admission and rights, depends on
+  EB:B02a and EI03). The three original EB:B02 acceptance criteria are kept verbatim in EB:B02a.
+- EB:B07 depends on EB:B02a; EB:B08, EB:B12, EB:B13 and EI07 depend on EB:B02b. The independent
+  tool lane (EI06) no longer waits on hardware rights.
+- EI11 split into EI11a (standalone developer pilot, depends on EI06, early lane) and EI11b
+  (reference-product pilot publishing, G6). The original EI11 criterion is divided between
+  them without rewording. EB:B14 depends on EI11a.
+- New items EI15 (G0 security track via private advisories), EI16 (claims and evidence cleanup),
+  EI17 (architecture doc set wave 1), EI18 (evidence store and CI hygiene), EI19 (gateway
+  base units), EI20 (eAI model admission and decomposition, including the EC11 eLLM adapter),
+  EI21 (component boundary migrations) and EI22 (virtual MCU chain).
+- 'New dependencies: EB:B05 on EI22; EB:B10 on EI03; EI08 on EI15 and EI19; EI09
+  on EI19 and EI20; EI22 on EB:B01 and EI04.'
+- EnviroSense increments renamed F01-F07 to ES01-ES07 and recorded in the increment field
+  and the increments table. ES03 includes EB:B02a and EB:B02b; ES06 includes EI19 and EI20.
+- EI21 adds eIPC as an owner and an acceptance criterion for the eIPC broker, registry, health,
+  policy and audit services (stay transport-local or move to eSec or eDB).
+- Engineering planes renamed EB0-EB6 to EP0-EP6; backlog items are always written EB:Bnn.
+- Acceptance criteria were added to most items; every v10.2 criterion is preserved verbatim.
+  The EB:B10 /cad/ criterion keeps its original text with an appended path amendment (open
+  decision 3). EI01 keeps the 'active private composer' text with an amendment criterion stating
+  the composer is the public embeddedos-stack.
+- EB:B14 owner_repo set to ebuild with owner_role 'developer experience (TBD at G0)'; v10.2
+  named only a role.
+- Sequencing amendments SEQ-01 to SEQ-06 kept and updated; SEQ-07 to SEQ-09 added.
+- Security findings are referenced only as open private security findings (EI15); no sensitive
+  finding ID or detail appears in this file.
+increments:
+- id: ES01
+  former_id: F01
+  title: host C
+  integration: ebuild -> native build
+  items:
+  - EB:B01
+  - EB:B04
+  - EB:B05
+- id: ES02
+  former_id: F02
+  title: virtual external MCU
+  integration: ebuild -> West -> EoSim
+  items:
+  - EB:B05
+  - EI22
+- id: ES03
+  former_id: F03
+  title: draft/validated circuit
+  integration: EoStudio -> hardware -> eBuild gate
+  items:
+  - EB:B02a
+  - EB:B02b
+  - EB:B08
+  - EI03
+  - EI07
+- id: ES04
+  former_id: F04
+  title: physical geometry
+  integration: hardware/MCAD -> EoStudio/eBuild
+  items:
+  - EB:B09
+- id: ES05
+  former_id: F05
+  title: physical device
+  integration: eos portable/target adapter + boot/firmware + EoSim bench
+  items:
+  - EI08
+- id: ES06
+  former_id: F06
+  title: gateway + optional smart monitor
+  integration: eNet/MQTT, eDB, eSec, eAI optional
+  items:
+  - EI08
+  - EI09
+  - EI19
+  - EI20
+- id: ES07
+  former_id: F07
+  title: release/recovery
+  integration: ebuild + embeddedos-stack + independent signer
+  items:
+  - EB:B13
+  - EI10
+items:
+- id: EB:B01
+  title: Baseline and version reconciliation
+  status: proposed
+  priority: P0
+  owner_role: ebuild maintainers
+  owner_repo: ebuild
+  backup_owner: null
+  gates:
+  - G0
+  - early-lane
+  depends_on: []
+  adr_refs:
+  - ADR-201
+  - ADR-204
+  - eos ADR-017
+  - eos ADR-019
+  contract_refs: []
+  increment: ES01
+  source_refs:
+  - ebuild-original:EB:B01
+  - v10.2:EB:B01
+  - v10.1-review:M08
+  - T06
+  acceptance_criteria:
+  - Audit version/Python/security metadata against current branch
+  - Run clean host C, header edit, native tool failure and Windows path fixtures
+  - Publish commit-bound test logs and open defects
+  - Align requires-python, README, compatibility.md and CITATION with the tested Python floor,
+    or add CI legs for the declared floor
+  - Builds use the pinned component revision unless the user sets an explicit, recorded override;
+    component URLs come from one pin source
+  - Vendored eos/eBoot snapshots follow eos ADR-019 (Proposed) using the ADR-017 mechanism;
+    layers/* get provenance pins and the same drift guard
+  evidence: null
+  github_issue: null
+  original_depends_on: []
+- id: EB:B02a
+  title: HardwareGenerationGate core coverage
+  status: proposed
+  priority: P0
+  owner_role: ebuild maintainers
+  owner_repo: ebuild
+  backup_owner: null
+  gates:
+  - G0
+  - early-lane
+  depends_on:
+  - EB:B01
+  adr_refs:
+  - ADR-205
+  - ADR-208
+  contract_refs:
+  - EC03
+  increment: ES03
+  source_refs:
+  - ebuild-original:EB:B02
+  - v10.2:EB:B02
+  acceptance_criteria:
+  - Inventory all protected entry points
+  - Verify immutable V0-V4 contract before callbacks and cache materialization
+  - Denial tests assert no output mutation
+  - 'Gate consumers cover at least the writers that are ungated today: pipeline --hardware,
+    analyze, generate-project, generate-boot, generate-board, build --board, sdk and package-deliverable'
+  - Cache restore of a protected output is denied unless the gate passes for the same pinned
+    bundle; previews and cache hits never bypass the gate
+  - The gate decision checks that the requested product ID matches the pinned bundle and recomputes
+    eligibility from pinned bytes
+  evidence: null
+  github_issue: embeddedos-org/ebuild#156
+  original_depends_on:
+  - EB:B01
+- id: EB:B02b
+  title: Hardware-scope admission and rights
+  status: proposed
+  priority: P0
+  owner_role: ebuild + hardware maintainers
+  owner_repo:
+  - ebuild
+  - ePhysicalAI-PCB-Hardware-Designs
+  backup_owner: null
+  gates:
+  - G0
+  - G1
+  depends_on:
+  - EB:B02a
+  - EI03
+  adr_refs:
+  - ADR-205
+  - ADR-206
+  contract_refs:
+  - EC03
+  increment: ES03
+  source_refs:
+  - ebuild-original:EB:B02
+  - v10.2:EB:B02
+  - v10.2:EI03
+  acceptance_criteria:
+  - Rights and product-scope admission recorded by EI03 is checked before any protected generation,
+    after the EB:B02a gate passes
+  - Designs that EI03 does not mark redistributable produce no remixable or exported output
+    and are labelled view-only
+  - Denial tests for missing rights, wrong scope and wrong product assert no output mutation
+    and no cache materialization
+  evidence: null
+  github_issue: null
+- id: EB:B03
+  title: Versioned manifest and artifact contracts
+  status: proposed
+  priority: P0
+  owner_role: ebuild maintainers
+  owner_repo: ebuild
+  backup_owner: null
+  gates:
+  - G0
+  depends_on:
+  - EB:B01
+  - EI02
+  adr_refs:
+  - ADR-202
+  - ADR-203
+  contract_refs:
+  - EC01
+  - EC05
+  - EC07
+  increment: null
+  source_refs:
+  - ebuild-original:EB:B03
+  - v10.2:EB:B03
+  acceptance_criteria:
+  - Preserve existing build.yaml semantics
+  - Validate project envelope and lockfile
+  - Round-trip and backward compatibility tests
+  - Record how build.yaml, eos.yaml and ebuild.lock relate to the optional project.yaml and
+    project.lock; add no third config file and no second lock
+  - project.lock references the stack.lock digest; stack.lock never references project.lock;
+    release.json references both
+  - build.yaml gains a schema discriminator and unknown-key warnings
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B01
+- id: EB:B04
+  title: Read-only import and doctor
+  status: proposed
+  priority: P0
+  owner_role: ebuild maintainers
+  owner_repo: ebuild
+  backup_owner: null
+  gates:
+  - early-lane
+  depends_on:
+  - EB:B03
+  adr_refs:
+  - ADR-202
+  - ADR-204
+  contract_refs:
+  - EC01
+  - EC02
+  increment: ES01
+  source_refs:
+  - ebuild-original:EB:B04
+  - v10.2:EB:B04
+  acceptance_criteria:
+  - CMake and Make detection, ambiguity resolution and dry-run
+  - Verify source hashes unchanged by default
+  - Actionable missing tool diagnostics
+  - Existing commands build, test, sim and doctor --json keep their behaviour; new commands
+    are detect, import --dry-run/--apply, plan --json, artifacts list and release --dry-run,
+    plus the new doctor --target option
+  - --backend auto reports ambiguity instead of silently taking the first match
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B03
+- id: EB:B05
+  title: Native adapter SDK and real MCU fixture
+  status: proposed
+  priority: P0
+  owner_role: ebuild maintainers
+  owner_repo: ebuild
+  backup_owner: null
+  gates:
+  - early-lane
+  - G1
+  depends_on:
+  - EB:B03
+  - EB:B04
+  - EI04
+  - EI22
+  adr_refs:
+  - ADR-201
+  - ADR-204
+  - ADR-208
+  contract_refs:
+  - EC02
+  - EC05
+  increment:
+  - ES01
+  - ES02
+  source_refs:
+  - ebuild-original:EB:B05
+  - v10.2:EB:B05
+  - SEQ-01
+  - T06
+  acceptance_criteria:
+  - Typed probe/plan/collect contract
+  - CMake native parity; actual pinned West build and virtual boot
+  - Negative tool and unsupported target tests
+  - BackendAdapter is a new interface; the declared ebuild.plugins entry-point group is either
+    populated and loaded or documented as unused
+  - ebuild firmware.py is named the authoritative Zephyr adapter; the eos C zephyr_backend
+    is recorded as a separate path
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B03
+  - EB:B04
+- id: EB:B06
+  title: OS and tool discovery registry
+  status: proposed
+  priority: P0
+  owner_role: ebuild + portal maintainers
+  owner_repo:
+  - ebuild
+  - embeddedos-org.github.io
+  backup_owner: null
+  gates:
+  - early-lane
+  depends_on:
+  - EB:B03
+  adr_refs:
+  - ADR-204
+  - ADR-208
+  contract_refs:
+  - EC02
+  increment: null
+  source_refs:
+  - ebuild-original:EB:B06
+  - v10.2:EB:B06
+  acceptance_criteria:
+  - Validate candidate schema, deduplicate aliases and verify P0 authority/license
+  - Publish profile-level evidence; never equate cataloged with supported
+  - Define the EC02 registry record schema (owner, evidence, checked_at, licence, score) and
+    migrate the two seed files into it
+  - Add alias/see_also fields for records that appear in both seeds; P-levels stay per catalog
+  - Scoring rubric names the aggregation, threshold, rater and date; review quarterly to match
+    EB:B18
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B03
+- id: EB:B07
+  title: Dependency DAG, cache and reproducibility
+  status: proposed
+  priority: P0
+  owner_role: ebuild maintainers
+  owner_repo: ebuild
+  backup_owner: null
+  gates:
+  - early-lane
+  depends_on:
+  - EB:B03
+  - EB:B05
+  - EB:B02a
+  adr_refs:
+  - ADR-201
+  - ADR-208
+  contract_refs:
+  - EC05
+  increment: null
+  source_refs:
+  - ebuild-original:EB:B07
+  - v10.2:EB:B07
+  acceptance_criteria:
+  - Cycle, failure, cancel and timeout tests
+  - Key includes tool/lock/source/environment digests
+  - Native no-op/header-change tests; two clean builds compared
+  - The no-compile-graph rule applies to the new cross-component DAG only
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B03
+  - EB:B05
+  - EB:B02
+- id: EB:B08
+  title: AutoSchematic and project documents
+  status: proposed
+  priority: P0
+  owner_role: hardware + ebuild maintainers
+  owner_repo:
+  - ePhysicalAI-PCB-Hardware-Designs
+  - ebuild
+  backup_owner: null
+  gates:
+  - G2
+  depends_on:
+  - EB:B02b
+  - EB:B03
+  - EI03
+  adr_refs:
+  - ADR-205
+  - ADR-206
+  contract_refs:
+  - EC03
+  - EC04
+  increment: ES03
+  source_refs:
+  - ebuild-original:EB:B08
+  - v10.2:EB:B08
+  acceptance_criteria:
+  - Use canonical circuit graph and approved component registry
+  - Generate SVG/KiCad candidate, BOM and project datasheet
+  - Re-import and verify pin-net parity; required ERC evidence
+  - ERC/DRC and parity are re-run from source in CI with a pinned kicad-cli
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B02
+  - EB:B03
+- id: EB:B09
+  title: Parametric enclosure and 3D print export
+  status: proposed
+  priority: P1
+  owner_role: hardware + ebuild maintainers
+  owner_repo:
+  - ePhysicalAI-PCB-Hardware-Designs
+  - ebuild
+  backup_owner: null
+  gates:
+  - G2
+  - G6
+  depends_on:
+  - EB:B08
+  adr_refs:
+  - ADR-205
+  contract_refs:
+  - EC03
+  increment: ES04
+  source_refs:
+  - ebuild-original:EB:B09
+  - v10.2:EB:B09
+  acceptance_criteria:
+  - Use actual PCB geometry and constraints
+  - Generate STEP/STL/3MF with mesh, clearance and mounting checks
+  - Print and measure reference enclosure
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B08
+- id: EB:B10
+  title: EoStudio PhysicalAI-CAD web launch
+  status: proposed
+  priority: P1
+  owner_role: EoStudio + website maintainers
+  owner_repo:
+  - EoStudio
+  - www.embeddedos.org
+  backup_owner: null
+  gates:
+  - G2
+  - G6
+  depends_on:
+  - EB:B03
+  - EB:B08
+  - EI03
+  adr_refs:
+  - ADR-204
+  - ADR-205
+  contract_refs:
+  - EC13
+  increment: null
+  source_refs:
+  - ebuild-original:EB:B10
+  - v10.2:EB:B10
+  acceptance_criteria:
+  - 'Static /cad/ deployment preview with correct assets (path amended in v10.2.1: /cad/ already
+    serves static KiCad files; the Web Lab path is open decision 3, proposal /eostudio/lab/)'
+  - No-login open/remix/edit/export flow
+  - Browser/local native parity fixture; safe import and explicit upload consent
+  - Remix and export are offered only for designs EI03 marks redistributable; other boards
+    are labelled view-only
+  - 'Prerequisites: a working EoStudio project/open/export path with tests (EOSTUDIO-05),
+    a decision between a static bundle and the existing WebBackend, and the website CI fixed
+    first (WWW-1)'
+  - The lab route excludes analytics tags and carries its own CSP and WASM MIME type
+  - PhysicalAI-CAD and Web Lab are proposed and exist in no repository today
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B03
+  - EB:B08
+- id: EB:B11
+  title: EoSim simulation and HIL evidence
+  status: proposed
+  priority: P1
+  owner_role: EoSim + ebuild maintainers
+  owner_repo:
+  - EoSim
+  - ebuild
+  backup_owner: null
+  gates:
+  - G1
+  depends_on:
+  - EB:B05
+  - EB:B03
+  adr_refs:
+  - ADR-208
+  contract_refs:
+  - EC06
+  increment: null
+  source_refs:
+  - ebuild-original:EB:B11
+  - v10.2:EB:B11
+  - T11
+  - EOSIM-03
+  acceptance_criteria:
+  - Capability negotiation and real virtual boot
+  - Fixture-bound logs and timeouts
+  - Optional bench-device lease and cleanup
+  - Test receipts (EC06) are implemented; the existing MCP server, REST/WebSocket API and
+    hil flash path are recorded in EoSim architecture docs
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B05
+  - EB:B03
+- id: EB:B12
+  title: Native EoS and vendor-board reference
+  status: proposed
+  priority: P1
+  owner_role: eos + ebuild + EoSim maintainers
+  owner_repo:
+  - eos
+  - ebuild
+  - EoSim
+  backup_owner: null
+  gates:
+  - G1
+  depends_on:
+  - EB:B02b
+  - EB:B05
+  - EB:B11
+  - EI05
+  adr_refs:
+  - ADR-206
+  - ADR-207
+  - ADR-208
+  contract_refs:
+  - EC04
+  - EC09
+  - EC15
+  - EC16
+  increment: null
+  source_refs:
+  - ebuild-original:EB:B12
+  - v10.2:EB:B12
+  - SEQ-05
+  - T07
+  - T08
+  - v10.1-review:M12
+  acceptance_criteria:
+  - Select exact supported target and SDK
+  - Verify firmware build and physical sensor/telemetry test
+  - Document unsupported operations and secure boot as conditional
+  - Native EoS kernel results and portable/vendor target results are separate evidence records
+    with no shared qualification credit
+  - The HAL v2 requirement (explicit status, bounded timeout, ownership, reset) is recorded
+    as not met today, with a migration plan in eos
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B02
+  - EB:B05
+  - EB:B11
+- id: EB:B13
+  title: Secure release and PR evidence
+  status: proposed
+  priority: P1
+  owner_role: ebuild + .github maintainers
+  owner_repo:
+  - ebuild
+  - .github
+  backup_owner: null
+  gates:
+  - G4
+  - G6
+  depends_on:
+  - EB:B02b
+  - EB:B07
+  - EB:B08
+  - EB:B09
+  - EB:B11
+  - EI10
+  adr_refs:
+  - ADR-205
+  - ADR-208
+  contract_refs:
+  - EC07
+  - EC08
+  increment: ES07
+  source_refs:
+  - ebuild-original:EB:B13
+  - v10.2:EB:B13
+  - SEQ-02
+  - T05
+  - T15
+  acceptance_criteria:
+  - Create artifact manifest, SBOM and provenance
+  - Verify signatures, evidence bindings and denied release
+  - Public fork PR isolated from signing credentials
+  - Signing and evidence lanes run only in the allowlisted release.yml, scheduled.yml or ci.yml
+    under the .github reusable-workflow-guard and approval gate; no new workflow file
+  - Reuse reusable-sbom and reusable-kev-scan with one KEV owner; pin actions by SHA (EBOOT-006);
+    use hashed lockfiles
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B02
+  - EB:B07
+  - EB:B08
+  - EB:B09
+  - EB:B11
+- id: EB:B14
+  title: External developer pilot
+  status: proposed
+  priority: P1
+  owner_role: developer experience (TBD at G0)
+  owner_repo: ebuild
+  backup_owner: null
+  gates:
+  - G6
+  depends_on:
+  - EB:B04
+  - EB:B05
+  - EB:B10
+  - EB:B13
+  - EI08
+  - EI10
+  - EI11a
+  adr_refs:
+  - ADR-204
+  - ADR-209
+  contract_refs: []
+  increment: null
+  source_refs:
+  - ebuild-original:EB:B14
+  - v10.2:EB:B14
+  - SEQ-03
+  - T19
+  acceptance_criteria:
+  - Recruit 10-20 non-EoS and EoS teams
+  - Measure baseline vs native completion and support friction
+  - 30-day retention follow-up; publish methodology
+  - Starts from the EI11a standalone pilot results; measures EnviroSense profiles only where
+    product evidence exists
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B04
+  - EB:B05
+  - EB:B10
+  - EB:B13
+- id: EB:B15
+  title: Linux and vendor SDK expansion
+  status: proposed
+  priority: P1
+  owner_role: ebuild maintainers
+  owner_repo: ebuild
+  backup_owner: null
+  gates:
+  - G9
+  depends_on:
+  - EB:B05
+  - EB:B07
+  adr_refs:
+  - ADR-204
+  contract_refs:
+  - EC02
+  increment: null
+  source_refs:
+  - ebuild-original:EB:B15
+  - v10.2:EB:B15
+  - SEQ-06
+  - T06
+  acceptance_criteria:
+  - Qualify Buildroot image and boot; then Yocto native layers
+  - Verify selected Infineon SDK profile and host requirements
+  - No repository has Infineon KIT_PSE84 support today; adoption needs a new ModusToolbox
+    adapter and board profile (open decision 6)
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B05
+  - EB:B07
+- id: EB:B16
+  title: Enterprise runner and robotics
+  status: proposed
+  priority: P2
+  owner_role: ebuild + EoSim maintainers
+  owner_repo:
+  - ebuild
+  - EoSim
+  backup_owner: null
+  gates:
+  - G9
+  depends_on:
+  - EB:B07
+  - EB:B13
+  - EB:B15
+  adr_refs:
+  - ADR-204
+  contract_refs:
+  - EC05
+  increment: null
+  source_refs:
+  - ebuild-original:EB:B16
+  - v10.2:EB:B16
+  acceptance_criteria:
+  - Self-hosted isolated runner and scoped cache
+  - Tenant isolation, cancellation and rollback tests
+  - One ROS 2 workspace fixture
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B07
+  - EB:B13
+  - EB:B15
+- id: EB:B17
+  title: Silicon and model compilation adapters
+  status: proposed
+  priority: P2
+  owner_role: ebuild + eAI + epu + eFPGA maintainers
+  owner_repo:
+  - ebuild
+  - eAI
+  - epu
+  - eFPGA
+  backup_owner: null
+  gates:
+  - X1
+  - X2
+  depends_on:
+  - EB:B05
+  - EB:B13
+  adr_refs:
+  - ADR-206
+  - ADR-208
+  contract_refs:
+  - EC04
+  - EC11
+  increment: null
+  source_refs:
+  - ebuild-original:EB:B17
+  - v10.2:EB:B17
+  acceptance_criteria:
+  - One pinned RTL simulation/synthesis fixture
+  - One actual model backend result with resource and accuracy evidence
+  - License checks for user-installed vendor tooling
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B05
+  - EB:B13
+- id: EB:B18
+  title: Compatibility and LTS governance
+  status: proposed
+  priority: P2
+  owner_role: maintainers + .github
+  owner_repo: .github
+  backup_owner: null
+  gates:
+  - G7
+  - G8
+  depends_on:
+  - EB:B06
+  - EB:B13
+  - EB:B14
+  adr_refs:
+  - ADR-210
+  contract_refs:
+  - EC12
+  increment: null
+  source_refs:
+  - ebuild-original:EB:B18
+  - v10.2:EB:B18
+  - SEQ-04
+  - T21
+  acceptance_criteria:
+  - Review active stack owner and independent versions
+  - Publish support dates, target scopes, security maintenance and migration policy
+  - Review registry and adoption priorities quarterly
+  evidence: null
+  github_issue: null
+  original_depends_on:
+  - EB:B06
+  - EB:B13
+  - EB:B14
+- id: EI01
+  title: Authoritative repo/stack identity and aliases
+  status: proposed
+  priority: P0
+  owner_role: maintainers + composer maintainers
+  owner_repo:
+  - embeddedos-stack
+  - .github
+  - embeddedos-org
+  backup_owner: null
+  gates:
+  - G0
+  depends_on: []
+  adr_refs:
+  - ADR-203
+  - ADR-209
+  - ADR-210
+  contract_refs:
+  - EC08
+  increment: null
+  source_refs:
+  - v10.2:EI01
+  - v10.1-review:M01
+  - T01
+  - T02
+  - GH-02
+  - ES-02
+  - ES-03
+  - ES-04
+  - ES-05
+  acceptance_criteria:
+  - Verify repository IDs and access, active private composer, pin drift, current names; no
+    duplicate repo; publish safe dated catalog.
+  - 'Amendment v10.2.1: the composer is the public embeddedos-stack (formerly eFab, which
+    redirects to it); the private-composer check is closed by recording that fact'
+  - Choose one org inventory authority (open decision 1), derive the other inventories from
+    it, add an owner field, and add a scheduled.yml drift check against gh repo list (33 repositories
+    on 2026-12-15)
+  - Record the eai-edge pin authority (open decision 2) and build the superproject in an allowlisted
+    ci.yml job with a collected smoke test
+  - 'Restore the composer pipeline: green unified-build with a matrix taken from the inventory
+    and releases with checksums, SBOM and provenance (ES-02, ES-03, ES-05)'
+  - Record eSkill-Pilot, issue-tracker and standup as org tooling, out of ecosystem scope
+    until scoped; record the eSkill-Pilot licence decision
+  - Record the efab toolkit relocation decision (open decision 5); efab output is advisory
+    only, never V0-V4 evidence (ES-04)
+  evidence: null
+  github_issue: null
+- id: EI02
+  title: Cross-repository contract index and namespaced IDs
+  status: proposed
+  priority: P0
+  owner_role: 'contract index maintainers (embeddedos-stack maintainers; index published in
+    embeddedos-org/.github docs/ecosystem/contracts/ until OD-4) + producers'
+  owner_repo: embeddedos-stack
+  backup_owner: null
+  gates:
+  - G0
+  depends_on:
+  - EI01
+  adr_refs:
+  - ADR-201
+  - ADR-203
+  contract_refs:
+  - EC01
+  - EC02
+  - EC03
+  - EC04
+  - EC05
+  - EC06
+  - EC07
+  - EC08
+  - EC09
+  - EC10
+  - EC11
+  - EC12
+  - EC13
+  - EC14
+  - EC15
+  - EC16
+  - EC17
+  - EC18
+  increment: null
+  source_refs:
+  - v10.2:EI02
+  - v10.1-review:M13
+  - v10.1-review:M14
+  - T02
+  - T04
+  acceptance_criteria:
+  - Map v10 IDs and EB:B01-B18; publish versioned references to domain-owned schemas; detect
+    incompatible versions and circular dependencies.
+  - The contract index records producer, consumer, current_schema_ref and ref_kind for EC01-EC18
+    (contracts/contract-index.csv)
+  - The contract and schema home is recorded as open decision 4; eos-specs does not exist
+    and no new repository is created until the new-repo criteria are met
+  - Org ADRs live in the embeddedos-org/.github decisions/ register with org-unique numbers;
+    existing numbers are not renumbered; eFPGA local ADRs are prefixed (EFPGA-001 to EFPGA-009)
+  - 'IDs are namespaced: EP0-EP6 planes, EB:Bnn backlog items, ES01-ES07 increments, EIxx
+    integration items'
+  evidence: null
+  github_issue: null
+- id: EI03
+  title: Hardware rights and generation-scope admission
+  status: proposed
+  priority: P0
+  owner_role: hardware + eSec + ebuild maintainers
+  owner_repo:
+  - ePhysicalAI-PCB-Hardware-Designs
+  - eSec
+  - ebuild
+  backup_owner: null
+  gates:
+  - G0
+  - G1
+  depends_on:
+  - EI02
+  adr_refs:
+  - ADR-205
+  - ADR-206
+  contract_refs:
+  - EC03
+  increment: ES03
+  source_refs:
+  - v10.2:EI03
+  - EPHYS-003
+  acceptance_criteria:
+  - Confirm per-file design redistribution rights, product scope, trusted immutable bundle
+    and exact V0-V4 receipts; all protected paths deny before mutation.
+  - Every board design carries a rights label; all-rights-reserved designs are view-only and
+    are not offered as remixable templates
+  - Consumers recompute eligibility from receipts; the producer's eligibility flag is fixed
+    to account for execution_complete
+  evidence: null
+  github_issue: null
+- id: EI04
+  title: Test evidence semantics before promotion
+  status: proposed
+  priority: P0
+  owner_role: EoSim + ebuild + .github maintainers
+  owner_repo:
+  - EoSim
+  - ebuild
+  - .github
+  backup_owner: null
+  gates:
+  - G0
+  - G1
+  - early-lane
+  depends_on:
+  - EI02
+  adr_refs:
+  - ADR-208
+  contract_refs:
+  - EC06
+  increment: null
+  source_refs:
+  - v10.2:EI04
+  - v10.1-review:M04
+  - SEQ-01
+  - T05
+  acceptance_criteria:
+  - Reproduce historical timeout finding; negative fixture returns non-pass; distinguish tool
+    exit, case result, expected timeout, cache lineage and coverage.
+  - Both EoSim engine backends (QEMU and Renode) return non-pass on an unexpected timeout;
+    the unit test that locks in timeout-as-success is inverted; the remaining success-assignment
+    sites are audited
+  - ebuild sim (QEMU stand-in) receipts are labelled and are not EoSim evidence
+  evidence: null
+  github_issue: null
+- id: EI05
+  title: Boot image/handoff and target program contract
+  status: proposed
+  priority: P0
+  owner_role: eBoot + eos + eFirmware maintainers
+  owner_repo:
+  - eBoot
+  - eos
+  - eFirmware
+  backup_owner: null
+  gates:
+  - G1
+  - G4
+  depends_on:
+  - EI02
+  adr_refs:
+  - ADR-205
+  - ADR-207
+  - eBoot ADR-020
+  - eBoot ADR-021
+  - eBoot ADR-022
+  contract_refs:
+  - EC09
+  - EC15
+  - EC16
+  increment: null
+  source_refs:
+  - v10.2:EI05
+  - v10.1-review:M02
+  - v10.1-review:M03
+  - v10.1-review:M13
+  - v10.1-review:M16
+  - T07
+  - T15
+  acceptance_criteria:
+  - Reproduce reported mismatches; agree target-specific formats, trust, length and recovery
+    golden vectors; test actual board and unauthorized/wrong-target flashing.
+  - One boot-handoff ABI (EC15) with a single struct, linker placement and an eos payload-side
+    conformance test against the eBoot commit that eos CI pins
+  - One image-header authority (EC16) named in an ADR, with shared v1 and v2 good and bad
+    vectors; the eFirmware README format claim is corrected
+  - 'The EI05 ADR, decided jointly by eBoot, eos and eFirmware, names one authority for the
+    firmware image header (EC16) and one for the boot-handoff record (EC15); until it is Accepted
+    both formats are frozen and covered by shared good/bad vectors'
+  - eBoot ADR-020 to ADR-022 and the existing eBoot handoff vectors are referenced
+  - eBoot vs MCUboot is a per-target ADR; eBoot is a candidate only for stm32f4-class targets
+    until hardware runs exist
+  evidence: null
+  github_issue: null
+- id: EI06
+  title: Independent build-tool release lane
+  status: proposed
+  priority: P0
+  owner_role: ebuild + .github maintainers
+  owner_repo:
+  - ebuild
+  - .github
+  backup_owner: null
+  gates:
+  - G0
+  - G1
+  - early-lane
+  depends_on:
+  - EI02
+  - EI04
+  - EB:B01
+  - EB:B03
+  - EB:B04
+  - EB:B05
+  - EB:B07
+  adr_refs:
+  - ADR-204
+  - ADR-205
+  - ADR-208
+  contract_refs:
+  - EC05
+  - EC07
+  increment: null
+  source_refs:
+  - v10.2:EI06
+  - SEQ-02
+  - EBUILD-002
+  - EBUILD-003
+  - EOSIM-01
+  acceptance_criteria:
+  - Release host/native fixture without requiring CAD, cloud, EoS OS, enclosure or model;
+    untrusted PR cannot sign.
+  - One tag-triggered release.yml with a tag-equals-version check, a dry-run, publishing only
+    from a green run, and the duplicate release job removed from ci.yml (EBUILD-002, EBUILD-003,
+    EOSIM-01)
+  - ebuild workflows are folded into the allowlisted file names (ci.yml, pr-policy.yml, codeql.yml,
+    scorecard.yml, scheduled.yml, release.yml, docs.yml)
+  - EC07 records a single version source per component
+  - 'The lane does not depend on hardware rights: EB:B07 depends on EB:B02a only'
+  evidence: null
+  github_issue: null
+- id: EI07
+  title: PhysicalAI-CAD draft/validation/generation boundary
+  status: proposed
+  priority: P0
+  owner_role: EoStudio + hardware + ebuild maintainers
+  owner_repo:
+  - EoStudio
+  - ePhysicalAI-PCB-Hardware-Designs
+  - ebuild
+  backup_owner: null
+  gates:
+  - G1
+  - G2
+  depends_on:
+  - EI03
+  - EB:B02b
+  - EB:B08
+  adr_refs:
+  - ADR-204
+  - ADR-205
+  contract_refs:
+  - EC03
+  - EC13
+  increment: ES03
+  source_refs:
+  - v10.2:EI07
+  acceptance_criteria:
+  - Read-only local draft/remix; no hidden remote execution; immutable evidence in validation
+    workspace; reauthorize before protected output/cache and verify byte binding.
+  - EoStudio routes embedded builds through ebuild adapters (see EI21)
+  evidence: null
+  github_issue: null
+- id: EI08
+  title: Reference EnviroSense profile and coherent deployment
+  status: proposed
+  priority: P0
+  owner_role: composer + eos + ebuild + EoSim maintainers
+  owner_repo:
+  - embeddedos-stack
+  - eos
+  - ebuild
+  - EoSim
+  backup_owner: null
+  gates:
+  - G1
+  - G2
+  - G3
+  - G4
+  depends_on:
+  - EI05
+  - EI04
+  - EB:B05
+  - EB:B11
+  - EI15
+  - EI19
+  adr_refs:
+  - ADR-203
+  - ADR-207
+  - ADR-209
+  contract_refs:
+  - EC01
+  - EC08
+  - EC10
+  increment:
+  - ES05
+  - ES06
+  source_refs:
+  - v10.2:EI08
+  - T03
+  - T09
+  - T10
+  - EPHYS-003
+  acceptance_criteria:
+  - Choose exact MCU/gateway and sensor, boot actual target, calibrated observations, local
+    bounded behavior, offline/recovery; no AI dependency for base.
+  - The first physical MCU, gateway, sensor and EnviroSense board are open decision 6; EnviroSense
+    is entered in ePhysicalAI-PCB-Hardware-Designs or based on an existing product there
+  - The profile uses the virtual-device, physical-device and device-gateway profiles of contracts/envirosense-product.example.yaml
+    and lists gateway units in gateway.units[]
+  - One product reaches a gate-mode PASS and CI runs the gate mode for it as a required check
+  - Every component in the profile passes the EI15 admission check
+  evidence: null
+  github_issue: null
+- id: EI09
+  title: Authenticated runtime events, model admission, context
+  status: proposed
+  priority: P0
+  owner_role: eSec + eIPC + eAI + eDB + eos maintainers
+  owner_repo:
+  - eSec
+  - eIPC
+  - eAI
+  - eDB
+  - eos
+  backup_owner: null
+  gates:
+  - G3
+  - G5
+  depends_on:
+  - EI02
+  - EI08
+  - EI19
+  - EI20
+  adr_refs:
+  - ADR-207
+  - ADR-208
+  - eos ADR-014
+  contract_refs:
+  - EC10
+  - EC11
+  - EC14
+  - EC17
+  - EC18
+  increment: ES06
+  source_refs:
+  - v10.2:EI09
+  - v10.1-review:M05
+  - v10.1-review:M09
+  - v10.1-review:M15
+  - T04
+  - T12
+  - T13
+  - T14
+  - T17
+  acceptance_criteria:
+  - Reproduce IPC and inference findings; reject unauthenticated/replay/invalid model; one
+    real workload and resource test before AI claim.
+  - MQTT expiry and correlation are carried in the EC10 envelope; eos/net is the single device
+    client; eos#268 and eos ADR-014 (lwIP) are prerequisites
+  - eDB stays library-mode until provenance, outbox and power-loss tests exist; identity and
+    authorization are delegated to eSec
+  - eIPC records whether its broker, registry, health, policy and audit services stay transport-local
+    or move to eSec/eDB
+  evidence: null
+  github_issue: null
+- id: EI10
+  title: Separated build/maintenance/factory/runtime authorities
+  status: proposed
+  priority: P0
+  owner_role: eSec + hardware + eFirmware + .github maintainers
+  owner_repo:
+  - eSec
+  - ePhysicalAI-PCB-Hardware-Designs
+  - eFirmware
+  - .github
+  backup_owner: null
+  gates:
+  - G1
+  - G4
+  depends_on:
+  - EI03
+  - EI05
+  - EI04
+  adr_refs:
+  - ADR-205
+  contract_refs:
+  - EC09
+  increment: ES07
+  source_refs:
+  - v10.2:EI10
+  - T15
+  acceptance_criteria:
+  - Negative tests prohibit agent, PR or browser from signing/irreversible programming; authorized
+    bench lease, operation and target verification; separate release and installation checks.
+  - ebuild flash gains target-ID readback, a pinned artifact digest and operator confirmation
+    (EC09)
+  - Uses the single device-programming owner recorded under EI21
+  evidence: null
+  github_issue: null
+- id: EI11a
+  title: Standalone developer pilot
+  status: proposed
+  priority: P1
+  owner_role: developer experience (TBD at G0) + ebuild + EoStudio maintainers
+  owner_repo:
+  - ebuild
+  - EoStudio
+  backup_owner: null
+  gates:
+  - early-lane
+  depends_on:
+  - EI06
+  adr_refs:
+  - ADR-204
+  contract_refs:
+  - EC06
+  increment: null
+  source_refs:
+  - v10.2:EI11
+  - SEQ-03
+  acceptance_criteria:
+  - Independent native-tool pilot first; compare exact conditions
+  - Recruit teams and fix the protocol before the pilot; start only after the EI06 release
+    candidate
+  - No physical board, Web Lab, PCB or AI is required; the pilot is not gated at G1
+  evidence: null
+  github_issue: null
+- id: EI11b
+  title: Reference-product pilot publishing
+  status: proposed
+  priority: P1
+  owner_role: developer experience (TBD at G0) + portal + EoStudio maintainers
+  owner_repo:
+  - EoStudio
+  - embeddedos-org.github.io
+  - www.embeddedos.org
+  - eBooks
+  backup_owner: null
+  gates:
+  - G6
+  depends_on:
+  - EI11a
+  - EI08
+  adr_refs:
+  - ADR-204
+  - ADR-208
+  - ADR-209
+  contract_refs:
+  - EC06
+  - EC07
+  increment: null
+  source_refs:
+  - v10.2:EI11
+  - T19
+  - GHIO-01
+  acceptance_criteria:
+  - optional product pilot after EI08 and product evidence; generate support status from scope-bound
+    receipts
+  - Portal status pages are generated from embeddedos-stack manifests and receipts, with links
+    to embeddedos-stack/blob/master
+  - eBooks is a co-owner only if the books move into eBooks; it is an empty scaffold today
+  evidence: null
+  github_issue: null
+- id: EI12
+  title: Funded maintenance and migration ledger
+  status: proposed
+  priority: P0
+  owner_role: composer + release/support maintainers
+  owner_repo: embeddedos-stack
+  backup_owner: null
+  gates:
+  - G0
+  - G7
+  - G8
+  depends_on:
+  - EI01
+  - EI02
+  adr_refs:
+  - ADR-210
+  contract_refs:
+  - EC12
+  increment: null
+  source_refs:
+  - v10.2:EI12
+  - SEQ-04
+  - T20
+  - T21
+  acceptance_criteria:
+  - Open ledger at G0; no LTS promise without named maintainers, dependency coverage, drills,
+    forecast/committed budget, dates and verified release.
+  - Named owners, backups and an independent release reviewer per repository are open decision
+    7; G0 exit needs at least two CODEOWNERS per repository in the first profile
+  evidence: null
+  github_issue: null
+- id: EI13
+  title: Silicon and accelerator research interface
+  status: proposed
+  priority: P2
+  owner_role: epu + eFPGA + hardware + eAI + eos maintainers
+  owner_repo:
+  - epu
+  - eFPGA
+  - ePhysicalAI-PCB-Hardware-Designs
+  - eAI
+  - eos
+  backup_owner: null
+  gates:
+  - X1
+  - X2
+  - X3
+  - X4
+  depends_on:
+  - EI02
+  - EI04
+  adr_refs:
+  - ADR-206
+  - ADR-208
+  contract_refs:
+  - EC04
+  increment: null
+  source_refs:
+  - v10.2:EI13
+  - v10.1-review:M11
+  - EFPGA-1
+  acceptance_criteria:
+  - One measured commodity bottleneck and RTL/FPGA fixture; HSI revision and protected access;
+    ASIC only with rights, signoff, partner, funding; never mandatory.
+  - eFPGA CI runs an RTL simulation step (EFPGA-1)
+  - Hardware-repository RTL is validation fixtures; eFPGA owns the fabric and epu owns the
+    cores
+  evidence: null
+  github_issue: null
+- id: EI14
+  title: Optional agent/site/enterprise profile containment
+  status: proposed
+  priority: P2
+  owner_role: eFlow + eVera + eSyncBridge-Agents + eSec maintainers
+  owner_repo:
+  - eFlow
+  - eVera
+  - eSyncBridge-Agents
+  - eSec
+  backup_owner: null
+  gates:
+  - G9
+  depends_on:
+  - EI09
+  - EI10
+  adr_refs:
+  - ADR-207
+  contract_refs:
+  - EC14
+  increment: null
+  source_refs:
+  - v10.2:EI14
+  - T22
+  acceptance_criteria:
+  - Verify durable execution, resource budgets, scoped connector permissions, context provenance,
+    unknown outcomes, no direct actuator or maintainer/signing authority.
+  - eVera is the optional local-first agent UI (L8); it enters a profile only after the Z3
+    admission criteria (separate identity, tool allowlist, no ambient credentials, budgets,
+    boundary tests) and under the same profile and security rules as every component
+  - The durable-task owner, eFlow or a new gateway workflow owner, is open decision 9
+  evidence: null
+  github_issue: null
+- id: EI15
+  title: G0 security track via private advisories
+  status: proposed
+  priority: P0
+  owner_role: org security coordination (TBD at G0) + maintainers of affected repositories
+  owner_repo: .github
+  backup_owner: null
+  gates:
+  - G0
+  depends_on: []
+  adr_refs:
+  - ADR-205
+  - ADR-207
+  contract_refs: []
+  increment: null
+  source_refs:
+  - v10.1-review:M06
+  - v10.1-review:M17
+  - Phase 1 audit 2026-12-15 (private security record)
+  acceptance_criteria:
+  - Every open private P0/P1 security finding from the Phase 1 audit is tracked as a private
+    security advisory in the affected repository, with an owner
+  - A component with an open private P0 or P1 security finding cannot enter any profile until
+    the finding is fixed or its owner records an acceptance decision
+  - Public documents, issues and pull requests carry no finding details; they refer only to
+    open private security findings (EI15)
+  - G0 exit records an admission status (admitted or not admitted) for each candidate profile
+    component, without details
+  evidence: null
+  github_issue: null
+- id: EI16
+  title: Claims and evidence cleanup
+  status: proposed
+  priority: P0
+  owner_role: maintainers of affected repositories
+  owner_repo:
+  - .github
+  - ebuild
+  - eBoot
+  - eIPC
+  - eAI
+  - ePhysicalAI-PCB-Hardware-Designs
+  - EoSim
+  - eos-health
+  backup_owner: null
+  gates:
+  - G0
+  depends_on: []
+  adr_refs:
+  - ADR-208
+  - baseline ADR-112
+  contract_refs:
+  - EC06
+  - EC07
+  increment: null
+  source_refs:
+  - v10.1-review:M07
+  - v10.1-review:M11
+  - T01
+  - EBUILD-001
+  - EBOOT-001
+  - EBOOT-002
+  - EIPC-02
+  - EAI-01
+  - EPHYS-001
+  - EOSIM-04
+  - EH-01
+  - EH-03
+  acceptance_criteria:
+  - The shared docs.yml lane gains a claim-evidence check that flags compliance, safety, certification
+    and maturity claims without an evidence reference (implements baseline ADR-112)
+  - GitHub releases titled Production Ready or Production Release are retitled to the audited
+    maturity level
+  - 'False compliance and safety documents named in the public Phase 1 report are corrected
+    or removed: EBUILD-001, EBOOT-001, EBOOT-002, EIPC-02, EAI-01, EPHYS-001, EOSIM-04, EH-01,
+    EH-03'
+  - Datasheet claims are linted for unsupported regulatory and maturity claims before a product
+    enters G0 (EPHYS-001)
+  - Every public status statement uses the org maturity scale (Experimental, Alpha, Beta,
+    Release Candidate, Stable, Production Validated) and links evidence
+  evidence: null
+  github_issue: null
+- id: EI17
+  title: Architecture doc set wave 1
+  status: proposed
+  priority: P0
+  owner_role: maintainers of wave 1 repositories
+  owner_repo:
+  - ebuild
+  - ePhysicalAI-PCB-Hardware-Designs
+  - EoSim
+  - EoStudio
+  - embeddedos-stack
+  - eos
+  - eBoot
+  - eFirmware
+  - eSec
+  backup_owner: null
+  gates:
+  - G0
+  depends_on: []
+  adr_refs:
+  - ADR-201
+  - ADR-203
+  contract_refs: []
+  increment: null
+  source_refs:
+  - 'Phase 1 audit 2026-12-15: 0 of 30 repositories complete'
+  acceptance_criteria:
+  - Each wave 1 repository has docs/architecture/{README,SYSTEM-OVERVIEW,COMPONENT-DESIGN,DATA-FLOW,DEPENDENCY-GRAPH,EXECUTION-FLOW,ERROR-HANDLING,SECURITY-ARCHITECTURE}.md
+    with Mermaid diagrams
+  - Each wave 1 repository has an ADR directory (decisions/, or docs/adr for eos and eBoot)
+    with ratification records for the org ADRs it ratifies
+  - Docs-only repositories (eSec until code lands) may use the short variant
+  - No component counts as complete or releasable without documented architecture, design/dependency/implementation
+    flow and automated verification evidence
+  - Later waves cover the remaining ecosystem repositories
+  evidence: null
+  github_issue: null
+- id: EI18
+  title: Evidence store and CI hygiene
+  status: proposed
+  priority: P1
+  owner_role: maintainers + .github
+  owner_repo:
+  - .github
+  - embeddedos-stack
+  - eos-health
+  - EoStudio
+  - eDB
+  backup_owner: null
+  gates:
+  - G0
+  depends_on: []
+  adr_refs:
+  - ADR-208
+  contract_refs:
+  - EC06
+  increment: null
+  source_refs:
+  - T05
+  - ES-02
+  - ES-03
+  - ENI-004
+  acceptance_criteria:
+  - The evidence store, its retention and its owner are named (EC06)
+  - Artifact quota is fixed and uploads are conditional (ES-02, ES-03)
+  - Committed large media are removed with owner approval (eos-health about 236 MB, EoStudio
+    about 98 MB, eDB about 22 MB)
+  - Required jobs use no continue-on-error and no || true
+  - All lanes stay inside the allowlisted workflow files under the .github reusable-workflow-guard
+    and approval gate; reusable calls point at workflows that exist (ENI-004)
+  evidence: null
+  github_issue: null
+- id: EI19
+  title: Gateway base units
+  status: proposed
+  priority: P0
+  owner_role: eos + eSec + eFirmware + eDB maintainers
+  owner_repo:
+  - eos
+  - eSec
+  - eFirmware
+  - eDB
+  backup_owner: null
+  gates:
+  - G0
+  - G3
+  depends_on:
+  - EI02
+  adr_refs:
+  - ADR-207
+  - eos ADR-012
+  contract_refs:
+  - EC10
+  - EC17
+  - EC18
+  increment: ES06
+  source_refs:
+  - v10.1-review:M10
+  - T12
+  - T14
+  acceptance_criteria:
+  - 'Each base unit has an owner, a backup and a zone: eos-trustd (eSec, Z1), eos-auditd (eSec,
+    Z1), eos-deviced (eos, Z2), eos-eventd (eDB adapter, Z2), eos-apid (owner TBD, no org
+    repository, Z2), eos-updated (eFirmware/eBoot, Z4)'
+  - Each unit has a first design record in the owning repository's docs/architecture
+  - eos-trustd and eos-auditd build on the eos ADR-012 provider; every eSec approval path
+    is gated on eos-trustd
+  - Units are listed in gateway.units[] (name, owner, zone, depends_on, readiness, restart)
+    of the EC01 profile
+  - 'Current state recorded: Z1 has no implementation today'
+  evidence: null
+  github_issue: null
+- id: EI20
+  title: eAI model admission and decomposition
+  status: proposed
+  priority: P0
+  owner_role: eAI + eLLM maintainers
+  owner_repo:
+  - eAI
+  - eLLM
+  - eFlow
+  - eBoot
+  - eFirmware
+  - eNI
+  backup_owner: null
+  gates:
+  - G3
+  - G5
+  depends_on:
+  - EI02
+  adr_refs:
+  - ADR-207
+  - ADR-208
+  contract_refs:
+  - EC11
+  - EC14
+  increment: ES06
+  source_refs:
+  - v10.1-review:M05
+  - T17
+  - EAI-01
+  acceptance_criteria:
+  - Unbuilt or unsupported backends return an explicit error, never stub success
+  - Model load verifies digest and signature (EC11) and rejects missing, corrupt or unsigned
+    bundles
+  - Field-bus write paths in eAI move behind the actuator owner
+  - Agent code moves to eFlow, secure-boot code to eBoot, update code to eFirmware, BCI code
+    to eNI, and the LLM catalog and runtime to eLLM; eAI keeps model admission and the tensor
+    runtime
+  - 'EC11 eLLM adapter: eLLM implements the eAI model/task contract; the record states whether
+    the llama.cpp backend in eAI stays as a fallback'
+  evidence: null
+  github_issue: null
+- id: EI21
+  title: Component boundary migrations
+  status: proposed
+  priority: P1
+  owner_role: maintainers of affected repositories
+  owner_repo:
+  - eOffice
+  - eApps
+  - EoStudio
+  - ebuild
+  - eBoot
+  - EoSim
+  - eFPGA
+  - eIPC
+  backup_owner: null
+  gates:
+  - G1
+  - G3
+  - G9
+  depends_on:
+  - EI02
+  adr_refs:
+  - ADR-203
+  - ADR-206
+  - ADR-207
+  contract_refs:
+  - EC07
+  - EC09
+  increment: null
+  source_refs:
+  - T25
+  acceptance_criteria:
+  - eOffice identity moves to eSec, storage to eDB and AI providers to eAI; no repository-local
+    identity authority in EoS profiles
+  - eApps vendored copies are replaced with pinned refs; the catalog schema and apps.json
+    gain digest, signature and compatibility fields
+  - The EoStudio build dispatcher routes embedded targets through ebuild adapters; generic
+    web/mobile builds are a documented exception with no silent fallback
+  - One owner for device programming is named among eBoot eflash.py, ebuild flash and eosim
+    hil flash; the others become thin wrappers; the decision is recorded before EI10 reaches
+    G1
+  - eFPGA consumes the epu roadmap by pinned reference instead of a copied table
+  - eIPC records for its broker, registry, health, policy and audit services whether each stays
+    transport-local in eIPC or moves to eSec or eDB, and moves the ones that move, with tests
+  - 'ebuild functions that overlap other owners are recorded: integration/repos (embeddedos-stack),
+    model/quantize (eAI), flash/monitor, system'
+  evidence: null
+  github_issue: null
+- id: EI22
+  title: Virtual MCU chain
+  status: proposed
+  priority: P0
+  owner_role: ebuild + EoSim maintainers
+  owner_repo:
+  - ebuild
+  - EoSim
+  backup_owner: null
+  gates:
+  - early-lane
+  - G1
+  depends_on:
+  - EB:B01
+  - EI04
+  adr_refs:
+  - ADR-204
+  - ADR-208
+  contract_refs:
+  - EC05
+  - EC06
+  increment: ES02
+  source_refs:
+  - v10.2:F02
+  - SEQ-01
+  - T06
+  - EOSIM-03
+  acceptance_criteria:
+  - A real west build job in an allowlisted workflow builds the ES02 fixture from pinned sources
+  - An ebuild-to-EoSim connector passes the built image and fixture metadata to EoSim
+  - EoSim runs a real QEMU or Renode boot job, not a dry-run, in ci.yml or scheduled.yml;
+    the emulated machine is named
+  - An unexpected timeout returns non-pass (EI04)
+  - Replaces the v10.2 assumption that the ES02 chain already works
+  evidence: null
+  github_issue: null
+sequencing_amendments:
+- id: SEQ-01
+  source: EB:B05 / EB:B11 / EI22
+  decision: Move the minimum real virtual boot result contract and the unexpected-timeout
+    negative test earlier. EB:B11 full HIL remains later. EI04 depends only on EI02, not EB:B05.
+    EB:B05 depends on EI04 and on the new EI22 virtual MCU chain (real west build, ebuild-to-EoSim
+    connector, real emulator boot).
+  status_in_v10_2_1: kept and extended
+- id: SEQ-02
+  source: EB:B13 / EB:B07
+  decision: Preserve EB:B13 product bundle dependencies; create the independent tools release
+    route EI06 requiring applicable tool checks, not EB:B08/EB:B09 CAD/mechanical. EB:B07
+    now depends on EB:B02a only, so EI06 no longer waits on hardware-rights admission (EI03).
+  status_in_v10_2_1: kept; dependency defect fixed
+- id: SEQ-03
+  source: EB:B14 / EI11
+  decision: EI11 is split. EI11a (standalone developer pilot) depends on EI06 and runs in
+    the early lane, starting only after the EI06 release candidate. EI11b (reference-product
+    pilot publishing) is G6. The full product pilot EB:B14 depends on EI11a, EI08 and EI10.
+  status_in_v10_2_1: kept and amended
+- id: SEQ-04
+  source: EB:B18
+  decision: Open support ledger at G0 under EI12. Granting a support term remains G8 after
+    independent release/economics review.
+  status_in_v10_2_1: kept
+- id: SEQ-05
+  source: EB:B12
+  decision: Split product portable/vendor target qualification from the native EoS kernel
+    experiment; both use common tests but no shared qualification credit.
+  status_in_v10_2_1: kept
+- id: SEQ-06
+  source: EB:B15
+  decision: Buildroot first is a small adapter fixture, not a mandate to replace the chosen
+    Yocto product gateway. Actual gateway selection is open decision 6.
+  status_in_v10_2_1: kept; gateway choice linked to open decision 6
+- id: SEQ-07
+  source: EB:B02
+  decision: EB:B02 is split into EB:B02a (core gate coverage, depends on EB:B01 only) and
+    EB:B02b (hardware-scope admission and rights, depends on EB:B02a and EI03). Product items
+    that need rights (EB:B08, EB:B12, EB:B13, EI07) depend on EB:B02b; EB:B07 depends on EB:B02a.
+  status_in_v10_2_1: new
+- id: SEQ-08
+  source: EI15
+  decision: No component enters any profile while it has an open private P0/P1 security finding,
+    unless fixed or owner-accepted. EI08 depends on EI15.
+  status_in_v10_2_1: new
+- id: SEQ-09
+  source: EI09 / EI19 / EI20
+  decision: Runtime authentication and model admission (EI09) wait on gateway base units (EI19)
+    and eAI model admission and decomposition (EI20).
+  status_in_v10_2_1: new

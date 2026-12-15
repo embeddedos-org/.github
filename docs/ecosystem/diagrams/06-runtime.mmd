@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph G["Gateway: Z1, Z2, Z3 and Z4 have distinct identities"]
+    BRK["MQTT broker Z2"] --> EVT["eos-eventd: events and local state Z2"]
+    INF["eAI or eLLM optional bounded inference Z3"] -->|"typed observation"| EVT
+    EVT --> API["eos-apid: operator API Z2"]
+    EVT --> CTX["eDB governed context Z2"]
+    CTX --> AGT["eVera or MCP optional scoped agent Z3"]
+    AGT -->|"proposal only"| WF["Durable workflow Z2: eFlow or new owner, open decision 9"]
+    API --> WF
+    WF --> POL["eos-trustd: eSec trust policy Z1"]
+    POL -->|"scoped decision"| WF
+    WF --> DEVD["eos-deviced: restricted typed request Z2"]
+    DEVD --> EVT
+    UPD["eos-updated: maintenance Z4"]
+  end
+  subgraph D["Device: independent local control Z0"]
+    S["Sensor + HAL and driver"] --> C["Deterministic controller Z0"]
+    C --> LIM["Function-specific protection"]
+    LIM --> ACT["Actuator"]
+    RX["Receiver-side auth, epoch, expiry, bounds"] --> C
+    S --> OBS["Typed observation"]
+  end
+  OBS -->|"typed events"| BRK
+  OBS --> INF
+  DEVD -->|"validated request"| RX
+  C -->|"correlated result"| DEVD
+  FLEET["Z6 optional site fleet"] -->|"desired configuration"| EVT
+  EVT -->|"approved summaries"| FLEET
+  FLEET -->|"signed artifacts"| UPD
+  UPD -->|"authorized update"| C

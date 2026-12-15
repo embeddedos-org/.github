@@ -1,0 +1,446 @@
+{
+  "title": "EoS v10.2.1 source inventory (merged)",
+  "date": "2026-12-15",
+  "organisation": "EmbeddedOS (EoS) Research Foundation",
+  "hash_algorithm": "sha256",
+  "description": "Merges baseline/source-inventory.json (v10 inputs S01-S11) and the v10.2 sources/source-inventory.json (eBuild and v10.2 review inputs). original_sha256 is the hash recorded in the original inventory. published_path is relative to docs/ecosystem/; published_sha256 was computed on 2026-12-15 from the staged published file. Files marked published=false are not part of the public package.",
+  "original_inventories": [
+    {
+      "path": "baseline/source-inventory.json",
+      "original_sha256": "37ea81f1de929cd0f30f95d519cd5289406662cec5d6d8b303b8be7e2e151b0f",
+      "published_path": "baseline/source-inventory.json",
+      "published_sha256": "37ea81f1de929cd0f30f95d519cd5289406662cec5d6d8b303b8be7e2e151b0f",
+      "note": "Kept unchanged in the baseline annex."
+    },
+    {
+      "path": "sources/source-inventory.json",
+      "original_sha256": "254e11115d69e6cdcf6848335a69f42a2ddf4a187dbbd195312b52810cd484a8",
+      "published": false,
+      "note": "Superseded by this merged file; its content is carried in v10_2_inputs below."
+    }
+  ],
+  "baseline_inputs": [
+    {
+      "id": "S01",
+      "filename": "Base_Competitors.rtf",
+      "bytes": 181864,
+      "extracted_words": 2599,
+      "original_sha256": "439a69f16a9cbd7c69223ed421a475a2d26a2aa4ba08f4a2d2e02a410f34e447",
+      "published": false,
+      "note": "v10 baseline input; not shipped in this package, so the original hash cannot be re-verified here."
+    },
+    {
+      "id": "S02",
+      "filename": "EoS_v8_Capability_Adoption_Register(2).json",
+      "bytes": 110326,
+      "extracted_words": 10523,
+      "original_sha256": "85782d68e02fbf2340de2458ac3e52ccbdc9b8c1741d9b9a789e5031bcc8e08b",
+      "published": false,
+      "note": "v10 baseline input; not shipped in this package, so the original hash cannot be re-verified here."
+    },
+    {
+      "id": "S03",
+      "filename": "EoS_v9_Low_Level_Hardware_Silicon_and_Storage_Architecture(1).md",
+      "bytes": 55862,
+      "extracted_words": 7429,
+      "original_sha256": "7df75db3b194cad36a2d5b9ab564fb9bd219878ec0a34d5b56b34c6932ce8c0c",
+      "published": false,
+      "note": "v10 baseline input; not shipped in this package, so the original hash cannot be re-verified here."
+    },
+    {
+      "id": "S04",
+      "filename": "EoS_v9_Master_Silicon_to_Cloud_Architecture(1).md",
+      "bytes": 155287,
+      "extracted_words": 21356,
+      "original_sha256": "91ea407cce2a80c4f4cd62aa6c8c309244fa11c9f904cbc5cea1729c90dfbe61",
+      "published": false,
+      "note": "v10 baseline input; not shipped in this package, so the original hash cannot be re-verified here."
+    },
+    {
+      "id": "S05",
+      "filename": "EoS_v8_Unified_Architecture_and_Service_Adoption_Roadmap(1).md",
+      "bytes": 98895,
+      "extracted_words": 13852,
+      "original_sha256": "23fbbae889484285bc4dfa832f9db330b7ab3995c56dd55a326f55985e31570b",
+      "published": false,
+      "note": "v10 baseline input; not shipped in this package, so the original hash cannot be re-verified here."
+    },
+    {
+      "id": "S06",
+      "filename": "EoS_Entire_Chat_and_Design_Record_2026-11-15(1).md",
+      "bytes": 404119,
+      "extracted_words": 50790,
+      "original_sha256": "459c9be1a4e1497290c0718f193395f788fceb112229959e4ec870f2e9d5acc2",
+      "published": false,
+      "note": "v10 baseline input; not shipped in this package, so the original hash cannot be re-verified here."
+    },
+    {
+      "id": "S07",
+      "filename": "EoS Complete Design Flows and Architectural Specification Notebook.txt",
+      "bytes": 44861,
+      "extracted_words": 5494,
+      "original_sha256": "1cf5f2e7189757d14788c42fc080ceb319495f8a4d58f3f8efef9b2100dc39c9",
+      "published": false,
+      "note": "v10 baseline input; not shipped in this package, so the original hash cannot be re-verified here."
+    },
+    {
+      "id": "S08",
+      "filename": "EoS_Architecture_v8_Redesign-claude.md",
+      "bytes": 15707,
+      "extracted_words": 2377,
+      "original_sha256": "c119490e7b2f74b2b103912004be0b2a560caf130f291147ab93ff7ced36cff0",
+      "published": false,
+      "note": "v10 baseline input; not shipped in this package, so the original hash cannot be re-verified here."
+    },
+    {
+      "id": "S09",
+      "filename": "EoS_Physical_AI_Vision_Document.docx",
+      "bytes": 17217,
+      "extracted_words": 1390,
+      "original_sha256": "84a5e24fe62d6ab8f7cb1bed225881a65c3f62a489f7e70effb7abaa43ae2bf2",
+      "published": false,
+      "note": "v10 baseline input; not shipped in this package, so the original hash cannot be re-verified here."
+    },
+    {
+      "id": "S10",
+      "filename": "EoS_Master_Architecture_Design.md",
+      "bytes": 17327,
+      "extracted_words": 2695,
+      "original_sha256": "a15b0c0bf92017bac3df3697b3992955a8fc0a3aad9404981bdaaf65f29b2ee0",
+      "published": false,
+      "note": "v10 baseline input; not shipped in this package, so the original hash cannot be re-verified here."
+    },
+    {
+      "id": "S11",
+      "filename": "EoS_Strategic_Redesign_Recommended_Option.docx",
+      "bytes": 151045,
+      "extracted_words": 2276,
+      "original_sha256": "7d27f77a0233c6910d03517df0581e571d856c46ef6b3b9cafc067633f22333a",
+      "published": false,
+      "note": "v10 baseline input; not shipped in this package, so the original hash cannot be re-verified here."
+    }
+  ],
+  "v10_2_inputs": {
+    "review_date": "2026-12-15",
+    "inputs": [
+      {
+        "name": "eBuild_Master_Engineering_Design_v2(1).docx",
+        "original_sha256": "dc50da7b87f2bf16a3c57922b4dea6bb3198a6cc48ea20fe340781cce91f6768",
+        "bytes": 196544,
+        "published": false,
+        "note": "Not published (DOCX not copied); the Markdown conversion is published instead."
+      },
+      {
+        "name": "eBuild_Master_Engineering_Design_v2(1).md",
+        "original_sha256": "c76f41c25d9ecf20c6e599c6a92cdc9e542ce9f1b7033e33b757f68b709fdb4d",
+        "bytes": 46744,
+        "published_path": "sources/eBuild_v2_source.md",
+        "published_sha256": "316c88121739018e376651eb0cec3641a53fc5bcdd451ddaef47c218b3a00858",
+        "published_bytes": 47137,
+        "changed": true,
+        "note": "Modified for publication: two internal document links withheld (public-safety) and heading/link formatting normalised for markdownlint; wording otherwise unchanged. See baseline/ANNEX-CHANGES.md."
+      },
+      {
+        "name": "os-registry.seed (1).json",
+        "original_sha256": "c2d470eec4487f95def1b52b5386e3fb03e9498212c1c2b58ca5a80d8c505c70",
+        "bytes": 135049,
+        "published_path": "registry/os-registry.seed.json",
+        "published_sha256": "c2d470eec4487f95def1b52b5386e3fb03e9498212c1c2b58ca5a80d8c505c70",
+        "published_bytes": 135049,
+        "changed": false,
+        "note": "Copied unchanged by the registry step."
+      },
+      {
+        "name": "tool-adoption.seed(1).json",
+        "original_sha256": "e7ad70ba2f17da7671f1de671592be6a8e76cba0334d965e0da0e3c78ae1d039",
+        "bytes": 36741,
+        "published_path": "registry/tool-adoption.seed.json",
+        "published_sha256": "e7ad70ba2f17da7671f1de671592be6a8e76cba0334d965e0da0e3c78ae1d039",
+        "published_bytes": 36741,
+        "changed": false,
+        "note": "Copied unchanged by the registry step."
+      },
+      {
+        "name": "implementation-backlog(1).yaml",
+        "original_sha256": "ba85805a691d2caec2a222f76ad4e0dea570100d8f994930a0368714741f5674",
+        "bytes": 6363,
+        "published_path": "backlog/ebuild-original-backlog.yaml",
+        "published_sha256": "ba85805a691d2caec2a222f76ad4e0dea570100d8f994930a0368714741f5674",
+        "published_bytes": 6363,
+        "changed": false,
+        "note": "Original eBuild backlog, published by the backlog step."
+      },
+      {
+        "name": "os-registry.seed(1).json",
+        "original_sha256": "c2d470eec4487f95def1b52b5386e3fb03e9498212c1c2b58ca5a80d8c505c70",
+        "bytes": 135049,
+        "published_path": "registry/os-registry.seed.json",
+        "published_sha256": "c2d470eec4487f95def1b52b5386e3fb03e9498212c1c2b58ca5a80d8c505c70",
+        "published_bytes": 135049,
+        "changed": false,
+        "note": "Byte-identical duplicate of os-registry.seed (1).json; published once."
+      },
+      {
+        "name": "EoS_v10_Engineering_Specification.md",
+        "original_sha256": "aea717081b40a57ebce33d629b822b3e064ba8cdf99341914c11caadfe689ae6",
+        "bytes": 84283,
+        "published_path": "baseline/EoS_v10_Engineering_Specification.md",
+        "published_sha256": "6495b0bf87956d173da22777836a67957b9c3f4f9eaf98f26c8aab0fd151e8a7",
+        "published_bytes": 86602,
+        "changed": true,
+        "note": "Modified: annex status block, current repository names, dated annex notes, formatting. See baseline/ANNEX-CHANGES.md."
+      },
+      {
+        "name": "EoS_v10_Capability_Register.json",
+        "original_sha256": "5491f840f5d6233f3d27528ec4b63d067feaf4e32189586384ffec641f4a34a6",
+        "bytes": 226341,
+        "published_path": "baseline/capability-register.json",
+        "published_sha256": "56ba722e8413e7485bfa32ece453e26ac0fdfe143be11844b124cb3da34813ba",
+        "published_bytes": 227010,
+        "changed": true,
+        "note": "Modified: 32 owner fields renamed to current repository names; all 292 entries and IDs kept. See baseline/ANNEX-CHANGES.md."
+      },
+      {
+        "name": "EoS_v10_1_Unified_Design_Review_and_Merge_Plan.md",
+        "original_sha256": "135d8843eb9beeb9f8c21989143ea5f0429eb535bc0e44659e5bd82ede7d2790",
+        "bytes": 20334,
+        "published_path": "baseline/EoS_v10_1_Review.md",
+        "published_sha256": "130b507e0ddf4884c672297165c6eceb6bbb3bd13ab29970b7633ebbff474cff",
+        "published_bytes": 21373,
+        "changed": true,
+        "note": "Modified: annex status block, current names, rows M03, M05, M06 and M17 redacted (EI15), formatting. See baseline/ANNEX-CHANGES.md."
+      },
+      {
+        "name": "EoS_Entire_Chat_and_Design_Record_2026-11-15.md",
+        "original_sha256": "459c9be1a4e1497290c0718f193395f788fceb112229959e4ec870f2e9d5acc2",
+        "bytes": 404119,
+        "published": false,
+        "note": "Not published: chat archive, not shipped in the package; hash cannot be re-verified here."
+      }
+    ],
+    "duplicate_os_seed": {
+      "equal_bytes": true,
+      "retained": "os-registry.seed (1).json"
+    },
+    "public_references": [
+      "https://github.com/orgs/embeddedos-org/repositories",
+      "https://github.com/embeddedos-org/ebuild",
+      "https://github.com/embeddedos-org/ePhysicalAI-PCB-Hardware-Designs",
+      "https://github.com/embeddedos-org/ePhysicalAI-PCB-Hardware-Designs/blob/master/docs/hardware-validation-contract-v1.md",
+      "https://embeddedos-org.github.io/stacks/index.html"
+    ],
+    "limitations": "Public documentation and listing, not pinned source audit or hardware execution. Prior local/private findings reported, not independently reproduced."
+  },
+  "superseded_documents": [
+    {
+      "name": "EoS Master Design v2.0",
+      "status": "not shipped in this package",
+      "published": false,
+      "supersession_note": "Superseded by the v10 baseline (baseline/) and by this edition (architecture.md). Kept here only as a source record; no hash is recorded because the file is not shipped."
+    },
+    {
+      "name": "EoS Platform Architecture v0.9",
+      "status": "not shipped in this package",
+      "published": false,
+      "supersession_note": "Superseded by the v10 baseline (baseline/) and by this edition (architecture.md). Kept here only as a source record; no hash is recorded because the file is not shipped."
+    }
+  ],
+  "annex_files": [
+    {
+      "published_path": "baseline/ANNEX-CHANGES.md",
+      "published_sha256": "ecbc8ff9a65073a3e10862d24e747db6c9d29cc20e9af9f0c5982fc58ff40024",
+      "published_bytes": 20695,
+      "package_sha256": null,
+      "note": "New file in v10.2.1."
+    },
+    {
+      "published_path": "baseline/EoS_v10_1_Review.md",
+      "published_sha256": "130b507e0ddf4884c672297165c6eceb6bbb3bd13ab29970b7633ebbff474cff",
+      "published_bytes": 21373,
+      "package_sha256": "135d8843eb9beeb9f8c21989143ea5f0429eb535bc0e44659e5bd82ede7d2790",
+      "changed": true
+    },
+    {
+      "published_path": "baseline/EoS_v10_Engineering_Specification.md",
+      "published_sha256": "6495b0bf87956d173da22777836a67957b9c3f4f9eaf98f26c8aab0fd151e8a7",
+      "published_bytes": 86602,
+      "package_sha256": "aea717081b40a57ebce33d629b822b3e064ba8cdf99341914c11caadfe689ae6",
+      "changed": true
+    },
+    {
+      "published_path": "baseline/capability-register.json",
+      "published_sha256": "56ba722e8413e7485bfa32ece453e26ac0fdfe143be11844b124cb3da34813ba",
+      "published_bytes": 227010,
+      "package_sha256": "5491f840f5d6233f3d27528ec4b63d067feaf4e32189586384ffec641f4a34a6",
+      "changed": true
+    },
+    {
+      "published_path": "baseline/capability-register.md",
+      "published_sha256": "5b599ac2125436052ecbfccfd39e24f29bd1f41058bf0c003f6b5de631392d7b",
+      "published_bytes": 73883,
+      "package_sha256": "5d56866b129ab5e3219deb90ae14c08c24dffc7c0532c13dfedab0293e6839d2",
+      "changed": true
+    },
+    {
+      "published_path": "baseline/competitor-benchmark.md",
+      "published_sha256": "54ab1069222e3d25aeb117a9d1d149f314af57411b0e66f5d85d64db9b6888b2",
+      "published_bytes": 6910,
+      "package_sha256": "a21b3494546fda6f599f60dcb4472f68abecb262ad4a59f8225048029cfa209c",
+      "changed": true
+    },
+    {
+      "published_path": "baseline/component-catalog.md",
+      "published_sha256": "83bc839f44be1e2c2b34cd38b83432a1325b33c5f6e51254136e240c3bb22e2f",
+      "published_bytes": 6383,
+      "package_sha256": "755a1e9ab9a0d7c9826ef41ead96ee4779e0c036f1c225fc4aca3fef50d1d9de",
+      "changed": true
+    },
+    {
+      "published_path": "baseline/contracts/README.md",
+      "published_sha256": "567a441dc19849766243dd9159f44fc16297cfc52e44cab1ed5f95abf0815362",
+      "published_bytes": 945,
+      "package_sha256": "08c5160d64d93168eadb527ebc17e7498618dbddce833dc253c8e0d4ab076e1d",
+      "changed": true
+    },
+    {
+      "published_path": "baseline/contracts/media-buffer-draft.json",
+      "published_sha256": "0cfac766b871e98413b4238bfce16451b480b17645049d7ef26897e8b22ed12b",
+      "published_bytes": 394,
+      "package_sha256": "0cfac766b871e98413b4238bfce16451b480b17645049d7ef26897e8b22ed12b",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/contracts/model-bundle-draft.json",
+      "published_sha256": "ebf9c2b323f599741ab7ecc5d0c6ec1455cd54404ce2d86fc735c9cf44826bd8",
+      "published_bytes": 726,
+      "package_sha256": "ebf9c2b323f599741ab7ecc5d0c6ec1455cd54404ce2d86fc735c9cf44826bd8",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/contracts/observation-draft.json",
+      "published_sha256": "2ee06a57adca80d8c9c9f6409ce498f337b1ce6f5860993ab05e90622c137829",
+      "published_bytes": 603,
+      "package_sha256": "2ee06a57adca80d8c9c9f6409ce498f337b1ce6f5860993ab05e90622c137829",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/contracts/profile-draft.json",
+      "published_sha256": "e924e2342d16b8bc2cea9902c8d680601104d290f7e882941e8a2e2e01f3a3cf",
+      "published_bytes": 798,
+      "package_sha256": "e924e2342d16b8bc2cea9902c8d680601104d290f7e882941e8a2e2e01f3a3cf",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/contracts/release-support-draft.json",
+      "published_sha256": "ba6cad5708d197dd5b2aa9190056588e372126bc68fc0f09a939af72e5443f32",
+      "published_bytes": 956,
+      "package_sha256": "ba6cad5708d197dd5b2aa9190056588e372126bc68fc0f09a939af72e5443f32",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/contracts/request-result-draft.json",
+      "published_sha256": "986cf4ebbb0151f85b1cc58c4e68bdda138f7a38b603b329cc04146ceddc6d46",
+      "published_bytes": 734,
+      "package_sha256": "986cf4ebbb0151f85b1cc58c4e68bdda138f7a38b603b329cc04146ceddc6d46",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/diagrams/01-system.mmd",
+      "published_sha256": "56a9d3d5ffb81afa4e8ba9888a73581e3e5d791b13d961098e9912012c0093f3",
+      "published_bytes": 747,
+      "package_sha256": "56a9d3d5ffb81afa4e8ba9888a73581e3e5d791b13d961098e9912012c0093f3",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/diagrams/02-hardware.mmd",
+      "published_sha256": "ee662e28862abd260b5a379514194747cac0ff8223d7d0deb2c54a6f56cd2571",
+      "published_bytes": 464,
+      "package_sha256": "ee662e28862abd260b5a379514194747cac0ff8223d7d0deb2c54a6f56cd2571",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/diagrams/03-storage.mmd",
+      "published_sha256": "5be085fb0c0974ce8aed4ebdaf2499cba86694958e44aeb8f939bc70c2440b5b",
+      "published_bytes": 505,
+      "package_sha256": "5be085fb0c0974ce8aed4ebdaf2499cba86694958e44aeb8f939bc70c2440b5b",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/diagrams/04-daemon-readiness.mmd",
+      "published_sha256": "7f2b02add153627ec84bd08525ebaa77699af6036eadebed02f308df91a7b63f",
+      "published_bytes": 468,
+      "package_sha256": "7f2b02add153627ec84bd08525ebaa77699af6036eadebed02f308df91a7b63f",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/diagrams/05-update.mmd",
+      "published_sha256": "41b42a156d3e9d556e3a16361eedcaa0ef8f313300e63d8293938544f2b1050b",
+      "published_bytes": 644,
+      "package_sha256": "41b42a156d3e9d556e3a16361eedcaa0ef8f313300e63d8293938544f2b1050b",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/diagrams/06-control-authority.mmd",
+      "published_sha256": "ffd4e97a6662b6dbf6677b1e5d58a10e340034baedad6e4d4ec098c03ff1064e",
+      "published_bytes": 536,
+      "package_sha256": "ffd4e97a6662b6dbf6677b1e5d58a10e340034baedad6e4d4ec098c03ff1064e",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/diagrams/07-engineering.mmd",
+      "published_sha256": "9256db40afa7e56e65c0a284e8922bb2bce9d31a0abaebefa6ab103f47fb5501",
+      "published_bytes": 545,
+      "package_sha256": "9256db40afa7e56e65c0a284e8922bb2bce9d31a0abaebefa6ab103f47fb5501",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/diagrams/08-gates.mmd",
+      "published_sha256": "4fcb8d4b88d8aa6bf0592a9321f07a0f1f4969836abd1453c4f757fce036dd4b",
+      "published_bytes": 409,
+      "package_sha256": "4fcb8d4b88d8aa6bf0592a9321f07a0f1f4969836abd1453c4f757fce036dd4b",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/diagrams/README.md",
+      "published_sha256": "51f5ea1b1de12163ec5e07f18226458af4243e8a7a6cf4ef5f5bcfa0625c6f75",
+      "published_bytes": 5233,
+      "package_sha256": "c8034f0f44e54457febfde94e4db5421e12ca89012119d0d4f67168dcd7de12a",
+      "changed": true
+    },
+    {
+      "published_path": "baseline/flow-matrix.csv",
+      "published_sha256": "aa665618db1b88b4f3a532ee9418131bcf09a631dd4c350bea594319a7c48e04",
+      "published_bytes": 5036,
+      "package_sha256": "aa665618db1b88b4f3a532ee9418131bcf09a631dd4c350bea594319a7c48e04",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/hardware-engineering-reference.md",
+      "published_sha256": "0893773766164fec2e370fc2f68c8a8bd00b739407cb29039ab62376412ed0e7",
+      "published_bytes": 58744,
+      "package_sha256": "8df35e235099af41713075a7fb68c711b4d7cc436bc1b005df1cf79f6dc8a4b9",
+      "changed": true
+    },
+    {
+      "published_path": "baseline/roadmap.md",
+      "published_sha256": "25e8e6e026828139d34a894775e023cf86784f657977bb654add0e804327536e",
+      "published_bytes": 8615,
+      "package_sha256": "c41ba8991ad4ae7426c32e0ae78a9cf67e412d66b402e705043432aedebff964",
+      "changed": true
+    },
+    {
+      "published_path": "baseline/source-inventory.json",
+      "published_sha256": "37ea81f1de929cd0f30f95d519cd5289406662cec5d6d8b303b8be7e2e151b0f",
+      "published_bytes": 2459,
+      "package_sha256": "37ea81f1de929cd0f30f95d519cd5289406662cec5d6d8b303b8be7e2e151b0f",
+      "changed": false
+    },
+    {
+      "published_path": "baseline/source-reconciliation.md",
+      "published_sha256": "da5453ba429ecd69c12f1038f397c15ad9c52fb75da7dbcc589e7836f8d97348",
+      "published_bytes": 9677,
+      "package_sha256": "34c346a8a49517be9c3b0019936977bde24d314aab02b315c89bfdecee75aeeb",
+      "changed": true
+    }
+  ]
+}
