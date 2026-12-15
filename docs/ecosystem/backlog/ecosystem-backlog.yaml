@@ -1908,7 +1908,7 @@ items:
   - Release titles and notes claim nothing beyond the attached evidence (EI16 rule)
   - A repository whose release path failed on its recent tags is recorded as having no working release path until one release succeeds
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/.github#60
 - id: EI28
   title: Typed results and not-run reporting in component repositories
   status: proposed
@@ -1953,7 +1953,7 @@ items:
   - Deploy or release jobs that only echo are removed or reported as not run
   - Coverage targets that CI never measures are removed or measured
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/.github#61
 - id: EI29
   title: Contract index coverage for unlisted interfaces
   status: proposed
@@ -1982,7 +1982,7 @@ items:
   - EC03 names one authoritative receipt-verification implementation in ebuild
   - Every new row states producer, consumer, authority, schema reference, minimum semantics and a negative test
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/embeddedos-stack#71
 - id: EI30
   title: Trust-zone and plane placement for unplaced components
   status: proposed
@@ -2019,7 +2019,7 @@ items:
   - eVera's operating-mode names are mapped to Z0 to Z6 in the glossary or renamed
   - Each placement cites the repository paths it covers
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/.github#62
 - id: EI31
   title: Domain-package (L10) integration path
   status: proposed
@@ -2056,7 +2056,7 @@ items:
   - Capability register entries H11 and V1029 are allocated to backlog items or marked deferred
   - Any HIL-through-EoSim plan names an EoSim descriptor, fixture and job
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eos-health#114
 - id: EI32
   title: Application package lifecycle
   status: proposed
@@ -2090,7 +2090,7 @@ items:
   - The eApps catalog is derived from selected stack artifacts; images eApps does not own are removed or referenced by pin
   - Catalog entries carry digest, signature and compatibility fields (with EI21)
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eApps#104
 - id: EI33
   title: Owners for unassigned components and tracks
   status: proposed
@@ -2124,7 +2124,7 @@ items:
   - The eNet home-systems and EV-charging tracks are placed relative to ADR-209 (in scope, deferred or out of scope)
   - The eFirmware roadmap item on signature generation is reconciled with ADR-205 decision 1
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/.github#63
 - id: EI34
   title: Board-ID derivation for board descriptors
   status: proposed
@@ -2153,7 +2153,7 @@ items:
   - Each consumer's ci.yml checks that the board ID resolves at the pinned commit
   - The hardware repository's boards/README.md stops naming eos descriptors as the source of truth
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ePhysicalAI-PCB-Hardware-Designs#152
 - id: EI35
   title: Licence and version metadata consistency
   status: proposed
@@ -2190,7 +2190,7 @@ items:
   - Each repository has one version source; other version strings are generated from it or removed
   - A repository without a LICENSE file adds one or states its rights explicitly
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eOffice#142
 sequencing_amendments:
 - id: SEQ-01
   source: EB:B05 / EB:B11 / EI22
