@@ -70,7 +70,7 @@ def decide(event_name: str, pull_request: Mapping[str, Any] | None,
                        if r.get("state") == "APPROVED" and is_trusted(r, trusted_bots))
     if approvers:
         return True, "approved by " + ", ".join(approvers)
-    return False, "waiting for an approving review from a maintainer or a trusted review bot"
+    return False, "waiting for an approving review from an owner, member, collaborator or trusted review bot"
 
 
 def load_trusted_bots(policy_path: Path) -> set[str]:
@@ -120,7 +120,7 @@ def write_outputs(approved: bool, reason: str) -> None:
                 fh.write(f"CI/CD runs: {reason}.\n")
             else:
                 fh.write(f"CI/CD skipped: {reason}.\n\nThe pull request's CI/CD jobs start after an "
-                         "approving review from a maintainer or a trusted review bot. A manual run "
+                         "approving review from an owner, member, collaborator or trusted review bot. A manual run "
                          "(Actions → the workflow → Run workflow) starts only the jobs that the "
                          "workflow allows by hand, which is not always the full pull-request set.\n")
 
