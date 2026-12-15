@@ -54,7 +54,7 @@ named repositories' default branches on 2026-12-15:
    | Drafting and preview | No. Output is always labelled unapproved | User workspace (EoStudio, local files) |
    | Evidence production (V0–V4) | No. Runs in the hardware-owned validation workspace | ePhysicalAI-PCB-Hardware-Designs |
    | Protected generation | Yes: a verified V0–V4 bundle for the requested product, plus rights and scope | ebuild `HardwareGenerationGate` |
-   | Release signing | Yes: independent release policy and reviewer | Release signer under `.github` release rules; never ebuild itself |
+   | Release signing | Yes: independent release policy and reviewer | Release signer under the release policy (policy owner `.github` release rules or eSec, open decision OD-11); never ebuild itself |
    | Manufacturing and factory programming | Yes: work order, fixture, operator, exact artifact, target identity | Factory role (Z4); eFirmware and eBoot programming contract (EC09) |
    | Field installation and update | Yes: authenticated manifest, compatibility, rollback floor, maintenance mode | Device-side eBoot and eFirmware (Z4) |
 

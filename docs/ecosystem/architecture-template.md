@@ -13,7 +13,7 @@ Every repository keeps its architecture in `docs/architecture/`. This template f
 3. **Gaps are explicit.** Each file ends with a "Gaps" table: gap, evidence, the backlog item or issue that tracks it, or "untracked" if none does yet.
 4. **Security findings stay private.** SECURITY-ARCHITECTURE describes trust boundaries, assets, controls that exist and controls the design requires. It never describes a weakness, a missing check on a specific code path, an exploit or the location of a defect. Open security findings are tracked through private advisories (EI15); the file says so in one sentence and gives no details.
 5. **Mermaid diagrams.** Each file has at least one Mermaid diagram (` ```mermaid ` block). Diagrams show current state unless their caption says "target".
-6. **Organisation IDs as defined.** Use ADR-201 to ADR-210, EC01 to EC19, EP0 to EP6, L0 to L10, EB:B01 to EB:B18, EI01 to EI26, OD-1 to OD-10 and the gates G0 to G9 exactly as the [glossary](glossary.md) defines them. Repository-local ADRs keep their local numbers.
+6. **Organisation IDs as defined.** Use ADR-201 to ADR-210, EC01 to EC19, EP0 to EP6, L0 to L10, EB:B01 to EB:B18, EI01 to EI35, OD-1 to OD-12 and the gates G0 to G9 exactly as the [glossary](glossary.md) defines them. Repository-local ADRs keep their local numbers.
 7. **Size follows the variant.** A short variant may make each section a few sentences, but it keeps all eight files and every heading.
 
 ## Required header in each file

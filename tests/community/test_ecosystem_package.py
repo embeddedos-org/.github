@@ -21,7 +21,7 @@ SPEC.loader.exec_module(MODULE)
 
 BACKLOG = Path("docs/ecosystem/backlog/ecosystem-backlog.yaml")
 ARCHITECTURE = Path("docs/ecosystem/architecture.md")
-G4_ROW_ITEMS = "| EI05, EI08, EI10; EB:B13 |"
+G4_ROW_ITEMS = "| EI05, EI08, EI10, EI27; EB:B13 |"
 DIAGRAM = Path("docs/ecosystem/diagrams/01-ecosystem.mmd")
 FIRST_EMPTY_DEPS = "  depends_on: []\n"
 
@@ -129,7 +129,7 @@ class EcosystemPackageTest(unittest.TestCase):
 
     def test_gate_table_row_missing_backlog_item_fails(self) -> None:
         # EI10 has gate G4 in the backlog; drop it from the G4 row and add EI15, which has no G4 gate.
-        replace_once(self.tmp / ARCHITECTURE, G4_ROW_ITEMS, "| EI05, EI08, EI15; EB:B13 |")
+        replace_once(self.tmp / ARCHITECTURE, G4_ROW_ITEMS, "| EI05, EI08, EI15, EI27; EB:B13 |")
         errors = MODULE.check_package(self.tmp)
         self.assertTrue(any("gate row G4: omits EI10" in e for e in errors), errors)
         self.assertTrue(any("gate row G4: lists EI15 without gate G4" in e for e in errors), errors)

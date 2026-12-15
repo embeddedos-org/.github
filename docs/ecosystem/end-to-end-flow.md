@@ -257,7 +257,7 @@ Current state of stage 5 on 2026-12-15, per repository:
 | --- | --- |
 | Purpose | Turn a candidate into a signed, reviewed release for one of three scopes (independent tool, physical design kit, integrated runtime stack). ebuild prepares the candidate; an independent reviewer and a separate signer authorize it (ADR-205). |
 | Actors | Change author; independent release reviewer (not the author); release signer under the release policy; composer maintainers for integrated releases. |
-| Owning repos | Each producing repository for its own component release; embeddedos-stack for integrated releases; `.github` for the shared workflow guard, approval gate and reusable supply-chain workflows; eSec for signing policy (target owner). |
+| Owning repos | Each producing repository for its own component release; embeddedos-stack for integrated releases; `.github` for the shared workflow guard, approval gate and reusable supply-chain workflows; the owner of the signing policy is undecided between `.github` release rules and eSec ([open decision 11](open-decisions.md)). |
 | Inputs | Candidate artifacts, receipts, stack lock, SBOM, hardware BOM where applicable, licence notices, provenance and the hardware authorization reference where applicable. |
 | Outputs and artifacts | Signed artifacts; a release record that references the project lock and stack lock digests, artifact inventory, receipts, SBOMs, provenance and signature verification; release notes stating exact scope and limitations. |
 | Contracts and ADRs | EC06, EC07, EC08, EC12. ADR-204, ADR-205, ADR-208, ADR-210. |
@@ -372,7 +372,7 @@ Engineering artifacts, device identity and release authority never collapse into
 | Protected generation | ebuild `HardwareGenerationGate` | Z5 | 3, 4 | Allow a protected generator after verifying the exact bundle, request, rights and scope | Act as a release signature, factory permission or device activation | EB:B02a, EB:B02b |
 | Composition | embeddedos-stack maintainers | Z5 | 6 | Pin tested combinations; record profiles and support | Sign artifacts; override component owners' releases | EC08 negative tests |
 | Release review | Independent reviewer, not the change author | Z5 | 7 | Approve or reject a candidate | Be the author; be an agent | F24 |
-| Release signing | Release signer under eSec release policy | Z5 (isolated) | 7 | Sign approved candidates | Export keys; sign unapproved candidates; run inside agent or untrusted CI identity | F24, F25, F31 |
+| Release signing | Release signer under the release policy (policy owner: open decision 11) | Z5 (isolated) | 7 | Sign approved candidates | Export keys; sign unapproved candidates; run inside agent or untrusted CI identity | F24, F25, F31 |
 | Factory programming | Factory or lab operator | Z4 factory sub-role | 8 | Program an exact target with an exact signed artifact under a work order | Change OTP or eFuses automatically; program unsigned or wrong-target images | EI10 acceptance |
 | Identity enrolment | `trustd` (eSec, target) | Z1 | 8 | Enrol a unique device identity in an approved lifecycle state | Enrol duplicates; export raw keys | F27, F29 |
 | Maintenance and update | `updated` (eFirmware and eBoot integration) | Z4 | 11 | Stage and install approved images in maintenance mode | Hold a release-signing key; accept calls from ordinary workflows or agents | F18, F20, F30 |
@@ -436,15 +436,26 @@ Each blocker below is a concrete gap found by a direct source check of the named
 19. **Stage 10: application components duplicate core services.** eOffice runs its own identity, storage and AI providers; eApps vendors plain copies of other repositories with no digest, signature or compatibility fields. Fix: EI21.
 20. **Stage 10: no owner for durable gateway workflows.** eFlow today is host-only dataflow authoring. Fix: EI14 and EI19, after [open decision 9](open-decisions.md).
 21. **Stage 9 and 10: open private security findings.** Some components have open private P0 or P1 security findings. Fix: EI15 (private advisories); affected components stay out of every profile until fixed or owner-accepted.
-22. **All stages: no architecture documentation set.** No repository has the eight-file `docs/architecture` set required by the organisation engineering standard. Fix: EI17 (wave 1: ebuild, ePhysicalAI-PCB-Hardware-Designs, EoSim, EoStudio, embeddedos-stack, eos, eBoot, eFirmware, eSec).
+22. **All stages: no architecture documentation set.** No repository has the eight-file `docs/architecture` set required by the organisation engineering standard on its default branch; draft sets for 30 repositories were opened as pull requests on 2026-12-15. Fix: EI17 (wave 1: ebuild, ePhysicalAI-PCB-Hardware-Designs, EoSim, EoStudio, embeddedos-stack, eos, eBoot, eFirmware, eSec).
 23. **Stage 8 and 9: no physical target.** The first physical MCU, gateway, sensor and EnviroSense board are undecided, and no repository supports Infineon KIT_PSE84. Fix: EI08, after [open decision 6](open-decisions.md).
 24. **Stage 2 and 6: contract homes are unsettled.** No shared specifications repository exists, and EC01 has no `project.yaml` schema. Fix: EI02 and EB:B03, after [open decision 4](open-decisions.md); no new repository until the new-repository criteria are met.
+
+25. **Stage 7: component release lanes do not conform.** Many producing repositories have two release-creating paths, no tag-equals-version check, failing release runs on recent tags, no checksums, SBOM or provenance, and no single version source (repository architecture documents, 2026-12-15). Fix: EI27; the signing-policy owner is [open decision 11](open-decisions.md).
+26. **Stage 5: stubs and skipped suites count as success outside EoSim.** Scaffold paths, platform adapters, canned AI endpoints, placeholder suites and all-skipped smoke runs return success in several component repositories, and echo-only deploy jobs pass. EI04 covers EoSim and ebuild only. Fix: EI28.
+27. **Stage 2, 6 and 10: interfaces with no contract row.** Application catalog and packages, application-to-AI requests, application identity and storage, portal use of hardware facts, the eFlow flow document, EoSim tool surfaces, eNI interfaces, domain-package outputs and the eBooks exercise format have no row in the contract index. Fix: EI29.
+28. **Stage 9 and 10: components with no trust zone.** The boot path, website and portals, eNI, eosllm-server, cross-host eIPC, eOffice, the eBrowser runtime host, the eSyncBridge-Agents nodes surface, the eDB service and L10 domain packages have no zone in ADR-207 or architecture.md section 5.3. Fix: EI30.
+29. **All stages: domain packages are outside the flow.** eos-health and eos-aero appear in no flow stage, contract or release scope, and their firmware does not use eos components. Fix: EI31.
+30. **Stage 7, 9 and 11: application packages have no lifecycle.** No stage describes releasing, installing or updating an application package, and no owner enforces application permissions. Fix: EI32.
+31. **Stage 2 and 12: components with no owner.** The eos host build tool, several eAI framework parts, three shared `.github` services and several repository tracks have no target owner in the design. Fix: EI33, with [open decision 7](open-decisions.md).
+32. **Stage 3 and 4: board descriptor authority is reversed.** eos, EoSim and eBoot descriptors carry no board ID, and the hardware repository names eos descriptors as its source of truth, against ADR-206. Fix: EI34.
+33. **Stage 7: licence and version metadata disagree.** Licence statements and version strings disagree within at least fourteen repositories. Fix: EI35, with EI16.
+34. **Stage 1: two portals or one.** The design keeps two generated portals, while a proposal in embeddedos-org.github.io would merge it into the website. Decide: [open decision 12](open-decisions.md).
 
 ## Related documents
 
 - [architecture.md](architecture.md): planes, layers, zones and ownership.
 - [adoption-map.md](adoption-map.md): role, audited maturity and adoption actions for all 33 repositories.
-- [open-decisions.md](open-decisions.md): the ten decisions this design records but does not make.
+- [open-decisions.md](open-decisions.md): the twelve decisions this design records but does not make.
 - [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml): every backlog item cited above, with gates, owners, dependencies and acceptance criteria.
 - [contracts/contract-index.csv](contracts/contract-index.csv): EC01 to EC19 with producer, consumer, authority and current schema reference.
 - [baseline/flow-matrix.csv](baseline/flow-matrix.csv): baseline runtime flows F01 to F34.

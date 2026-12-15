@@ -29,6 +29,8 @@ repository and, when closed, in an ADR or a ratification record.
 | [OD-8](#od-8-developer-stack-versus-devkit) | Does `developer-stack` replace the planned `devkit` profile? | No | EI08, EI11a, ADR-203, ADR-204 |
 | [OD-9](#od-9-durable-workflow-owner-on-the-gateway) | Does eFlow or a new owner run durable gateway workflows? | No | EI09, EI14, EI19, ADR-207 |
 | [OD-10](#od-10-priority-of-the-eosim-hil-evidence-item) | Should EB:B11 (EoSim simulation and HIL evidence) become P0, since P0 item EI08 depends on it? | No | EI08, EB:B11 |
+| [OD-11](#od-11-owner-of-the-release-signing-policy) | Does `.github` release rules or eSec own the release-signing policy? | No | EI10, EI27, EB:B13, ADR-205 |
+| [OD-12](#od-12-two-portals-or-one) | Does embeddedos-org.github.io stay a separate generated portal or merge into the website? | No | EI11b, EB:B06, EI29, EI30 |
 
 ## OD-1: Single organisation inventory authority
 
@@ -295,6 +297,55 @@ unchanged into this edition (backlog items EI08 and EB:B11).
 **Who decides.** Maintainers of EoSim, ebuild and embeddedos-stack.
 
 **Blocks.** EI08 sequencing; EB:B11 scheduling.
+
+## OD-11: Owner of the release-signing policy
+
+**Question.** ADR-205 decision 1 puts the release signer under `.github` release rules,
+while end-to-end flow stage 7 and its authority table named eSec as the owner of the
+signing policy. Which repository owns the policy that the release signer follows?
+
+**Options.**
+
+| Option | Notes |
+| --- | --- |
+| A. `.github` release rules | Matches ADR-205 as drafted and the shared `release.yml` workflows `.github` already hosts. |
+| B. eSec | Matches the flow chapter and eSec's security-policy role; eSec would join the ADR-205 ratifiers. |
+| C. Split | eSec owns the policy text; `.github` owns the reusable workflow that enforces it. |
+
+**Evidence.** The two statements disagree in this package (ADR-205 decision 1 versus
+end-to-end flow stage 7, as drafted on 2026-12-15); the eSec repository architecture
+documents recorded the conflict.
+
+**Recommendation.** None.
+
+**Who decides.** Maintainers of `.github`, eSec and embeddedos-stack.
+
+**Blocks.** ADR-205 ratification; EI10; EI27; EB:B13.
+
+## OD-12: Two portals or one
+
+**Question.** architecture.md section 7 and flow stage 1 keep embeddedos-org.github.io
+as one of two generated portals. `docs/merge-proposal.md` in that repository proposes
+porting its unique content to `www.embeddedos.org` and redirecting or archiving it. Which
+does the organisation adopt?
+
+**Options.**
+
+| Option | Notes |
+| --- | --- |
+| A. Keep two portals | Both are generated from embeddedos-stack and the hardware repository; duplicated content is merged. |
+| B. Merge into the website | One portal; embeddedos-org.github.io redirects and is archived after its content moves. |
+
+**Evidence.** The merge proposal is marked PROPOSAL in embeddedos-org.github.io; the
+design keeps both portals (architecture.md section 7). The embeddedos-org repository is
+also described as pending merge or retirement.
+
+**Recommendation.** None.
+
+**Who decides.** Maintainers of embeddedos-org.github.io, `www.embeddedos.org` and
+embeddedos-org.
+
+**Blocks.** EI11b; EB:B06; the portal rows of EI29 and EI30.
 
 ## Already decided, not open
 

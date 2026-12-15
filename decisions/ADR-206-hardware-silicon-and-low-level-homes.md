@@ -98,11 +98,11 @@ Negative:
 | --- | --- | --- |
 | Canon check: historical hardware repository names appear only in `crosswalk.md` and `baseline/` | `.github` `docs.yml` (product canon check) | EI02 |
 | Inventory check: no repository named eHAL, eDrivers or another CAD engine exists in the chosen inventory | `.github` `scheduled.yml` | EI01 |
-| Descriptor derivation: every eos, EoSim and eBoot board descriptor names a board ID that resolves in the hardware repository at a pinned commit | eos, EoSim, eBoot `ci.yml` | EI13, EC04 |
+| Descriptor derivation: every eos, EoSim and eBoot board descriptor names a board ID that resolves in the hardware repository at a pinned commit | eos, EoSim, eBoot `ci.yml` | EI34, EC04 |
 | One schema copy: `board.schema.yaml` exists in one authority; other copies are generated and checked for equality | ebuild `ci.yml` | EI21 |
 | eFPGA RTL simulation with iverilog and verilator lint | eFPGA `ci.yml` | EI13 |
 | eFPGA roadmap reference resolves to a pinned epu commit | eFPGA `ci.yml` | EI13 |
-| HAL v2 conformance tests (status return, timeout, capacity) exist for each migrated HAL group | eos `ci.yml` | EI17 (architecture); HAL v2 migration item (to be added to the backlog at G0) |
+| HAL v2 conformance tests (status return, timeout, capacity) exist for each migrated HAL group | eos `ci.yml` | EI23, EC17 |
 
 ## Supersedes and relations
 

@@ -1773,6 +1773,7 @@ items:
   - void writes, the bool gpio_read and SPI/I2C calls without a timeout are replaced, with a deprecation window for existing callers
   - Status codes use the EC17 namespaced status/error contract
   - Host unit tests and at least one board or emulator test cover timeout and error paths
+  - eos local ADR-015, which says the HAL API does not change, is amended or superseded
   - No arbitrary MMIO from userspace agents; kernel or RTOS drivers by default
   evidence: null
   github_issue: embeddedos-org/eos#638
@@ -1861,6 +1862,335 @@ items:
   - A media-edge profile may use the contract only after a capture-to-release test on the exact target
   evidence: null
   github_issue: embeddedos-org/eos#639
+- id: EI27
+  title: Component release-lane conformance
+  status: proposed
+  priority: P1
+  owner_role: maintainers of each producing repository; .github maintainers for the shared release workflow
+  owner_repo:
+  - .github
+  - eos
+  - eBoot
+  - eFirmware
+  - eDB
+  - eAI
+  - eLLM
+  - eIPC
+  - eOffice
+  - eApps
+  - eBrowser
+  - eVera
+  - eSyncBridge-Agents
+  - eFlow
+  - eFPGA
+  - eos-health
+  - eos-aero
+  - ePhysicalAI-PCB-Hardware-Designs
+  - EoStudio
+  backup_owner: null
+  gates:
+  - G4
+  depends_on:
+  - 'EB:B03'
+  - 'EB:B13'
+  adr_refs:
+  - ADR-204
+  - ADR-205
+  contract_refs:
+  - EC07
+  increment: null
+  source_refs:
+  - Repository architecture documents, 2026-12-15 (docs/architecture/ Gaps tables in each owner repository)
+  acceptance_criteria:
+  - Each producing repository has exactly one tag-triggered release path, in the allowlisted release.yml; no other workflow creates releases
+  - The release job fails when the tag does not equal the repository's single version source
+  - Each release attaches checksums, an SBOM, provenance and an EC07 component manifest
+  - Release titles and notes claim nothing beyond the attached evidence (EI16 rule)
+  - A repository whose release path failed on its recent tags is recorded as having no working release path until one release succeeds
+  evidence: null
+  github_issue: null
+- id: EI28
+  title: Typed results and not-run reporting in component repositories
+  status: proposed
+  priority: P1
+  owner_role: maintainers of each listed repository; .github maintainers for shared CI templates
+  owner_repo:
+  - .github
+  - ebuild
+  - eos
+  - eNI
+  - eOffice
+  - eDB
+  - eVera
+  - eSyncBridge-Agents
+  - embeddedos-stack
+  - eApps
+  - EoStudio
+  - eFirmware
+  - eLLM
+  - eAI
+  - eos-health
+  - eFPGA
+  - epu
+  - embeddedos-org
+  backup_owner: null
+  gates:
+  - G0
+  - G1
+  depends_on:
+  - EI04
+  adr_refs:
+  - ADR-208
+  contract_refs:
+  - EC06
+  increment: null
+  source_refs:
+  - Repository architecture documents, 2026-12-15 (docs/architecture/ Gaps tables in each owner repository)
+  acceptance_criteria:
+  - No scaffold, adapter, endpoint or test returns success without doing the work; such paths return an explicit not-run or unsupported status
+  - Placeholder, stub and all-skipped suites are reported as not run and are never counted as passes in CI summaries or published test counts
+  - CI jobs that cover a component emit typed results (pass, fail, blocked, not run, unsupported, cancelled) for an exact target and artifact, using the EC06 fields once EI04 defines them
+  - Deploy or release jobs that only echo are removed or reported as not run
+  - Coverage targets that CI never measures are removed or measured
+  evidence: null
+  github_issue: null
+- id: EI29
+  title: Contract index coverage for unlisted interfaces
+  status: proposed
+  priority: P1
+  owner_role: embeddedos-stack composer maintainers (contract index owner); .github maintainers
+  owner_repo:
+  - embeddedos-stack
+  - .github
+  backup_owner: null
+  gates:
+  - G0
+  depends_on:
+  - EI02
+  adr_refs:
+  - ADR-203
+  contract_refs:
+  - EC01
+  - EC03
+  - EC14
+  increment: null
+  source_refs:
+  - Repository architecture documents, 2026-12-15 (docs/architecture/ Gaps tables in each owner repository)
+  acceptance_criteria:
+  - 'The contract index gains a row, or a recorded decision that no row is needed, for: the application catalog entry and package (eApps); application-to-AI inference requests (eOffice and eApps to eAI); application identity (eSec) and storage (eDB) consumers; portal consumption of hardware facts and rights labels; the eFlow flow document shared with EoStudio, ebuild and EoSim; the EoSim MCP, REST and HIL surfaces; eNI biosignal frames, intent events and stimulation commands; domain-package outputs; the eBooks exercise format'
+  - EC01 lists eos's own eos.yaml reader as a consumer
+  - EC03 names one authoritative receipt-verification implementation in ebuild
+  - Every new row states producer, consumer, authority, schema reference, minimum semantics and a negative test
+  evidence: null
+  github_issue: null
+- id: EI30
+  title: Trust-zone and plane placement for unplaced components
+  status: proposed
+  priority: P1
+  owner_role: .github design maintainers with the maintainers of each listed repository
+  owner_repo:
+  - .github
+  - eBoot
+  - eNI
+  - eLLM
+  - eIPC
+  - eOffice
+  - eBrowser
+  - eSyncBridge-Agents
+  - eDB
+  - eVera
+  - www.embeddedos.org
+  - embeddedos-org.github.io
+  - eos-health
+  backup_owner: null
+  gates:
+  - G3
+  depends_on: []
+  adr_refs:
+  - ADR-205
+  - ADR-207
+  contract_refs: []
+  increment: null
+  source_refs:
+  - Repository architecture documents, 2026-12-15 (docs/architecture/ Gaps tables in each owner repository)
+  acceptance_criteria:
+  - 'architecture.md section 5.3 or ADR-207 assigns a zone (Z0 to Z6), or states ''outside every profile'', for: eBoot stage-0 and stage-1 boot verification and slot selection; the website and portals including server-side form endpoints; eNI inference code and its stimulation path; eosllm-server; the eIPC cross-host TCP/TLS transport; eOffice; the eBrowser runtime host; the eSyncBridge-Agents nodes surface; the eDB HTTP service, container image, UI prototype and assistant; L10 domain packages and their cloud web services'
+  - The adoption map gives every repository a layer (L0 to L10) or plane (EP0 to EP6)
+  - eVera's operating-mode names are mapped to Z0 to Z6 in the glossary or renamed
+  - Each placement cites the repository paths it covers
+  evidence: null
+  github_issue: null
+- id: EI31
+  title: Domain-package (L10) integration path
+  status: proposed
+  priority: P2
+  owner_role: eos-health and eos-aero maintainers with eos runtime and .github design maintainers
+  owner_repo:
+  - eos-health
+  - eos-aero
+  - eos
+  - .github
+  backup_owner: null
+  gates:
+  - G9
+  depends_on:
+  - EI29
+  - EI30
+  adr_refs:
+  - ADR-204
+  - ADR-206
+  - ADR-207
+  contract_refs:
+  - EC01
+  - EC06
+  - EC10
+  - EC17
+  - EC18
+  increment: null
+  source_refs:
+  - Repository architecture documents, 2026-12-15 (docs/architecture/ Gaps tables in each owner repository)
+  acceptance_criteria:
+  - The design states how a domain package's firmware uses eos/hal, eos/drivers and eos/net, or how a package built on a third-party RTOS relates to the L2 to L5 owners
+  - ADR-204 states which release scope a domain package uses
+  - The design states whether domain devices must use the EC10, EC17 and EC18 envelopes
+  - Capability register entries H11 and V1029 are allocated to backlog items or marked deferred
+  - Any HIL-through-EoSim plan names an EoSim descriptor, fixture and job
+  evidence: null
+  github_issue: null
+- id: EI32
+  title: Application package lifecycle
+  status: proposed
+  priority: P2
+  owner_role: eApps maintainers with eOffice, eBrowser, embeddedos-stack and eSec maintainers
+  owner_repo:
+  - eApps
+  - eOffice
+  - eBrowser
+  - embeddedos-stack
+  - eSec
+  backup_owner: null
+  gates:
+  - G9
+  depends_on:
+  - EI29
+  - EI30
+  adr_refs:
+  - ADR-203
+  - ADR-205
+  - ADR-207
+  contract_refs:
+  - EC07
+  - EC09
+  increment: null
+  source_refs:
+  - Repository architecture documents, 2026-12-15 (docs/architecture/ Gaps tables in each owner repository)
+  acceptance_criteria:
+  - The end-to-end flow describes how an application package is released (stage 7), installed (stage 9) and updated (stage 11)
+  - One owner is named for application installation and permission enforcement
+  - The eApps catalog is derived from selected stack artifacts; images eApps does not own are removed or referenced by pin
+  - Catalog entries carry digest, signature and compatibility fields (with EI21)
+  evidence: null
+  github_issue: null
+- id: EI33
+  title: Owners for unassigned components and tracks
+  status: proposed
+  priority: P1
+  owner_role: maintainers of the listed repositories; decisions recorded under open decision 7
+  owner_repo:
+  - .github
+  - eos
+  - eAI
+  - eNI
+  - eSyncBridge-Agents
+  - eNet
+  - epu
+  - eFirmware
+  - eApps
+  backup_owner: null
+  gates:
+  - G0
+  depends_on: []
+  adr_refs:
+  - ADR-201
+  - ADR-206
+  - ADR-207
+  contract_refs: []
+  increment: null
+  source_refs:
+  - Repository architecture documents, 2026-12-15 (docs/architecture/ Gaps tables in each owner repository)
+  acceptance_criteria:
+  - 'The architecture.md ownership table names a target owner, or ''retire'', for: the eos host build tool (cmd/eos, core, backends, systems, pkg); the eAI parts EI20 does not place (inference router, policy engine and guardrails, adaptive and federated learning hooks, sensor fusion, SBOM tracking, network helpers); the install-eosim action, reusable server.json check and llms.txt drift check run by .github; the eSyncBridge-Agents timesheet and audit-ingest deliverables; the eNI local policy engine and IP geolocation client; the eApps JavaScript authentication helper'
+  - Artifacts planned in epu that ADR-206 and EC11 assign elsewhere are moved to their owners or dropped
+  - The eNet home-systems and EV-charging tracks are placed relative to ADR-209 (in scope, deferred or out of scope)
+  - The eFirmware roadmap item on signature generation is reconciled with ADR-205 decision 1
+  evidence: null
+  github_issue: null
+- id: EI34
+  title: Board-ID derivation for board descriptors
+  status: proposed
+  priority: P1
+  owner_role: ePhysicalAI-PCB-Hardware-Designs maintainers with eos, EoSim and eBoot maintainers
+  owner_repo:
+  - ePhysicalAI-PCB-Hardware-Designs
+  - eos
+  - EoSim
+  - eBoot
+  backup_owner: null
+  gates:
+  - G1
+  depends_on:
+  - EI03
+  adr_refs:
+  - ADR-206
+  contract_refs:
+  - EC04
+  increment: null
+  source_refs:
+  - Repository architecture documents, 2026-12-15 (docs/architecture/ Gaps tables in each owner repository)
+  acceptance_criteria:
+  - ePhysicalAI-PCB-Hardware-Designs publishes a stable board ID for each board
+  - eos, EoSim and eBoot board descriptors carry the board ID and a pinned hardware commit
+  - Each consumer's ci.yml checks that the board ID resolves at the pinned commit
+  - The hardware repository's boards/README.md stops naming eos descriptors as the source of truth
+  evidence: null
+  github_issue: null
+- id: EI35
+  title: Licence and version metadata consistency
+  status: proposed
+  priority: P1
+  owner_role: maintainers of each listed repository
+  owner_repo:
+  - eOffice
+  - eAI
+  - eBoot
+  - eLLM
+  - eNI
+  - eApps
+  - eVera
+  - eIPC
+  - EoStudio
+  - eFPGA
+  - eos-aero
+  - eos-health
+  - embeddedos-org
+  - embeddedos-org.github.io
+  backup_owner: null
+  gates:
+  - G0
+  depends_on:
+  - EI16
+  adr_refs:
+  - ADR-205
+  contract_refs: []
+  increment: null
+  source_refs:
+  - Repository architecture documents, 2026-12-15 (docs/architecture/ Gaps tables in each owner repository)
+  acceptance_criteria:
+  - LICENSE, package manifests, docs/manifest.json, CITATION.cff, site footers and source headers state the same licence; hardware licence statements agree with the EI03 rights labels
+  - Each repository has one version source; other version strings are generated from it or removed
+  - A repository without a LICENSE file adds one or states its rights explicitly
+  evidence: null
+  github_issue: null
 sequencing_amendments:
 - id: SEQ-01
   source: EB:B05 / EB:B11 / EI22

@@ -54,7 +54,7 @@ Repositories that have no ecosystem role yet:
 | F07 release/recovery | ES07 | Mapped to EB:B13 and EI10. |
 | "baseline B01/B03" in v10.2 §12.1 | EB:B01 and EB:B03 (baseline and version reconciliation; versioned manifest and artifact contracts) | In the baseline capability register, B01 is eRegistry and B03 is eDM. v10.2 meant the eBuild items, not the register entries. |
 | Baseline flow IDs F01-F34, register IDs F01-F12, register family Bnn | unchanged | They keep their baseline meaning. |
-| EI01 to EI14 | unchanged, except EI11 (split) | New items EI15 to EI26 are added. |
+| EI01 to EI14 | unchanged, except EI11 (split) | New items EI15 to EI35 are added. |
 | EC01 to EC14 | unchanged | New contracts EC15 boot-handoff ABI, EC16 firmware image format, EC17 status/error, EC18 time/counter, EC19 media buffer. |
 | eFPGA local decisions 001 to 009 | EFPGA-001 to EFPGA-009 | Avoids collision with the reserved org range ADR-001 to ADR-011. |
 
