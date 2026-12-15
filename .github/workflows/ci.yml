@@ -199,8 +199,8 @@ jobs:
   # request that changes the allowlist is checked against its own version.
   workflow-guard:
     name: Workflow allowlist
-    # Runs on every pull request, approved or not; not again for a review.
-    if: github.event_name != 'pull_request_review'
+    # Runs on every event, including an approval: an approval can cancel the
+    # pull-request run that was still checking, so the review run checks again.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
