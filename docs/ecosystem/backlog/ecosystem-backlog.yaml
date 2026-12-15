@@ -162,7 +162,7 @@ items:
   - Vendored eos/eBoot snapshots follow eos ADR-019 (Proposed) using the ADR-017 mechanism;
     layers/* get provenance pins and the same drift guard
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#556
   original_depends_on: []
 - id: EB:B02a
   title: HardwareGenerationGate core coverage
@@ -232,7 +232,7 @@ items:
   - Denial tests for missing rights, wrong scope and wrong product assert no output mutation
     and no cache materialization
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#557
 - id: EB:B03
   title: Versioned manifest and artifact contracts
   status: proposed
@@ -266,7 +266,7 @@ items:
     release.json references both
   - build.yaml gains a schema discriminator and unknown-key warnings
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#558
   original_depends_on:
   - EB:B01
 - id: EB:B04
@@ -299,7 +299,7 @@ items:
     plus the new doctor --target option
   - --backend auto reports ambiguity instead of silently taking the first match
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#559
   original_depends_on:
   - EB:B03
 - id: EB:B05
@@ -341,7 +341,7 @@ items:
   - ebuild firmware.py is named the authoritative Zephyr adapter; the eos C zephyr_backend
     is recorded as a separate path
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#560
   original_depends_on:
   - EB:B03
   - EB:B04
@@ -376,7 +376,7 @@ items:
   - Scoring rubric names the aggregation, threshold, rater and date; review quarterly to match
     EB:B18
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#561
   original_depends_on:
   - EB:B03
 - id: EB:B07
@@ -407,7 +407,7 @@ items:
   - Native no-op/header-change tests; two clean builds compared
   - The no-compile-graph rule applies to the new cross-component DAG only
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#562
   original_depends_on:
   - EB:B03
   - EB:B05
@@ -443,7 +443,7 @@ items:
   - Re-import and verify pin-net parity; required ERC evidence
   - ERC/DRC and parity are re-run from source in CI with a pinned kicad-cli
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ePhysicalAI-PCB-Hardware-Designs#148
   original_depends_on:
   - EB:B02
   - EB:B03
@@ -474,7 +474,7 @@ items:
   - Generate STEP/STL/3MF with mesh, clearance and mounting checks
   - Print and measure reference enclosure
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ePhysicalAI-PCB-Hardware-Designs#149
   original_depends_on:
   - EB:B08
 - id: EB:B10
@@ -515,7 +515,7 @@ items:
   - The lab route excludes analytics tags and carries its own CSP and WASM MIME type
   - PhysicalAI-CAD and Web Lab are proposed and exist in no repository today
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/EoStudio#148
   original_depends_on:
   - EB:B03
   - EB:B08
@@ -550,7 +550,7 @@ items:
   - Test receipts (EC06) are implemented; the existing MCP server, REST/WebSocket API and
     hil flash path are recorded in EoSim architecture docs
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/EoSim#190
   original_depends_on:
   - EB:B05
   - EB:B03
@@ -597,7 +597,7 @@ items:
   - The HAL v2 requirement (explicit status, bounded timeout, ownership, reset) is recorded
     as not met today, with a migration plan in eos
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eos#616
   original_depends_on:
   - EB:B02
   - EB:B05
@@ -643,7 +643,7 @@ items:
   - Reuse reusable-sbom and reusable-kev-scan with one KEV owner; pin actions by SHA (EBOOT-006);
     use hashed lockfiles
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#563
   original_depends_on:
   - EB:B02
   - EB:B07
@@ -684,7 +684,7 @@ items:
   - Starts from the EI11a standalone pilot results; measures EnviroSense profiles only where
     product evidence exists
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#564
   original_depends_on:
   - EB:B04
   - EB:B05
@@ -718,7 +718,7 @@ items:
   - No repository has Infineon KIT_PSE84 support today; adoption needs a new ModusToolbox
     adapter and board profile (open decision 6)
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#565
   original_depends_on:
   - EB:B05
   - EB:B07
@@ -750,7 +750,7 @@ items:
   - Tenant isolation, cancellation and rollback tests
   - One ROS 2 workspace fixture
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#566
   original_depends_on:
   - EB:B07
   - EB:B13
@@ -787,7 +787,7 @@ items:
   - One actual model backend result with resource and accuracy evidence
   - License checks for user-installed vendor tooling
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#567
   original_depends_on:
   - EB:B05
   - EB:B13
@@ -820,7 +820,7 @@ items:
   - Publish support dates, target scopes, security maintenance and migration policy
   - Review registry and adoption priorities quarterly
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/.github#55
   original_depends_on:
   - EB:B06
   - EB:B13
@@ -872,7 +872,7 @@ items:
   - Record the efab toolkit relocation decision (open decision 5); efab output is advisory
     only, never V0-V4 evidence (ES-04)
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/embeddedos-stack#66
 - id: EI02
   title: Cross-repository contract index and namespaced IDs
   status: proposed
@@ -926,7 +926,7 @@ items:
   - 'IDs are namespaced: EP0-EP6 planes, EB:Bnn backlog items, ES01-ES07 increments, EIxx
     integration items'
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/embeddedos-stack#67
 - id: EI03
   title: Hardware rights and generation-scope admission
   status: proposed
@@ -959,7 +959,7 @@ items:
   - Consumers recompute eligibility from receipts; the producer's eligibility flag is fixed
     to account for execution_complete
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ePhysicalAI-PCB-Hardware-Designs#150
 - id: EI04
   title: Test evidence semantics before promotion
   status: proposed
@@ -994,7 +994,7 @@ items:
     sites are audited
   - ebuild sim (QEMU stand-in) receipts are labelled and are not EoSim evidence
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/EoSim#191
 - id: EI05
   title: Boot image/handoff and target program contract
   status: proposed
@@ -1043,7 +1043,7 @@ items:
   - eBoot vs MCUboot is a per-target ADR; eBoot is a candidate only for stm32f4-class targets
     until hardware runs exist
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eBoot#262
 - id: EI06
   title: Independent build-tool release lane
   status: proposed
@@ -1090,7 +1090,7 @@ items:
   - EC07 records a single version source per component
   - 'The lane does not depend on hardware rights: EB:B07 depends on EB:B02a only'
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#569
 - id: EI07
   title: PhysicalAI-CAD draft/validation/generation boundary
   status: proposed
@@ -1122,7 +1122,7 @@ items:
     workspace; reauthorize before protected output/cache and verify byte binding.
   - EoStudio routes embedded builds through ebuild adapters (see EI21)
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/EoStudio#149
 - id: EI08
   title: Reference EnviroSense profile and coherent deployment
   status: proposed
@@ -1173,7 +1173,7 @@ items:
   - One product reaches a gate-mode PASS and CI runs the gate mode for it as a required check
   - Every component in the profile passes the EI15 admission check
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/embeddedos-stack#68
 - id: EI09
   title: Authenticated runtime events, model admission, context
   status: proposed
@@ -1225,7 +1225,7 @@ items:
   - eIPC records whether its broker, registry, health, policy and audit services stay transport-local
     or move to eSec/eDB
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eSec#21
 - id: EI10
   title: Separated build/maintenance/factory/runtime authorities
   status: proposed
@@ -1259,7 +1259,7 @@ items:
     (EC09)
   - Uses the single device-programming owner recorded under EI21
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eSec#22
 - id: EI11a
   title: Standalone developer pilot
   status: proposed
@@ -1287,7 +1287,7 @@ items:
     candidate
   - No physical board, Web Lab, PCB or AI is required; the pilot is not gated at G1
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#570
 - id: EI11b
   title: Reference-product pilot publishing
   status: proposed
@@ -1323,7 +1323,7 @@ items:
     to embeddedos-stack/blob/master
   - eBooks is a co-owner only if the books move into eBooks; it is an empty scaffold today
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/EoStudio#150
 - id: EI12
   title: Funded maintenance and migration ledger
   status: proposed
@@ -1354,7 +1354,7 @@ items:
   - Named owners, backups and an independent release reviewer per repository are open decision
     7; G0 exit needs at least two CODEOWNERS per repository in the first profile
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/embeddedos-stack#69
 - id: EI13
   title: Silicon and accelerator research interface
   status: proposed
@@ -1392,7 +1392,7 @@ items:
   - Hardware-repository RTL is validation fixtures; eFPGA owns the fabric and epu owns the
     cores
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/epu#3
 - id: EI14
   title: Optional agent/site/enterprise profile containment
   status: proposed
@@ -1425,7 +1425,7 @@ items:
     boundary tests) and under the same profile and security rules as every component
   - The durable-task owner, eFlow or a new gateway workflow owner, is open decision 9
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eFlow#30
 - id: EI15
   title: G0 security track via private advisories
   status: proposed
@@ -1455,7 +1455,7 @@ items:
   - G0 exit records an admission status (admitted or not admitted) for each candidate profile
     component, without details
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/.github#56
 - id: EI16
   title: Claims and evidence cleanup
   status: proposed
@@ -1507,7 +1507,7 @@ items:
   - Every public status statement uses the org maturity scale (Experimental, Alpha, Beta,
     Release Candidate, Stable, Production Validated) and links evidence
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/.github#57
 - id: EI17
   title: Architecture doc set wave 1
   status: proposed
@@ -1544,7 +1544,7 @@ items:
     flow and automated verification evidence
   - Later waves cover the remaining ecosystem repositories
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#571
 - id: EI18
   title: Evidence store and CI hygiene
   status: proposed
@@ -1579,7 +1579,7 @@ items:
   - All lanes stay inside the allowlisted workflow files under the .github reusable-workflow-guard
     and approval gate; reusable calls point at workflows that exist (ENI-004)
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/.github#58
 - id: EI19
   title: Gateway base units
   status: proposed
@@ -1619,7 +1619,7 @@ items:
     of the EC01 profile
   - 'Current state recorded: Z1 has no implementation today'
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eos#629
 - id: EI20
   title: eAI model admission and decomposition
   status: proposed
@@ -1660,7 +1660,7 @@ items:
   - 'EC11 eLLM adapter: eLLM implements the eAI model/task contract; the record states whether
     the llama.cpp backend in eAI stays as a fallback'
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eAI#199
 - id: EI21
   title: Component boundary migrations
   status: proposed
@@ -1708,7 +1708,7 @@ items:
   - 'ebuild functions that overlap other owners are recorded: integration/repos (embeddedos-stack),
     model/quantize (eAI), flash/monitor, system'
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eOffice#140
 - id: EI22
   title: Virtual MCU chain
   status: proposed
@@ -1744,7 +1744,7 @@ items:
   - An unexpected timeout returns non-pass (EI04)
   - Replaces the v10.2 assumption that the ES02 chain already works
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/ebuild#572
 - id: EI23
   title: HAL v2 contract migration
   status: proposed
@@ -1775,7 +1775,7 @@ items:
   - Host unit tests and at least one board or emulator test cover timeout and error paths
   - No arbitrary MMIO from userspace agents; kernel or RTOS drivers by default
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eos#638
 - id: EI24
   title: eBrowser isolation implementation
   status: proposed
@@ -1801,7 +1801,7 @@ items:
   - The JavaScript web-app, mobile and extension subprojects are split or documented as separate products
   - eBrowser enters an operator profile (L9) only after these tests pass
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eBrowser#123
 - id: EI25
   title: EoStudio desktop PhysicalAI-CAD workspace
   status: proposed
@@ -1832,7 +1832,7 @@ items:
   - The UI labels draft, validation blocked, build verified, physical verified and released states
   - Export only content whose rights allow redistribution (EI03)
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/EoStudio#152
 - id: EI26
   title: Media-buffer contract
   status: proposed
@@ -1860,7 +1860,7 @@ items:
   - High-rate streams never travel over MCP unless a contract explicitly allows it
   - A media-edge profile may use the contract only after a capture-to-release test on the exact target
   evidence: null
-  github_issue: null
+  github_issue: embeddedos-org/eos#639
 sequencing_amendments:
 - id: SEQ-01
   source: EB:B05 / EB:B11 / EI22

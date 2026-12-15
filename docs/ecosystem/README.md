@@ -29,6 +29,23 @@ When two documents disagree, apply these rules in order:
 
 "Current state" always means evidence on 2026-12-15. "Target" always means this proposal.
 
+## Tracking on GitHub
+
+Every backlog item has an issue in its primary owning repository (its `github_issue` field in the backlog), grouped under ten epics in this repository, and every ecosystem repository has an adoption issue under epic E0. Issues carry the `ecosystem-v10.2.1` label.
+
+| Epic | Scope |
+| --- | --- |
+| [E0](https://github.com/embeddedos-org/.github/issues/45) | Adoption in every ecosystem repository |
+| [E1](https://github.com/embeddedos-org/.github/issues/46) | G0: truth, contracts, scopes and security admission |
+| [E2](https://github.com/embeddedos-org/.github/issues/47) | Early engineering release lane |
+| [E3](https://github.com/embeddedos-org/.github/issues/48) | Hardware design, PhysicalAI-CAD and protected generation |
+| [E4](https://github.com/embeddedos-org/.github/issues/49) | G1-G2: board bring-up, boot, control and storage |
+| [E5](https://github.com/embeddedos-org/.github/issues/50) | G3-G4: connectivity, trust and lifecycle |
+| [E6](https://github.com/embeddedos-org/.github/issues/51) | G5: intelligence (AI profile only) |
+| [E7](https://github.com/embeddedos-org/.github/issues/52) | G6: EnviroSense reference-product pilot |
+| [E8](https://github.com/embeddedos-org/.github/issues/53) | G7-G8: maintainability and funded long-term support |
+| [E9](https://github.com/embeddedos-org/.github/issues/54) | G9 expansion and X1-X4 research |
+
 ## Reading order
 
 | Order | Document | Read it to learn |

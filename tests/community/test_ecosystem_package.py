@@ -3,6 +3,7 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import re
 import shutil
 import sys
 import tempfile
@@ -82,7 +83,11 @@ class EcosystemPackageTest(unittest.TestCase):
         self.assertViolation("duplicate id EB:B01")
 
     def test_missing_item_field_fails(self) -> None:
-        replace_once(self.tmp / BACKLOG, "  github_issue: null\n", "")
+        path = self.tmp / BACKLOG
+        text = path.read_text(encoding="utf-8")
+        removed = re.sub(r"(?m)^  github_issue: embeddedos-org/.*\n", "", text, count=1)
+        self.assertNotEqual(removed, text)
+        path.write_text(removed, encoding="utf-8")
         self.assertViolation("missing fields: github_issue")
 
     def test_diagram_drift_fails(self) -> None:
