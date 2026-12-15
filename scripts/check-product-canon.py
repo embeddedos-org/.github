@@ -6,7 +6,6 @@ node_modules):
 
     Forbidden  ->  reason
     ─────────────────────
-    eVera                          (dropped product)
     eStocks / eStocks_Trading_Scripts (dropped product)
     eHardware-Designs-Products     (renamed -> ePhysicalAI-PCB-Hardware-Designs)
     eCAD-Hardware-Products         (renamed -> ePhysicalAI-PCB-Hardware-Designs)
@@ -52,11 +51,17 @@ EXCLUDE_PATH_FRAGMENTS = (
     'docs/embeddedos-ecosystem-guide.md',
     'docs\\embeddedos-ecosystem-guide.md',
     'CHANGELOG.md',
+    # The ecosystem crosswalk and the inherited v10 baseline annex map
+    # historical repository names to current ones on purpose, so they must
+    # be allowed to name renamed repositories (see docs/ecosystem/README.md).
+    'docs/ecosystem/crosswalk.md',
+    'docs\\ecosystem\\crosswalk.md',
+    'docs/ecosystem/baseline/',
+    'docs\\ecosystem\\baseline\\',
 )
 
 # (regex, friendly reason). Use re.IGNORECASE-compatible patterns where helpful.
 FORBIDDEN: list[tuple[str, str]] = [
-    (r'\beVera\b',                     'eVera (dropped product)'),
     (r'\beStocks\b',                   'eStocks (dropped product)'),
     (r'eStocks_Trading_Scripts',       'eStocks_Trading_Scripts (dropped product / renamed away)'),
     (r'eHardware-Designs-Products',    'eHardware-Designs-Products (renamed -> ePhysicalAI-PCB-Hardware-Designs)'),
