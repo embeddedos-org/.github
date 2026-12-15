@@ -54,8 +54,8 @@ Repositories that have no ecosystem role yet:
 | F07 release/recovery | ES07 | Mapped to EB:B13 and EI10. |
 | "baseline B01/B03" in v10.2 §12.1 | EB:B01 and EB:B03 (baseline and version reconciliation; versioned manifest and artifact contracts) | In the baseline capability register, B01 is eRegistry and B03 is eDM. v10.2 meant the eBuild items, not the register entries. |
 | Baseline flow IDs F01-F34, register IDs F01-F12, register family Bnn | unchanged | They keep their baseline meaning. |
-| EI01 to EI14 | unchanged, except EI11 (split) | New items EI15 to EI22 are added. |
-| EC01 to EC14 | unchanged | New contracts EC15 boot-handoff ABI, EC16 firmware image format, EC17 status/error, EC18 time/counter. |
+| EI01 to EI14 | unchanged, except EI11 (split) | New items EI15 to EI26 are added. |
+| EC01 to EC14 | unchanged | New contracts EC15 boot-handoff ABI, EC16 firmware image format, EC17 status/error, EC18 time/counter, EC19 media buffer. |
 | eFPGA local decisions 001 to 009 | EFPGA-001 to EFPGA-009 | Avoids collision with the reserved org range ADR-001 to ADR-011. |
 
 ## c. Baseline ADR-101 to ADR-114 and v10.2.1 ADR-201 to ADR-210
@@ -74,7 +74,7 @@ The org ADR register lives in `embeddedos-org/.github` under `decisions/` (see [
 | ADR-108 | Separate data, command, result, maintenance, engineering and trust traffic | Kept by ADR-207 | Baseline proposal; ADR-207 Proposed |
 | ADR-109 | Local-first; MQTT event path, optional MCP, ROS 2 and media paths | Kept by ADR-207 | Baseline proposal; ADR-207 Proposed |
 | ADR-110 | Base LTS target 5 years after qualified GA; sponsored extension | Constrained by ADR-210: maintenance records start now, a support declaration comes later, and no multi-year promise is made yet | Baseline proposal constrained; ADR-210 Proposed |
-| ADR-111 | Media and world-model contracts first-class | Retained, not re-planned. The baseline media-buffer draft has no EC row yet | Baseline proposal |
+| ADR-111 | Media and world-model contracts first-class | Retained. The baseline media-buffer draft becomes EC19 (EI26) | Baseline proposal |
 | ADR-112 | No silent stubs, no broad production claims, independent evidence and signatures | Implemented through EI16 (claims and evidence cleanup) and ADR-208 | Baseline proposal; ADR-208 Proposed |
 | ADR-113 | EPU, FPGA/ASIC and other research are independent promotions | Kept. ADR-206 names epu and eFPGA as research homes; EI13 tracks the interface | Baseline proposal; ADR-206 Proposed |
 | ADR-114 | Nonclinical equipment monitoring first; domain packages isolated | Kept by ADR-209 | Baseline proposal; ADR-209 Proposed |

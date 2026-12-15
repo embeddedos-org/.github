@@ -33,7 +33,7 @@ Each stage has one table with the same ten rows:
 | Owning repos | Repositories (from the 33 in the organisation) that own the stage's behaviour. |
 | Inputs | What the stage consumes. |
 | Outputs and artifacts | What the stage produces. |
-| Contracts and ADRs | Cross-project contracts EC01 to EC18 ([contract index](contracts/contract-index.csv)) and the org ADRs that govern the stage. |
+| Contracts and ADRs | Cross-project contracts EC01 to EC19 ([contract index](contracts/contract-index.csv)) and the org ADRs that govern the stage. |
 | Gates and backlog | Product gates G0 to G9, research gates X1 to X4, the early engineering lane, and the backlog items in [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml). |
 | Evidence and CI lane | The evidence a reviewer needs, and the allowlisted workflow file that must produce it. "TBD" means no job exists or has been named yet. |
 | Current state (2026-12-15) | What exists today, what is missing, and the audited maturity of the owning repos from the Phase 1 audit. |
@@ -444,9 +444,9 @@ Each blocker below is a concrete gap found by a direct source check of the named
 
 - [architecture.md](architecture.md): planes, layers, zones and ownership.
 - [adoption-map.md](adoption-map.md): role, audited maturity and adoption actions for all 33 repositories.
-- [open-decisions.md](open-decisions.md): the nine decisions this design records but does not make.
+- [open-decisions.md](open-decisions.md): the ten decisions this design records but does not make.
 - [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml): every backlog item cited above, with gates, owners, dependencies and acceptance criteria.
-- [contracts/contract-index.csv](contracts/contract-index.csv): EC01 to EC18 with producer, consumer, authority and current schema reference.
+- [contracts/contract-index.csv](contracts/contract-index.csv): EC01 to EC19 with producer, consumer, authority and current schema reference.
 - [baseline/flow-matrix.csv](baseline/flow-matrix.csv): baseline runtime flows F01 to F34.
 - [glossary.md](glossary.md) and [crosswalk.md](crosswalk.md).
 - [decisions/README.md](../../decisions/README.md): the org ADR register.

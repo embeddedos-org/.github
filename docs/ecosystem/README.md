@@ -38,9 +38,9 @@ When two documents disagree, apply these rules in order:
 | 3 | [architecture.md](architecture.md) | The full architecture: planes and layers, ownership, engineering and hardware planes, runtime, release scopes, evidence, execution plan |
 | 4 | [adoption-map.md](adoption-map.md) | What each of the 33 repositories ratifies, documents and owns |
 | 5 | [../../decisions/README.md](../../decisions/README.md) | The organisation ADR register and ADR-201 to ADR-210 |
-| 6 | [open-decisions.md](open-decisions.md) | The nine decisions maintainers still have to make |
+| 6 | [open-decisions.md](open-decisions.md) | The ten decisions maintainers still have to make |
 | 7 | [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml) | Every work item with owner, gate, dependencies and acceptance criteria |
-| 8 | [contracts/contract-index.csv](contracts/contract-index.csv) | The 18 cross-project contracts EC01 to EC18 and their current bindings |
+| 8 | [contracts/contract-index.csv](contracts/contract-index.csv) | The 19 cross-project contracts EC01 to EC19 and their current bindings |
 | 9 | [glossary.md](glossary.md) and [crosswalk.md](crosswalk.md) | Acronyms, ID families and the map from older names and IDs |
 
 ## File map
@@ -53,10 +53,10 @@ When two documents disagree, apply these rules in order:
 | [adoption-map.md](adoption-map.md) | Per-repository adoption table for all 33 repositories |
 | [glossary.md](glossary.md) | Acronyms and ID families |
 | [crosswalk.md](crosswalk.md) | Historical names and IDs mapped to this edition |
-| [open-decisions.md](open-decisions.md) | Open decisions OD-1 to OD-9 |
-| [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml) | Unified backlog: EB:B01 to EB:B18 (EB:B02 split into EB:B02a and EB:B02b) and EI01 to EI22 (EI11 split into EI11a and EI11b) |
+| [open-decisions.md](open-decisions.md) | Open decisions OD-1 to OD-10 |
+| [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml) | Unified backlog: EB:B01 to EB:B18 (EB:B02 split into EB:B02a and EB:B02b) and EI01 to EI26 (EI11 split into EI11a and EI11b) |
 | [backlog/ebuild-original-backlog.yaml](backlog/ebuild-original-backlog.yaml) | The original eBuild backlog, unchanged |
-| [contracts/contract-index.csv](contracts/contract-index.csv) | Contract index EC01 to EC18 |
+| [contracts/contract-index.csv](contracts/contract-index.csv) | Contract index EC01 to EC19 |
 | [contracts/envirosense-product.example.yaml](contracts/envirosense-product.example.yaml) | Unresolved draft product envelope for the EnviroSense reference product; not deployable configuration |
 | [diagrams/](diagrams/) | Mermaid sources (`00` to `09`); the copies inlined in the Markdown files must stay identical to these files |
 | [registry/os-registry.seed.json](registry/os-registry.seed.json) | Operating system catalog seed, copied unchanged; catalog only, nothing in it is supported |

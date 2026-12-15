@@ -28,6 +28,7 @@ repository and, when closed, in an ADR or a ratification record.
 | [OD-7](#od-7-named-owners-backups-and-release-reviewer) | Who are the owners, backups and release reviewer per repository? | Exit rule only | Every G0 exit, EI12, EI15, all ADR ratifications, ADR-210 |
 | [OD-8](#od-8-developer-stack-versus-devkit) | Does `developer-stack` replace the planned `devkit` profile? | No | EI08, EI11a, ADR-203, ADR-204 |
 | [OD-9](#od-9-durable-workflow-owner-on-the-gateway) | Does eFlow or a new owner run durable gateway workflows? | No | EI09, EI14, EI19, ADR-207 |
+| [OD-10](#od-10-priority-of-ebb11-for-the-reference-profile) | Should EB:B11 (EoSim simulation and HIL evidence) become P0, since P0 item EI08 depends on it? | No | EI08, EB:B11 |
 
 ## OD-1: Single organisation inventory authority
 
@@ -272,6 +273,28 @@ planned, not implemented.
 
 **Blocks.** EI09 (runtime events and context), EI14 (agent containment), EI19
 (apid to workflow to policy to deviced path), ADR-207 clause 3.
+
+## OD-10: Priority of EB:B11 for the reference profile
+
+**Question.** EI08 (reference EnviroSense profile, P0) depends on EB:B11 (EoSim
+simulation and HIL evidence, P1). Should EB:B11 be raised to P0, or should EI08 drop
+or narrow that dependency?
+
+**Options.**
+
+| Option | Notes |
+| --- | --- |
+| A. Raise EB:B11 to P0 | Keeps the dependency; EoSim HIL evidence becomes critical path. |
+| B. Narrow EI08 to depend only on the minimum virtual boot result (EI04, EI22) | Keeps full HIL later, as SEQ-01 already proposes. |
+
+**Evidence.** The priority inversion is present in the v10.2 backlog and is carried
+unchanged into this edition (backlog items EI08 and EB:B11).
+
+**Recommendation.** None.
+
+**Who decides.** Maintainers of EoSim, ebuild and embeddedos-stack.
+
+**Blocks.** EI08 sequencing; EB:B11 scheduling.
 
 ## Already decided, not open
 

@@ -31,8 +31,9 @@ item_schema:
   acceptance_criteria: list of testable statements
   evidence: allowlisted workflow:job or receipt path; null until it exists
   github_issue: owner/repo#n when known, else null
-open_decisions_ref: open-decisions.md (decisions 1-9 are not decided here)
+open_decisions_ref: open-decisions.md (decisions 1-10 are not decided here)
 amendments:
+- 'Design-flow gaps that v10.2.1 named without a backlog ID now have items: EI23 HAL v2 contract migration, EI24 eBrowser isolation implementation, EI25 EoStudio desktop PhysicalAI-CAD workspace, EI26 media-buffer contract (EC19).'
 - Schema renamed from eos.ecosystem-planning-overlay/v0-draft to eos.ecosystem-backlog/v10.2.1;
   status of every item remains proposed.
 - 'Every item uses one schema: id, title, status, priority, owner_role, owner_repo, backup_owner,
@@ -1742,6 +1743,122 @@ items:
     the emulated machine is named
   - An unexpected timeout returns non-pass (EI04)
   - Replaces the v10.2 assumption that the ES02 chain already works
+  evidence: null
+  github_issue: null
+- id: EI23
+  title: HAL v2 contract migration
+  status: proposed
+  priority: P1
+  owner_role: eos HAL and driver maintainers
+  owner_repo:
+  - eos
+  - eBoot
+  backup_owner: null
+  gates:
+  - G1
+  - G2
+  depends_on:
+  - EI02
+  adr_refs:
+  - ADR-206
+  - ADR-207
+  contract_refs:
+  - EC17
+  increment: ES05
+  source_refs:
+  - v10.2:§4.3
+  - v10.1-review:M13
+  acceptance_criteria:
+  - Every HAL call returns an explicit status and states output capacity, a bounded timeout, calling context, ownership and reset behaviour
+  - void writes, the bool gpio_read and SPI/I2C calls without a timeout are replaced, with a deprecation window for existing callers
+  - Status codes use the EC17 namespaced status/error contract
+  - Host unit tests and at least one board or emulator test cover timeout and error paths
+  - No arbitrary MMIO from userspace agents; kernel or RTOS drivers by default
+  evidence: null
+  github_issue: null
+- id: EI24
+  title: eBrowser isolation implementation
+  status: proposed
+  priority: P2
+  owner_role: eBrowser maintainers
+  owner_repo:
+  - eBrowser
+  backup_owner: null
+  gates:
+  - G9
+  depends_on:
+  - EI15
+  adr_refs:
+  - ADR-207
+  contract_refs: []
+  increment: null
+  source_refs:
+  - v10.2:§2 eBrowser row
+  acceptance_criteria:
+  - Isolation is documented as a requirement until implemented; README and security documents make no isolation claim beyond what is linked and tested
+  - The sandbox, firewall and DNS libraries are either linked into the browser binary with tests or removed
+  - Isolation boundaries are verified by automated negative tests on each supported platform
+  - The JavaScript web-app, mobile and extension subprojects are split or documented as separate products
+  - eBrowser enters an operator profile (L9) only after these tests pass
+  evidence: null
+  github_issue: null
+- id: EI25
+  title: EoStudio desktop PhysicalAI-CAD workspace
+  status: proposed
+  priority: P1
+  owner_role: EoStudio maintainers with the hardware repository maintainers
+  owner_repo:
+  - EoStudio
+  - ePhysicalAI-PCB-Hardware-Designs
+  backup_owner: null
+  gates:
+  - G2
+  depends_on:
+  - EI07
+  adr_refs:
+  - ADR-202
+  - ADR-205
+  contract_refs:
+  - EC01
+  - EC03
+  increment: ES03
+  source_refs:
+  - v10.2:§3.1
+  - v10.2:§4.2
+  acceptance_criteria:
+  - A working EoStudio project new/open/export path with tests (prerequisite for any CAD workspace)
+  - Draft circuit, schematic and BOM editing with explicit units and unknown component facts flagged
+  - Drafts go to the hardware-owned validation workspace; no protected output or cache restore from a draft (HardwareGenerationGate)
+  - The UI labels draft, validation blocked, build verified, physical verified and released states
+  - Export only content whose rights allow redistribution (EI03)
+  evidence: null
+  github_issue: null
+- id: EI26
+  title: Media-buffer contract
+  status: proposed
+  priority: P2
+  owner_role: eos media and eAI perception maintainers
+  owner_repo:
+  - eos
+  - eAI
+  backup_owner: null
+  gates:
+  - G9
+  depends_on:
+  - EI02
+  adr_refs:
+  - ADR-207
+  contract_refs:
+  - EC19
+  increment: null
+  source_refs:
+  - baseline:ADR-111
+  - baseline:contracts/media-buffer-draft.json
+  acceptance_criteria:
+  - EC19 defines buffer format and size, DMA ownership, timestamps, backpressure, release and privacy fields, starting from the baseline media-buffer draft
+  - Golden good and bad vectors; unknown authority-critical fields fail closed
+  - High-rate streams never travel over MCP unless a contract explicitly allows it
+  - A media-edge profile may use the contract only after a capture-to-release test on the exact target
   evidence: null
   github_issue: null
 sequencing_amendments:
