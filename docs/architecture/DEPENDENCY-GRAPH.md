@@ -6,26 +6,45 @@
 
 ## Build and runtime dependencies
 
-The repository has no build system and no package manifest (no `pyproject.toml`, `requirements*.txt`, `package.json` or lockfile at d676dde). Its scripts use the Python standard library plus the packages below, and its workflows use GitHub Actions and tools fetched at run time.
+The repository has no build system and no package manifest (no `pyproject.toml`, `requirements*.txt`, `package.json` or lockfile at d676dde). Its scripts use the Python standard library plus the packages below, and its workflows use GitHub Actions and tools fetched at run time. Every version below is written exactly as it appears in the file named.
+
+### GitHub Actions
+
+| Action | Reference | Where (file: job or step) | Pinned by full SHA? |
+| --- | --- | --- | --- |
+| `actions/checkout` | `11bd71901bbe5b1630ceea73d27597364c9af683` (tag v4.2.2, resolved with `git ls-remote` on 2026-12-16) | `ci.yml`: `changes`, `governance-tests`, `workflow-guard`; `reusable-workflow-guard.yml` (two steps); `reusable-approval-gate.yml`; `linked-issue-policy.yml` | Yes |
+| `actions/checkout` | `v4` | `ci.yml`: `build-and-test`, `security-scan`, `canon`, `markdownlint`, `lychee`; `release.yml`; `reusable-sbom.yml`; `reusable-kev-scan.yml`; `reusable-server-json.yml` | No |
+| `actions/setup-python` | `a26af69be951a213d495a4c3e4e4022e16d87065` (tag v5.6.0, resolved on 2026-12-16) | `ci.yml`: `governance-tests` | Yes |
+| `actions/setup-python` | `v5` | `ci.yml`: `build-and-test`, `canon` | No |
+| `actions/setup-node` | `v4` | `ci.yml`: `markdownlint`; `scheduled.yml`: `linkinator` | No |
+| `actions/upload-artifact` | `v4` | `ci.yml`: `build-and-test`; `reusable-sbom.yml` | No |
+| `anchore/sbom-action` | `v0` | `reusable-sbom.yml` (two steps) | No |
+| `lycheeverse/lychee-action` | `v2` | `ci.yml`: `lychee` | No |
+| `embeddedos-org/.github` reusable workflows | `./.github/workflows/...` (local) | `ci.yml`: `approval`; `pr-policy.yml`: `policy` | Local call |
+| `embeddedos-org/.github/.github/workflows/linked-issue-policy.yml` | `@POLICY_COMMIT_SHA` (placeholder replaced by a full SHA at generation) | `templates/workflows/pr-policy.yml` | Yes, after rendering |
+
+The header of `reusable-sbom.yml` states that its major-tag pins "will move to SHA pins with the org-wide Node-24 sweep".
+
+### Runtimes, packages and tools
 
 | Dependency | Reference used | Where it is declared | Used by |
 | --- | --- | --- | --- |
-| Python | 3.11 (`build-and-test`), 3.12 (`governance-tests`, `canon`); runner default `python3` elsewhere | `.github/workflows/ci.yml` | All scripts and tests |
-| pytest, jsonschema, PyYAML | Package names without versions | `.github/workflows/ci.yml` (`pip install` steps); `README.md` "Running the checks locally" | `tests/community/` |
-| pytest-cov, gcovr; apt `gcc`, `cmake`, `make`, `gcovr` | Package names without versions | `.github/workflows/ci.yml` job `build-and-test` | Installed; no step in this repository invokes them |
-| cppcheck (apt) | Distribution package | `.github/workflows/ci.yml` | Advisory static-analysis step |
-| Node.js | 20 | `.github/workflows/ci.yml`, `.github/workflows/scheduled.yml` | markdownlint, linkinator |
-| markdownlint-cli | Fetched by `npx --yes`, no version | `.github/workflows/ci.yml` job `markdownlint` | Markdown lint |
+| Python | `3.11` (`build-and-test`), `3.12` (`governance-tests`, `canon`); runner default `python3` elsewhere | `.github/workflows/ci.yml` | All scripts and tests |
+| pytest, jsonschema, PyYAML | Names without versions | `.github/workflows/ci.yml` (`pip install` steps); `README.md` "Running the checks locally" | `tests/community/` |
+| pytest-cov, gcovr; apt `gcc`, `cmake`, `make`, `gcovr` | Names without versions | `.github/workflows/ci.yml` job `build-and-test` | Installed; no step in this repository invokes them |
+| cppcheck (apt) | Distribution package | `.github/workflows/ci.yml` job `security-scan` | Advisory static-analysis step |
+| Node.js | `20` | `.github/workflows/ci.yml`, `.github/workflows/scheduled.yml` | markdownlint, linkinator |
+| markdownlint-cli | Fetched by `npx --yes`, no version | `.github/workflows/ci.yml` job `markdownlint` | Markdown lint (config `.markdownlint.json`: default rules, `MD013` off) |
 | linkinator | `@6` | `.github/workflows/scheduled.yml` | Live link crawl |
-| `actions/checkout` | `v4` tag or a full commit SHA, per workflow file | `.github/workflows/*.yml` | Checkout |
-| `actions/setup-python` | `v5` tag or a full commit SHA, per job | `.github/workflows/ci.yml` | Python setup |
-| `actions/setup-node` | Major tag `v4` | `.github/workflows/ci.yml`, `.github/workflows/scheduled.yml` | Node setup |
-| `actions/upload-artifact` | Major tag `v4` | `.github/workflows/ci.yml`, `.github/workflows/reusable-sbom.yml` | Artifacts |
-| `anchore/sbom-action` | Major tag `v0` | `.github/workflows/reusable-sbom.yml` | SBOM generation |
-| `lycheeverse/lychee-action` | Major tag `v2` | `.github/workflows/ci.yml` | Offline link check |
-| GitHub REST and GraphQL APIs | REST API version header `2022-11-28` | `scripts/check_pr_approval.py`, `scripts/validate_linked_issue.py`, `scripts/community_governance.py` | Reviews, closing issues, repository settings |
+| GitHub REST and GraphQL APIs | Header `X-GitHub-Api-Version: 2022-11-28` | `scripts/check_pr_approval.py`, `scripts/validate_linked_issue.py`, `scripts/community_governance.py` | Reviews, closing issues, repository settings |
 | `gh` CLI | Runner-provided | `.github/workflows/release.yml` | Release-branch update |
+| `git`, `pip`, `curl` | Runner-provided | `.github/actions/install-eosim/action.yml`, `resolve_eosim_tag.py` | Tag check, install, wheel probe |
+| EoSim | Default `3.0.2` (input `version`) | `.github/actions/install-eosim/action.yml` | install-eosim |
 | CISA KEV catalog | CSV URL in the workflow | `.github/workflows/reusable-kev-scan.yml` | KEV scan |
+
+### Vendored components
+
+None. The repository vendors no third-party source; `audit-2026-05/` contains only this organisation's own scripts and records.
 
 ## Organisation repositories consumed and consuming
 
@@ -33,27 +52,31 @@ The repository has no build system and no package manifest (no `pyproject.toml`,
 | --- | --- | --- | --- |
 | Consumed | EoSim | `install-eosim` clones a validated tag (default `3.0.2`) or installs a release wheel | `.github/actions/install-eosim/action.yml` |
 | Consumed | embeddedos-org.github.io | Target of the weekly live link crawl | `.github/workflows/scheduled.yml` |
-| Consuming | Every organisation repository (claimed) | Calls `reusable-workflow-guard.yml` from its `ci.yml` | Claimed in `README.md`; not verified. A GitHub code search on 2026-12-15 returned callers in eFirmware and eFlow only; the search index may be incomplete |
+| Consuming | Every organisation repository (claimed) | Calls `reusable-workflow-guard.yml` from its `ci.yml` | Claimed in `README.md`; not verified. A GitHub code search on 2026-12-15 returned callers in eFirmware and eFlow only (GAP-22) |
 | Consuming | EoSim, eLLM, eFlow | Call `reusable-server-json.yml` | Stated in `governance/workflows.json` (`exceptions[".github"]`); not verified from this repository |
-| Consuming | ebuild | Holds a workflow-file exception for a reusable orchestrator | `governance/workflows.json` (`exceptions.ebuild`) |
+| Consuming | EoStudio and eNI (through ebuild) | ebuild's `_reusable-orchestrator.yml`, allowed by an exception here | `governance/workflows.json` (`exceptions.ebuild`) |
 | Consuming | Repositories rolled out by the generator | `pr-policy.yml` caller pinned to a policy commit; six Wiki pages | `templates/workflows/pr-policy.yml`, `wiki-templates/` |
-| Design co-owners | embeddedos-stack, ebuild, EoSim, eSec, ePhysicalAI-PCB-Hardware-Designs, eFirmware | Share EI01, EB:B13, EI04, EI06, EI10, EI16, EI18 | Backlog `owner_repo` fields |
+| Consuming | Every organisation repository without its own copy | Community-health files and issue forms | `README.md` "Org profile and community defaults" |
+| Design co-owners | embeddedos-stack, ebuild, EoSim, eSec, ePhysicalAI-PCB-Hardware-Designs, eFirmware, eos-health and the repositories listed in EI27, EI28, EI30, EI33 | Share EB:B13, EI01, EI04, EI06, EI10, EI16, EI18, EI27 to EI31, EI33 | Backlog `owner_repo` fields |
+| Design dependency | The organisation design package | ADR register and contract index to be hosted here | Pull request [#44](https://github.com/embeddedos-org/.github/pull/44) |
 
 ## Dependency diagram
 
 ```mermaid
 graph LR
   GH["embeddedos-org/.github"]
-  ACT["GitHub Actions: checkout, setup-python, setup-node, upload-artifact"]
-  ANC["anchore/sbom-action"]
-  LYC["lycheeverse/lychee-action"]
-  NPM["npm: markdownlint-cli, linkinator"]
-  PY["Python 3 and pytest, jsonschema, PyYAML"]
-  API["GitHub REST and GraphQL"]
+  ACTSHA["actions/checkout v4.2.2 and setup-python v5.6.0 (SHA pins)"]
+  ACTTAG["actions/checkout, setup-python, setup-node, upload-artifact (major tags)"]
+  ANC["anchore/sbom-action v0"]
+  LYC["lycheeverse/lychee-action v2"]
+  NPM["npm: markdownlint-cli (unversioned), linkinator 6"]
+  PY["Python 3.11 and 3.12; pytest, jsonschema, PyYAML"]
+  API["GitHub REST and GraphQL (2022-11-28)"]
   CISA["CISA KEV CSV"]
-  EOSIM["EoSim tags"]
+  EOSIM["EoSim tags (default 3.0.2)"]
   CALLERS["Calling repositories (eFirmware, eFlow found; others claimed)"]
-  GH --> ACT
+  GH --> ACTSHA
+  GH --> ACTTAG
   GH --> ANC
   GH --> LYC
   GH --> NPM
@@ -72,7 +95,7 @@ graph LR
 
 ## Current state
 
-Dependencies are resolved at run time from the references listed above; there is no lockfile in the repository. No SBOM is generated for this repository itself; `reusable-sbom.yml` is opt-in for callers and this repository's own workflows do not call it.
+Dependencies are resolved at run time from the references listed above; there is no lockfile in the repository. Eight action references are pinned by full SHA and the rest by major tag. No SBOM is generated for this repository itself; `reusable-sbom.yml` is opt-in for callers and this repository's own workflows do not call it.
 
 ## Target state (v10.2.1)
 
