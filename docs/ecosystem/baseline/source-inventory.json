@@ -1,0 +1,79 @@
+[
+  {
+    "id": "S01",
+    "filename": "Base_Competitors.rtf",
+    "sha256": "439a69f16a9cbd7c69223ed421a475a2d26a2aa4ba08f4a2d2e02a410f34e447",
+    "bytes": 181864,
+    "extracted_words": 2599
+  },
+  {
+    "id": "S02",
+    "filename": "EoS_v8_Capability_Adoption_Register(2).json",
+    "sha256": "85782d68e02fbf2340de2458ac3e52ccbdc9b8c1741d9b9a789e5031bcc8e08b",
+    "bytes": 110326,
+    "extracted_words": 10523
+  },
+  {
+    "id": "S03",
+    "filename": "EoS_v9_Low_Level_Hardware_Silicon_and_Storage_Architecture(1).md",
+    "sha256": "7df75db3b194cad36a2d5b9ab564fb9bd219878ec0a34d5b56b34c6932ce8c0c",
+    "bytes": 55862,
+    "extracted_words": 7429
+  },
+  {
+    "id": "S04",
+    "filename": "EoS_v9_Master_Silicon_to_Cloud_Architecture(1).md",
+    "sha256": "91ea407cce2a80c4f4cd62aa6c8c309244fa11c9f904cbc5cea1729c90dfbe61",
+    "bytes": 155287,
+    "extracted_words": 21356
+  },
+  {
+    "id": "S05",
+    "filename": "EoS_v8_Unified_Architecture_and_Service_Adoption_Roadmap(1).md",
+    "sha256": "23fbbae889484285bc4dfa832f9db330b7ab3995c56dd55a326f55985e31570b",
+    "bytes": 98895,
+    "extracted_words": 13852
+  },
+  {
+    "id": "S06",
+    "filename": "EoS_Entire_Chat_and_Design_Record_2026-11-15(1).md",
+    "sha256": "459c9be1a4e1497290c0718f193395f788fceb112229959e4ec870f2e9d5acc2",
+    "bytes": 404119,
+    "extracted_words": 50790
+  },
+  {
+    "id": "S07",
+    "filename": "EoS Complete Design Flows and Architectural Specification Notebook.txt",
+    "sha256": "1cf5f2e7189757d14788c42fc080ceb319495f8a4d58f3f8efef9b2100dc39c9",
+    "bytes": 44861,
+    "extracted_words": 5494
+  },
+  {
+    "id": "S08",
+    "filename": "EoS_Architecture_v8_Redesign-claude.md",
+    "sha256": "c119490e7b2f74b2b103912004be0b2a560caf130f291147ab93ff7ced36cff0",
+    "bytes": 15707,
+    "extracted_words": 2377
+  },
+  {
+    "id": "S09",
+    "filename": "EoS_Physical_AI_Vision_Document.docx",
+    "sha256": "84a5e24fe62d6ab8f7cb1bed225881a65c3f62a489f7e70effb7abaa43ae2bf2",
+    "bytes": 17217,
+    "extracted_words": 1390
+  },
+  {
+    "id": "S10",
+    "filename": "EoS_Master_Architecture_Design.md",
+    "sha256": "a15b0c0bf92017bac3df3697b3992955a8fc0a3aad9404981bdaaf65f29b2ee0",
+    "bytes": 17327,
+    "extracted_words": 2695
+  },
+  {
+    "id": "S11",
+    "filename": "EoS_Strategic_Redesign_Recommended_Option.docx",
+    "sha256": "7d27f77a0233c6910d03517df0581e571d856c46ef6b3b9cafc067633f22333a",
+    "bytes": 151045,
+    "extracted_words": 2276
+  }
+]

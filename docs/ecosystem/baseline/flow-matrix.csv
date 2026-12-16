@@ -1,0 +1,35 @@
+id,source,destination,flow_class,transport_candidate,required_authority_or_constraint,negative_acceptance
+F01,Z0 capture,Z0 control,data,bounded local buffer,"validated sample, calibration, clock",reject invalid/stale; protective fallback
+F02,Z0 control,Z0 output driver,control,HAL/driver,single output owner; limits and protection,deny other bus masters; watchdog/fault test
+F03,Z0 protection,Z0 output stage,protective,independent hardware path as required,function-specific protection and override,common-cause and stop/fallback test
+F04,Z0 capture,Z3 inference worker,data,bounded read buffer/granted handle,"scope, lifetime, no write to controller memory",deny invalid handles and stale completion
+F05,Z0 device publisher,Z2 broker/eventd,event,authenticated device link/MQTT,"ACL, schema, epoch, freshness","broker loss, duplicate, malformed event"
+F06,Z2 operator API,Z1 trustd,authorize,local IPC,"verified user, operation and target scope","wrong role, expired approval"
+F07,Z2 workflowd,Z1 trustd,authorize,local IPC,task/agent identity and exact args/expected state,deny changed args or revoked capability
+F08,Z2 operator API/workflowd,Z2 deviced,request,scoped local IPC,current decision and allowed operation,reject unauthorized or expired request
+F09,Z2 deviced,Z0 controller ingress,request,qualified board link,"receiver auth, epoch, lease, expected mode/limits","wrong sender/epoch, replay, stale, out of bounds"
+F10,Z0 controller,Z2 deviced,result,qualified board link,"request ID, epoch, actual status/feedback","unknown after reboot, reconcile actual state"
+F11,Z2 eventd,Z2 state/context,data,transactional local API,"validated schema/dedupe, freshness, provenance","full store, crash/restart, duplicate"
+F12,Z2 state/context,Z3 agent,data,bounded authorized view,"data scope, access check at retrieval, redaction","cross-tenant, stale or revoked source denied"
+F13,Z3 agent/MCP adapter,Z2 workflowd,proposal,typed restricted tool API,"task, tool schema, budgets and caller identity","injection, undeclared tool, cancel/restart"
+F14,Z2 aid manager,Z3 model worker,inference,restricted worker IPC,"admitted model, bounded buffer and deadline","unsupported backend, invalid buffer, timeout"
+F15,Z3 model worker,Z2 aid/eventd,observation,typed output,"model/version, quality, status, no authority",mock or invalid output rejected
+F16,Z3 media worker,Z2 aid/eventd,data,scoped frame handle,"clock, format, length, owner, permissions","stale/revoked handle, invalid codec, backpressure"
+F17,Z2/Z1 authorized producer,Z1 auditd,audit,append API,"correlation IDs, bounded redacted record",deny deletion and unbounded log pressure
+F18,Z1 authorized operator,Z4 updated,maintenance approval,separate maintenance API,"exact manifest, maintenance role/mode, expiry",ordinary workflow/agent cannot activate
+F19,Z6 artifact service,Z4 updated,artifact,HTTPS or controlled offline import,"verified metadata/digest, size and trust epoch","wrong signer, corrupt/expired package"
+F20,Z4 updated,Z0 boot/update path,maintenance,qualified install protocol,"independent verification, compatible safe maintenance state","interruption, denied mode, wrong board"
+F21,Z0 boot/update path,Z4 updated,result,qualified install protocol,actual slot/version/health trial result,"restart or failure, reconcile then recover"
+F22,Z6 fleet,Z2 local management,desired state,authenticated scoped API,"site identity, version, no physical authority","cross-site denied, partition reconciliation"
+F23,Z2 site exporter,Z6 fleet,event,allowlisted bridge,"redacted approved summaries, bounded queues",WAN outage and tenant leakage
+F24,Z5 CI,Z5 independent signer,candidate/evidence,reviewed release intake,"source digest, tests, role separation",unapproved candidate rejected; no key export
+F25,Z5 independent signer,Z6 artifact service,release,authorized publish,signed manifest and actual artifact digest,consumer verification failure
+F26,Z3 enterprise connector,Z2 workflowd,proposal/data,scoped adapter,"specific user rights and connector consent, no device commands",unapproved recipient/channel or data scope
+F27,Z4 factory role,Z1 enrollment,provision,controlled fixture,"device identity, approved lifecycle state, audit",duplicate/unauthorized enrollment
+F28,Z3 any,Z0 output/driver,forbidden,none,DENY,direct access negative test
+F29,Z3 any,Z1 key export/audit delete,forbidden,none,DENY,no raw keys or audit deletion
+F30,Z2 ordinary/Z3 any,Z4 activation/slot write,forbidden,none,DENY,no maintenance access without separate role
+F31,Z5 coding agent/CI identity,Z5 production signing key,forbidden,none,DENY,attempt self-sign/self-approve rejected
+F32,Z6 cloud/fleet,Z0 actuator,forbidden,none,DENY,remote command bypass fails
+F33,Z3 model worker,arbitrary network/device node,forbidden,none,DENY unless explicit separate provider/accelerator contract,sandbox negative test
+F34,MQTT any topic,Z0 raw actuation,forbidden,none,DENY without authenticated ingress checks,broker ACK/retained command not permission

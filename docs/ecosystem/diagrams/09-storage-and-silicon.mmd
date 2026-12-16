@@ -1,0 +1,12 @@
+flowchart TB
+  IP["ISA, RTL, memory, interconnect: epu cores, eFPGA fabric"] --> HSI["Reviewed hardware/software interface EC04"]
+  HSI --> BSP["BSP + HAL + drivers in eos/hal and eos/drivers"]
+  HSI --> FPGA["FPGA or ASIC research: V and V + signoff"]
+  FPGA -.->|"exact qualified target only"| BSP
+  RAW["Raw NAND: controller, ECC/OOB, bad blocks; no API today"] --> MTD["Raw flash API + appropriate volume or FS"]
+  NOR["NOR or on-chip flash: erase/program, XIP limits"] --> MTD
+  MAN["Managed eMMC, UFS, SSD: internal FTL"] --> BLK["Block API + flush and filesystem"]
+  MTD --> STORE["Profile-specific durable storage and image slots"]
+  BLK --> STORE
+  BSP --> STORE
+  STORE --> BOOT["eBoot or qualified upstream boot per target ADR + eFirmware, EC15 and EC16"]

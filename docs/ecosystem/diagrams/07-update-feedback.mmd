@@ -1,0 +1,13 @@
+flowchart TD
+  INC["Operate: observed incident or new requirement"] --> ISSUE["Triage + issue + org ADR + change-impact analysis"]
+  ISSUE --> PLAN["New immutable plan and lock"]
+  PLAN --> TEST["Build, affected tests and evidence in allowlisted workflows"]
+  TEST --> APPROVE["Approving review + release signature"]
+  APPROVE --> STAGE["Authenticated distribution + local staging"]
+  STAGE --> COMP{"Compatibility, authority and maintenance mode valid?"}
+  COMP -->|"No"| REJECT["Reject; preserve authorized active set"]
+  COMP -->|"Yes"| TRIAL["Trial boot and required function health"]
+  TRIAL -->|"Pass"| COMMIT["Confirm compatible set + maintenance ledger EI12"]
+  TRIAL -->|"Fail"| REC["Authorized recovery, migration or restricted mode"]
+  COMMIT --> INC
+  REC --> INC

@@ -1,0 +1,13 @@
+flowchart TB
+  CPU[Application CPU SMP] --> AX[AXI or selected main fabric]
+  NPU[NPU GPU DSP] --> AX
+  AX --> RAM[DDR controller PHY memory]
+  AX --> DMA[DMA IOMMU and SRAM ECC]
+  AX --> SEC[Security IP]
+  AX --> BR[Restricted mailbox bridge]
+  BR --> MCU[Control MCU AMP local memory]
+  MCU --> BUS[AHB APB peripherals]
+  BUS --> SEN[Sensor IO]
+  BUS --> PWM[Output driver interface]
+  PWM --> OUT[Power stage and actuator]
+  PRO[Independent protection] --> OUT

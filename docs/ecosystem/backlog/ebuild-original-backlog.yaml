@@ -1,0 +1,236 @@
+schema: ebuild.backlog/v1
+items:
+- id: B01
+  title: Baseline and version reconciliation
+  owner_role: ebuild
+  priority: P0
+  depends_on: []
+  acceptance_criteria:
+  - Audit version/Python/security metadata against current branch
+  - Run clean host C, header edit, native tool failure and Windows path fixtures
+  - Publish commit-bound test logs and open defects
+  status: proposed
+  github_issue: null
+- id: B02
+  title: HardwareGenerationGate coverage
+  owner_role: ebuild + hardware
+  priority: P0
+  depends_on:
+  - B01
+  acceptance_criteria:
+  - Inventory all protected entry points
+  - Verify immutable V0-V4 contract before callbacks and cache materialization
+  - Denial tests assert no output mutation
+  status: proposed
+  github_issue: null
+- id: B03
+  title: Versioned manifest and artifact contracts
+  owner_role: ebuild
+  priority: P0
+  depends_on:
+  - B01
+  acceptance_criteria:
+  - Preserve existing build.yaml semantics
+  - Validate project envelope and lockfile
+  - Round-trip and backward compatibility tests
+  status: proposed
+  github_issue: null
+- id: B04
+  title: Read-only import and doctor
+  owner_role: ebuild
+  priority: P0
+  depends_on:
+  - B03
+  acceptance_criteria:
+  - CMake and Make detection, ambiguity resolution and dry-run
+  - Verify source hashes unchanged by default
+  - Actionable missing tool diagnostics
+  status: proposed
+  github_issue: null
+- id: B05
+  title: Native adapter SDK and real MCU fixture
+  owner_role: ebuild
+  priority: P0
+  depends_on:
+  - B03
+  - B04
+  acceptance_criteria:
+  - Typed probe/plan/collect contract
+  - CMake native parity; actual pinned West build and virtual boot
+  - Negative tool and unsupported target tests
+  status: proposed
+  github_issue: null
+- id: B06
+  title: OS and tool discovery registry
+  owner_role: ebuild + portal
+  priority: P0
+  depends_on:
+  - B03
+  acceptance_criteria:
+  - Validate candidate schema, deduplicate aliases and verify P0 authority/license
+  - Publish profile-level evidence; never equate cataloged with supported
+  status: proposed
+  github_issue: null
+- id: B07
+  title: Dependency DAG, cache and reproducibility
+  owner_role: ebuild
+  priority: P0
+  depends_on:
+  - B03
+  - B05
+  - B02
+  acceptance_criteria:
+  - Cycle, failure, cancel and timeout tests
+  - Key includes tool/lock/source/environment digests
+  - Native no-op/header-change tests; two clean builds compared
+  status: proposed
+  github_issue: null
+- id: B08
+  title: AutoSchematic and project documents
+  owner_role: hardware + ebuild
+  priority: P0
+  depends_on:
+  - B02
+  - B03
+  acceptance_criteria:
+  - Use canonical circuit graph and approved component registry
+  - Generate SVG/KiCad candidate, BOM and project datasheet
+  - Re-import and verify pin-net parity; required ERC evidence
+  status: proposed
+  github_issue: null
+- id: B09
+  title: Parametric enclosure and 3D print export
+  owner_role: hardware + ebuild
+  priority: P1
+  depends_on:
+  - B08
+  acceptance_criteria:
+  - Use actual PCB geometry and constraints
+  - Generate STEP/STL/3MF with mesh, clearance and mounting checks
+  - Print and measure reference enclosure
+  status: proposed
+  github_issue: null
+- id: B10
+  title: EoStudio PhysicalAI-CAD web launch
+  owner_role: EoStudio + website
+  priority: P1
+  depends_on:
+  - B03
+  - B08
+  acceptance_criteria:
+  - Static /cad/ deployment preview with correct assets
+  - No-login open/remix/edit/export flow
+  - Browser/local native parity fixture; safe import and explicit upload consent
+  status: proposed
+  github_issue: null
+- id: B11
+  title: EoSim simulation and HIL evidence
+  owner_role: EoSim + ebuild
+  priority: P1
+  depends_on:
+  - B05
+  - B03
+  acceptance_criteria:
+  - Capability negotiation and real virtual boot
+  - Fixture-bound logs and timeouts
+  - Optional bench-device lease and cleanup
+  status: proposed
+  github_issue: null
+- id: B12
+  title: Native EoS and vendor-board reference
+  owner_role: eos + ebuild + EoSim
+  priority: P1
+  depends_on:
+  - B02
+  - B05
+  - B11
+  acceptance_criteria:
+  - Select exact supported target and SDK
+  - Verify firmware build and physical sensor/telemetry test
+  - Document unsupported operations and secure boot as conditional
+  status: proposed
+  github_issue: null
+- id: B13
+  title: Secure release and PR evidence
+  owner_role: ebuild + .github
+  priority: P1
+  depends_on:
+  - B02
+  - B07
+  - B08
+  - B09
+  - B11
+  acceptance_criteria:
+  - Create artifact manifest, SBOM and provenance
+  - Verify signatures, evidence bindings and denied release
+  - Public fork PR isolated from signing credentials
+  status: proposed
+  github_issue: null
+- id: B14
+  title: External developer pilot
+  owner_role: developer experience
+  priority: P1
+  depends_on:
+  - B04
+  - B05
+  - B10
+  - B13
+  acceptance_criteria:
+  - Recruit 10-20 non-EoS and EoS teams
+  - Measure baseline vs native completion and support friction
+  - 30-day retention follow-up; publish methodology
+  status: proposed
+  github_issue: null
+- id: B15
+  title: Linux and vendor SDK expansion
+  owner_role: ebuild
+  priority: P1
+  depends_on:
+  - B05
+  - B07
+  acceptance_criteria:
+  - Qualify Buildroot image and boot; then Yocto native layers
+  - Verify selected Infineon SDK profile and host requirements
+  status: proposed
+  github_issue: null
+- id: B16
+  title: Enterprise runner and robotics
+  owner_role: ebuild + EoSim
+  priority: P2
+  depends_on:
+  - B07
+  - B13
+  - B15
+  acceptance_criteria:
+  - Self-hosted isolated runner and scoped cache
+  - Tenant isolation, cancellation and rollback tests
+  - One ROS 2 workspace fixture
+  status: proposed
+  github_issue: null
+- id: B17
+  title: Silicon and model compilation adapters
+  owner_role: ebuild + eAI + epu + eFPGA
+  priority: P2
+  depends_on:
+  - B05
+  - B13
+  acceptance_criteria:
+  - One pinned RTL simulation/synthesis fixture
+  - One actual model backend result with resource and accuracy evidence
+  - License checks for user-installed vendor tooling
+  status: proposed
+  github_issue: null
+- id: B18
+  title: Compatibility and LTS governance
+  owner_role: maintainers + .github
+  priority: P2
+  depends_on:
+  - B06
+  - B13
+  - B14
+  acceptance_criteria:
+  - Review active stack owner and independent versions
+  - Publish support dates, target scopes, security maintenance and migration policy
+  - Review registry and adoption priorities quarterly
+  status: proposed
+  github_issue: null

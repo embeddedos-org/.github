@@ -1,0 +1,30 @@
+{
+  "schema": "eos.model-bundle.v2.proposed",
+  "status": "design_only",
+  "model_id": "equipment-condition-demo",
+  "version": null,
+  "intended_use": "nonclinical_monitoring",
+  "artifact_digest": null,
+  "signature_ref": null,
+  "rights": {
+    "weights": null,
+    "code": null,
+    "training_data": null
+  },
+  "preprocessing_digest": null,
+  "runtime_abi": null,
+  "backend_digest": null,
+  "board_rev": null,
+  "input_tensor": null,
+  "output_tensor": null,
+  "resource_limits": {
+    "peak_load_bytes": null,
+    "peak_run_bytes": null,
+    "accelerator_memory_bytes": null,
+    "latency_bound_us": null
+  },
+  "policy_digest": null,
+  "evaluation_ref": null,
+  "fallback_bundle": null,
+  "promotion_allowed": false
+}

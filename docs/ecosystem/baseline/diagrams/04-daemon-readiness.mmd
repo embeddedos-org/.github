@@ -1,0 +1,18 @@
+flowchart TB
+  B[Verified host boot] --> S[Storage recovery and supervisor]
+  S --> T[eos-trustd]
+  S --> A[eos-auditd]
+  T --> N[Network and local Mosquitto]
+  N --> D[eos-deviced]
+  S --> E[eos-eventd and state]
+  N --> E
+  T --> D
+  D --> U[eos-apid]
+  E --> U
+  T --> M[eos-updated maintenance only]
+  S --> M
+  E -.-> I[Optional eos-aid and worker]
+  E -.-> W[Optional eos-workflowd]
+  T -.-> W
+  W -.-> C[Optional MCP adapter]
+  C -.-> AG[Optional agent worker]
