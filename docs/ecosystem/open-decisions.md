@@ -31,6 +31,10 @@ repository and, when closed, in an ADR or a ratification record.
 | [OD-10](#od-10-priority-of-the-eosim-hil-evidence-item) | Should EB:B11 (EoSim simulation and HIL evidence) become P0, since P0 item EI08 depends on it? | No | EI08, EB:B11 |
 | [OD-11](#od-11-owner-of-the-release-signing-policy) | Does `.github` release rules or eSec own the release-signing policy? | No | EI10, EI27, EB:B13, ADR-205 |
 | [OD-12](#od-12-two-portals-or-one) | Does embeddedos-org.github.io stay a separate generated portal or merge into the website? | No | EI11b, EB:B06, EI29, EI30 |
+| [OD-13](#od-13-agent-runtime-role-boundary) | Which repository owns the agent runtime, workflow engine, crews, scheduler and connectors? | No | EI20, EI37, EI38, EC14 |
+| [OD-14](#od-14-local-apps-identity-and-security-modules-in-domain-packages-and-optional-applications) | May domain packages and optional applications keep their own operator apps, identity and local security modules? | No | EI21, EI30, EI31, EI32 |
+| [OD-15](#od-15-owner-of-interconnect-and-register-descriptions) | Does the hardware repository or epu/eFPGA own interconnect and register descriptions? | No | EI34, EI40, EC04 |
+| [OD-16](#od-16-owner-of-test-orchestration) | Does EoSim, ebuild or the hardware repository own test orchestration? | No | EI04, EI22, EB:B05 |
 
 ## OD-1: Single organisation inventory authority
 
@@ -267,7 +271,10 @@ owner?
 simulator) with one read-only MCP tool. Durable tasks, target code generation and its
 own MCP adapter are planned. Generated device code is a Z0 artifact; gateway durable
 workflow is a new capability with no owner. Task storage and outbox in eDB are also
-planned, not implemented.
+planned, not implemented. The eFlow repository records a standing constraint that
+eFlow must not grow its own scheduler or IPC ("no second runtime": `AGENTS.md` and
+`docs/review-note-2026-10-07.md`), which matches option B; the capability register
+(I14, K09, J10, G11, AO02) assumes option A.
 
 **Recommendation.** None.
 
@@ -346,6 +353,108 @@ also described as pending merge or retirement.
 embeddedos-org.
 
 **Blocks.** EI11b; EB:B06; the portal rows of EI29 and EI30.
+
+## OD-13: Agent runtime role boundary
+
+**Question.** eVera, eFlow and eSyncBridge-Agents each implement parts of an agent
+runtime (planner, crews or workflows, scheduler, tools and connectors), and eOffice and
+EoStudio carry their own agent layers. The component catalog gives "Agent/MCP" to
+eVera/eFlow and "Durable workflow" to eFlow, but no document draws the line between
+them. Which repository owns which part?
+
+**Options.**
+
+| Option | Notes |
+| --- | --- |
+| A. eFlow owns runtime and durable workflow | eVera becomes the assistant surface; eSyncBridge-Agents keeps connectors only; eOffice and EoStudio call eFlow. |
+| B. eVera owns the agent runtime | eFlow keeps durable workflow only; eSyncBridge-Agents keeps connectors only. |
+| C. Separate runtimes behind EC14 | Each keeps its runtime; EC14 defines the shared context and tool contract and the flow matrix covers each. |
+
+**Evidence.** Repository architecture documents for eVera, eFlow, eSyncBridge-Agents,
+eOffice and EoStudio (second pass, 2026-12-16) each describe an agent runtime with its
+own scheduler or crew model.
+
+**Recommendation.** None.
+
+**Who decides.** Maintainers of eVera, eFlow, eSyncBridge-Agents and `.github`.
+
+**Blocks.** EI20 agent-code move; the agent-runtime rows of EI37 and EI38; EC14 producers.
+
+## OD-14: Local apps, identity and security modules in domain packages and optional applications
+
+**Question.** eos-health and eos-aero ship their own web, desktop or mobile operator
+apps with their own identity; eBrowser and EoStudio keep local TLS, crypto, secret-store,
+permission or identity modules; eApps holds Firebase-backed service apps. EI21 and
+ADR-207 decision 8 move identity to eSec and storage to eDB for eOffice, but say nothing
+about domain packages or other optional applications. Which rule applies?
+
+**Options.**
+
+| Option | Notes |
+| --- | --- |
+| A. Same rule as eOffice | Identity to eSec, storage to eDB, AI to eAI for every optional application and domain package. |
+| B. Allowed outside every profile | Local modules may stay while the component is outside every qualified profile; moving is an admission condition. |
+| C. Case by case | Each repository records an ADR; the design lists the approved exceptions. |
+
+**Evidence.** Repository architecture documents for eos-health, eos-aero, eBrowser,
+EoStudio and eApps (second pass, 2026-12-16).
+
+**Recommendation.** None.
+
+**Who decides.** Maintainers of eSec, eApps, eos-health, eos-aero and `.github`.
+
+**Blocks.** The domain and application rows of EI21, EI30, EI31 and EI32.
+
+## OD-15: Owner of interconnect and register descriptions
+
+**Question.** The component catalog gives "Interconnect/clock/reset/DMA" (and register
+HW05) to ePhysicalAI-PCB-Hardware-Designs with eos, while diagram 09 and the hardware
+engineering reference (section 11 annex update) place interconnect, registers and RTL
+with epu and eFPGA. Who produces the register and interconnect descriptions that EC04
+needs?
+
+**Options.**
+
+| Option | Notes |
+| --- | --- |
+| A. Hardware repository | Board-level and SoC-level register descriptions live with the board records. |
+| B. epu and eFPGA | Silicon and fabric owners describe their own registers and interconnect; the hardware repository consumes them. |
+| C. Split by level | On-chip descriptions from epu/eFPGA (or vendor), board-level wiring and IRQ/DMA routing from the hardware repository. |
+
+**Evidence.** baseline/component-catalog.md, diagrams/09-storage-and-silicon.mmd and
+baseline/hardware-engineering-reference.md section 11 disagree; recorded by the
+ePhysicalAI-PCB-Hardware-Designs architecture documents (second pass, 2026-12-16).
+
+**Recommendation.** None.
+
+**Who decides.** Maintainers of ePhysicalAI-PCB-Hardware-Designs, epu, eFPGA and eos.
+
+**Blocks.** EC04 producers; EI34; EI40.
+
+## OD-16: Owner of test orchestration
+
+**Question.** Register entries F07 and L11 name one owner for test orchestration,
+end-to-end flow stage 5 another, and the hardware engineering reference a third. Which
+repository orchestrates simulation, HIL and bench test runs and owns their result
+records?
+
+**Options.**
+
+| Option | Notes |
+| --- | --- |
+| A. EoSim | EoSim runs simulation and HIL and emits typed evidence; ebuild only requests runs. |
+| B. ebuild | ebuild orchestrates all test tasks through adapters; EoSim is one executor. |
+| C. Split by lane | ebuild for build-time tests, EoSim for simulation and HIL, the hardware repository for bench fixtures. |
+
+**Evidence.** baseline/capability-register.md (F07, L11), end-to-end-flow.md stage 5 and
+baseline/hardware-engineering-reference.md; recorded by the EoSim architecture documents
+(second pass, 2026-12-16).
+
+**Recommendation.** None.
+
+**Who decides.** Maintainers of EoSim, ebuild and ePhysicalAI-PCB-Hardware-Designs.
+
+**Blocks.** EI04 result ownership; EI22; EB:B05.
 
 ## Already decided, not open
 

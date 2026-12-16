@@ -55,7 +55,7 @@ Current state on 2026-12-15:
    builds; it does not choose component versions. No other repository holds a
    competing runtime component pin.
 2. **Contract index authority.** There is one cross-project contract index
-   (`docs/ecosystem/contracts/contract-index.csv`, EC01–EC18). The contract index is
+   (`docs/ecosystem/contracts/contract-index.csv`, EC01–EC19). The contract index is
    published in embeddedos-org/.github docs/ecosystem/contracts/ until open decision
    OD-4 names a permanent home. Each row names exactly one authority, a `current_schema_ref` and a `ref_kind` (`existing`, `draft` or
    `none`). No two authorities sign the same semantic fact.
@@ -123,6 +123,7 @@ Negative:
 | Workflow guard: embeddedos-stack contains only allowlisted workflow files | `.github` reusable workflow guard in embeddedos-stack `pr-policy.yml` | EI18 |
 | Vendored-copy check: eApps contains no copied component trees; `apps.json` entries carry digest, signature and compatibility fields | eApps `ci.yml` | EI21 |
 | Portal generation: github.io stack pages are generated from embeddedos-stack manifests and contain no `eFab/blob/main` links | embeddedos-org.github.io `ci.yml` | EI01 |
+| Portal generation: embeddedos-org and `www.embeddedos.org` stack and compatibility pages are generated from embeddedos-stack manifests, and no hand-written pin disagrees with the manifest | embeddedos-org `ci.yml`; `www.embeddedos.org` `ci.yml` | EI01, EC08 |
 
 ## Supersedes and relations
 

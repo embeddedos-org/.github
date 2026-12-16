@@ -336,7 +336,7 @@ Current state of stage 10 on 2026-12-15, per repository:
 | --- | --- |
 | Purpose | Change the installed set safely. Device-side maintenance consumes an authenticated manifest, validates compatibility, resources, rollback floor and security epoch, stages to approved regions only, trial-boots against required function health, then confirms or recovers. |
 | Actors | Maintenance role (Z4 `updated`); boot (eBoot or a qualified upstream boot loader per target); operator for maintenance mode; release signer upstream only. |
-| Owning repos | eBoot (boot authentication, selection, recovery, handoff); eFirmware (image format integration and install); eos (payload side of the handoff); eSec (trust epoch and keys, target); embeddedos-stack (compatible sets and migrations). |
+| Owning repos | eBoot (boot authentication, selection, recovery, handoff); eFirmware (image format integration and install); eos (payload side of the handoff); eSec (trust epoch and keys, target); embeddedos-stack (compatible sets and migrations); eDB (data migration and restore of local state, register HW19). |
 | Inputs | Signed update and release record; current installed set; maintenance authorization. |
 | Outputs and artifacts | Confirmed compatible set or recovered authorized set; update ledger entry; incident record on failure. |
 | Contracts and ADRs | EC09, EC15 boot-handoff ABI, EC16 firmware image format, EC08, EC18. ADR-205, ADR-207, plus a per-target boot ADR (eBoot or upstream). Baseline flows F18 to F21 and F30. |
@@ -450,12 +450,18 @@ Each blocker below is a concrete gap found by a direct source check of the named
 32. **Stage 3 and 4: board descriptor authority is reversed.** eos, EoSim and eBoot descriptors carry no board ID, and the hardware repository names eos descriptors as its source of truth, against ADR-206. Fix: EI34.
 33. **Stage 7: licence and version metadata disagree.** Licence statements and version strings disagree within at least fourteen repositories. Fix: EI35, with EI16.
 34. **Stage 1: two portals or one.** The design keeps two generated portals, while a proposal in embeddedos-org.github.io would merge it into the website. Decide: [open decision 12](open-decisions.md).
+35. **All stages: capability register entries are allocated to nothing.** Most of the 292 register entries that name a repository have no backlog item, no deferral and no acceptance lane, and several owner columns disagree with the component catalog and diagrams (repository architecture documents, second pass, 2026-12-16). Fix: EI36.
+36. **Stages 5, 9 and 10: flows the matrix does not cover.** Bench programming and debug, engineering-tool model calls, pull-request CI, agent use of engineering MCP tools, application network egress, companion-device requests for physical output and silicon or fabric paths have no flow-matrix row, and "local IPC" names no binding. Fix: EI37.
+37. **Stage 1 and 2: repositories and subsystems with no catalog home.** Portals, documentation and education, optional applications, local LLM serving, the neural interface, hosted surfaces and several engineering subsystems have no component-catalog row and appear in no ecosystem diagram. Fix: EI38, with [open decision 13](open-decisions.md) for the agent runtime.
+38. **Stage 10: forbidden flows have no test lane.** No CI lane runs negative tests for flows F28 to F34, and the AI worker flows F04, F14 and F15 have no acceptance tests. Fix: EI39.
+39. **Stages 3 and 4: silicon and fabric work has no lane.** The build DAG has no RTL simulation, fabric-generation or bitstream lane, and the fabric bitstream has no contract row. Fix: EI40, with [open decision 15](open-decisions.md).
+40. **Design contradictions found by tracing repositories to the design.** Who owns interconnect and register descriptions (catalog versus diagram 09) and who orchestrates tests (register versus stage 5) is stated differently in different files; whether domain packages and optional applications may keep their own identity and security modules is not stated. Decide: [open decisions 14 to 16](open-decisions.md).
 
 ## Related documents
 
 - [architecture.md](architecture.md): planes, layers, zones and ownership.
 - [adoption-map.md](adoption-map.md): role, audited maturity and adoption actions for all 33 repositories.
-- [open-decisions.md](open-decisions.md): the twelve decisions this design records but does not make.
+- [open-decisions.md](open-decisions.md): the sixteen decisions this design records but does not make.
 - [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml): every backlog item cited above, with gates, owners, dependencies and acceptance criteria.
 - [contracts/contract-index.csv](contracts/contract-index.csv): EC01 to EC19 with producer, consumer, authority and current schema reference.
 - [baseline/flow-matrix.csv](baseline/flow-matrix.csv): baseline runtime flows F01 to F34.

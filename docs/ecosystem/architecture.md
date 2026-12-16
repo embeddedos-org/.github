@@ -183,7 +183,7 @@ The flow has two principal paths joined only by versioned artifacts, qualificati
 flowchart TB
   USER["Idea: developer, researcher or product team"] --> ST["Engineering entry: EoStudio, CLI, Web Lab proposed"]
   ST --> EB["ebuild planes EP0-EP6: discover, resolve, plan, execute"]
-  SPEC["Versioned contracts EC01-EC18 and profiles; home is open decision 4"] --> EB
+  SPEC["Versioned contracts EC01-EC19 and profiles; home is open decision 4"] --> EB
   COMP["embeddedos-stack composer: exact component locks"] --> EB
   EB --> HW["Hardware: ePhysicalAI-PCB-Hardware-Designs, ECAD, MCAD, V0-V4"]
   EB --> SW["Build: native SDKs, eos, firmware, AI, RTL"]
@@ -793,7 +793,7 @@ Qualify each exact operation. A stack is not necessarily installed on one proces
 
 EC02–EC06 and EC12–EC14 keep their v10.2 scope with producer, consumer and backlog links added. All six baseline drafts are mapped: profile-draft (EC01), observation-draft and request-result-draft (EC10), model-bundle-draft (EC11), release-support-draft (EC12) and media-buffer-draft (EC19, EI26).
 
-Rules: version each schema; mark mandatory vs optional extensions; unknown authority-critical fields fail closed; keep a compatibility matrix and golden fixtures. Generate C, Rust, Go, Python or TypeScript bindings where justified; deterministic serialization; distinguish byte hashes from value hashes. A breaking change keeps approved parallel versions or migrates with rollback or forward recovery; never silently rewrite native source. No two authorities sign the same semantic fact. Keep the v10 34 runtime connection flows in the baseline; EC01–EC18 are a cross-plane interface index, not additional runtime flows.
+Rules: version each schema; mark mandatory vs optional extensions; unknown authority-critical fields fail closed; keep a compatibility matrix and golden fixtures. Generate C, Rust, Go, Python or TypeScript bindings where justified; deterministic serialization; distinguish byte hashes from value hashes. A breaking change keeps approved parallel versions or migrates with rollback or forward recovery; never silently rewrite native source. No two authorities sign the same semantic fact. Keep the v10 34 runtime connection flows in the baseline; EC01–EC19 are a cross-plane interface index, not additional runtime flows.
 
 ## 7. Developer and website experience
 
@@ -1013,18 +1013,18 @@ The "Integration items" column lists exactly the backlog items whose `gates` fie
 
 | Gate or track | Main owners | Integration items | Exit evidence and sequence | Evidence per gate |
 | --- | --- | --- | --- | --- |
-| G0 truth, contracts, scopes | maintainers, embeddedos-stack, hardware, eSec, ebuild, .github | EI01, EI02, EI03, EI04, EI06, EI12, EI15, EI16, EI17, EI18, EI19, EI28, EI29, EI33, EI35; EB:B01, EB:B02a, EB:B02b, EB:B03 | Inventory reconciled to 33 with owners; open decisions 1–12 recorded; one workload, target and limits chosen; one hardware product at gate-mode PASS; EI15 findings fixed or owner-accepted for every candidate component; at least two CODEOWNERS per first-profile repository | `.github` `scheduled.yml:inventory-drift` (proposed); `docs.yml:claim-evidence` (proposed); ePhysicalAI `ci.yml:validate-gate` (proposed) |
+| G0 truth, contracts, scopes | maintainers, embeddedos-stack, hardware, eSec, ebuild, .github | EI01, EI02, EI03, EI04, EI06, EI12, EI15, EI16, EI17, EI18, EI19, EI28, EI29, EI33, EI35, EI36, EI38; EB:B01, EB:B02a, EB:B02b, EB:B03 | Inventory reconciled to 33 with owners; open decisions 1–12 recorded; one workload, target and limits chosen; one hardware product at gate-mode PASS; EI15 findings fixed or owner-accepted for every candidate component; at least two CODEOWNERS per first-profile repository | `.github` `scheduled.yml:inventory-drift` (proposed); `docs.yml:claim-evidence` (proposed); ePhysicalAI `ci.yml:validate-gate` (proposed) |
 | Early engineering release lane | ebuild, EoSim, .github | EI04, EI06, EI11a, EI22; EB:B01, EB:B02a, EB:B04, EB:B05, EB:B06, EB:B07 | Native fixture and truthful evidence; independent signed tool release; web and hardware are not prerequisites | ebuild `release.yml:release` (exists, failing; must be green); ebuild `ci.yml` native fixtures (TBD); EoSim `scheduled.yml:real-boot` (proposed) |
 | G1 board bring-up | eos, eBoot, eFirmware, EoSim, hardware | EI03, EI04, EI05, EI06, EI07, EI08, EI10, EI21, EI22, EI23, EI28, EI34; EB:B02b, EB:B05, EB:B11, EB:B12 | Selected real boot and driver; handoff and image fixtures; physical board; no native-kernel requirement for portable | eBoot `ci.yml` vector drift test (exists); eos `ci.yml:boot-params-conformance` (proposed) |
 | G2 control and storage | eos, hardware, EoSim | EI07, EI08, EI23, EI25; EB:B08, EB:B09, EB:B10 (separate stream) | Calibrated input and independent local authority; NAND, NOR or block geometry and power cuts where selected | TBD |
-| G3 connectivity and trust | eSec, eIPC, eNet, eos, eDB | EI08, EI09, EI19, EI20, EI21, EI30 | Authenticated peers and capabilities, replay and freshness, offline, outbox and restart, correct result semantics | TBD |
+| G3 connectivity and trust | eSec, eIPC, eNet, eos, eDB | EI08, EI09, EI19, EI20, EI21, EI30, EI37, EI39 | Authenticated peers and capabilities, replay and freshness, offline, outbox and restart, correct result semantics | TBD |
 | G4 lifecycle | eFirmware, eBoot, embeddedos-stack, eSec | EI05, EI08, EI10, EI27; EB:B13 | Coherent signed updates and recovery; wrong-target and power-cut tests; separate factory, maintenance and release authority | eFirmware and eBoot `ci.yml` image vectors (proposed) |
 | G5 intelligence (AI profile only) | eAI, eLLM, eDB, eos | EI09, EI20 | Real model admission, task quality, budget and interference, fallback; EB:B17 research adapters do not block a basic qualified model | eAI `ci.yml:admission-negative` (proposed) |
 | G6 reference product pilot | hardware, ebuild, EoStudio, EoSim, runtime, DX | EI11b; EB:B09, EB:B10, EB:B13, EB:B14 | ES01–ES07 for the profile; a real nonclinical partner; no market-fit claim from an internal demo | embeddedos-stack `ci.yml:superproject` (proposed) and `release.yml` |
 | G7 maintainability | release and support, embeddedos-stack, owner teams | EI12; EB:B18 | Rebuild, restore, repair and migrate; security drill; cost and staffing ledger | `scheduled.yml` drills (proposed) |
 | G8 funded LTS release | maintainers and Foundation governance | EI12; EB:B18 | Evidence for exact scope; support dates and funding; independent approval | `release.yml` signed release (TBD) |
 | G9 expansion | domain, enterprise, fleet and agent maintainers | EI14, EI21, EI24, EI26, EI31, EI32; EB:B15, EB:B16 | Qualify optional media, world models, agents, MCP, other targets and sites | TBD |
-| X1–X4 parallel research | epu, eFPGA, hardware, eAI, eos, EoSim | EI13; EB:B17 | Commodity benchmark, RTL and FPGA verification, ASIC feasibility and rights, silicon evidence; no initial release dependency | eFPGA `ci.yml:rtl-sim` (proposed) |
+| X1–X4 parallel research | epu, eFPGA, hardware, eAI, eos, EoSim | EI13, EI40; EB:B17 | Commodity benchmark, RTL and FPGA verification, ASIC feasibility and rights, silicon evidence; no initial release dependency | eFPGA `ci.yml:rtl-sim` (proposed) |
 
 ### 12.2 First 90 days (planning windows from authorization)
 
@@ -1056,7 +1056,7 @@ Preserve the 292 source entries exactly and update the alias and owner crosswalk
 | Renamed repositories and inventory | Update names; one inventory authority (open decision 1) | Inventory equals `gh repo list`; drift check in `scheduled.yml` |
 | Native and portable lanes | Retain two lanes | Same semantics and vectors, separate qualification results |
 | Independent releases and composer | Strengthen | Component release without composer dependency; immutable lock; green integrated build |
-| ebuild backlog | Preserve all 18 with namespace; add EI01–EI35 | Acyclic dependency graph; ownership and acceptance per item; no invented issue links |
+| ebuild backlog | Preserve all 18 with namespace; add EI01–EI40 | Acyclic dependency graph; ownership and acceptance per item; no invented issue links |
 | Security track (EI15) | Add at G0 | Components with open private P0/P1 findings stay out of every profile until fixed or owner-accepted |
 | Claims and evidence (EI16) | Add at G0 | Claim-evidence check green in `docs.yml`; listed false docs fixed; releases retitled |
 | Architecture doc set (EI17) | Add at G0, wave 1 | ebuild, ePhysicalAI-PCB-Hardware-Designs, EoSim, EoStudio, embeddedos-stack, eos, eBoot, eFirmware, eSec have the 8-file set with Mermaid and ADRs |
@@ -1128,7 +1128,7 @@ Negative checks that must pass: native import unchanged; failure and timeout lea
 
 ### 15.1 Decisions for maintainers
 
-Ratify roles and ADR-201..210 in the listed repositories. Decide the twelve open decisions in [open-decisions.md](open-decisions.md): inventory authority, eai-edge pin authority, Web Lab path, contract home, efab relocation, first physical MCU, gateway, sensor and EnviroSense board, named owners and release reviewer, `developer-stack` vs `devkit`, and the gateway workflow owner. Decide the supported host matrix and assign funding. Agree the pilot, quantitative budgets, upstream choices and support terms. Decide native kernel and epu research milestones independently. Keep standalone ebuild and the nonclinical reference product as two parallel value streams. Treat source-specified pilot targets as hypotheses. Do not create new repositories until equivalents and maintenance capacity are confirmed.
+Ratify roles and ADR-201..210 in the listed repositories. Decide the sixteen open decisions in [open-decisions.md](open-decisions.md): inventory authority, eai-edge pin authority, Web Lab path, contract home, efab relocation, first physical MCU, gateway, sensor and EnviroSense board, named owners and release reviewer, `developer-stack` vs `devkit`, and the gateway workflow owner. Decide the supported host matrix and assign funding. Agree the pilot, quantitative budgets, upstream choices and support terms. Decide native kernel and epu research milestones independently. Keep standalone ebuild and the nonclinical reference product as two parallel value streams. Treat source-specified pilot targets as hypotheses. Do not create new repositories until equivalents and maintenance capacity are confirmed.
 
 ## 16. Source references and package guide
 
@@ -1159,9 +1159,9 @@ Package guide (paths relative to this file):
 | [adoption-map.md](adoption-map.md) | All 33 repositories: maturity, ADRs to ratify, docs to add, backlog owned, actions |
 | [glossary.md](glossary.md) | H0–H4, HC0–HC4, AO01–AO08, G0–G9, X1–X4, HSI, Z0–Z6, EP0–EP6, EB:Bnn, ES01–ES07 and other terms |
 | [crosswalk.md](crosswalk.md) | Old to new names, ADR-101..114 to ADR-201..210 status, T01–T25 to EB and EI items |
-| [open-decisions.md](open-decisions.md) | The twelve decisions this edition does not make |
+| [open-decisions.md](open-decisions.md) | The sixteen decisions this edition does not make |
 | [backlog/](backlog/) | Ecosystem backlog (EB:B01–EB:B18, EI01–EI22) and the preserved original eBuild backlog |
-| [contracts/](contracts/) | EC01–EC18 index and the non-deployable EnviroSense example |
+| [contracts/](contracts/) | EC01–EC19 index and the non-deployable EnviroSense example |
 | [diagrams/](diagrams/) | Mermaid sources; the `.mmd` files are the source of truth for every diagram placeholder here |
 | [registry/](registry/) | Exact OS and tool seeds, unchanged |
 | [baseline/](baseline/) | The v10 specification, register, v10.1 review, catalogs, hardware reference, flow matrix, contract drafts and roadmap, updated to current names; conflicts with this design are listed in [crosswalk.md](crosswalk.md) |

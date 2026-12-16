@@ -25,7 +25,7 @@ item_schema:
   gates: list of G0-G9, X1-X4, early-lane
   depends_on: item IDs in this file
   adr_refs: org ADR-201..210, baseline ADR-101..114, or repo ADRs
-  contract_refs: EC01-EC18
+  contract_refs: EC01-EC19
   increment: ES01-ES07, a list when an item serves several increments, or null
   source_refs: v10 IDs, M-items, T-items, public audit IDs
   acceptance_criteria: list of testable statements
@@ -871,6 +871,7 @@ items:
     until scoped; record the eSkill-Pilot licence decision
   - Record the efab toolkit relocation decision (open decision 5); efab output is advisory
     only, never V0-V4 evidence (ES-04)
+  - The inventory authority carries, for each repository, its layer or plane, audited maturity and adoption variant
   evidence: null
   github_issue: embeddedos-org/embeddedos-stack#66
 - id: EI02
@@ -917,7 +918,7 @@ items:
   acceptance_criteria:
   - Map v10 IDs and EB:B01-B18; publish versioned references to domain-owned schemas; detect
     incompatible versions and circular dependencies.
-  - The contract index records producer, consumer, current_schema_ref and ref_kind for EC01-EC18
+  - The contract index records producer, consumer, current_schema_ref and ref_kind for EC01-EC19
     (contracts/contract-index.csv)
   - The contract and schema home is recorded as open decision 4; eos-specs does not exist
     and no new repository is created until the new-repo criteria are met
@@ -1268,6 +1269,7 @@ items:
   owner_repo:
   - ebuild
   - EoStudio
+  - eBooks
   backup_owner: null
   gates:
   - early-lane
@@ -1454,6 +1456,7 @@ items:
     open private security findings (EI15)
   - G0 exit records an admission status (admitted or not admitted) for each candidate profile
     component, without details
+  - The organisation CVD intake and CRA reporting process has a named owner and a public intake description that carries no finding details
   evidence: null
   github_issue: embeddedos-org/.github#56
 - id: EI16
@@ -1578,6 +1581,8 @@ items:
   - Required jobs use no continue-on-error and no || true
   - All lanes stay inside the allowlisted workflow files under the .github reusable-workflow-guard
     and approval gate; reusable calls point at workflows that exist (ENI-004)
+  - embeddedos-org committed media (about 81 MB) are added to the removal list, and the vendored-copy record covers the eOffice integration copies in eApps extensions/
+  - 'The architecture.md section 14 rule that .github holds the one canonical agent-standards set is carried out: duplicated scaffolds in component repositories are removed or generated'
   evidence: null
   github_issue: embeddedos-org/.github#58
 - id: EI19
@@ -1659,6 +1664,7 @@ items:
     runtime
   - 'EC11 eLLM adapter: eLLM implements the eAI model/task contract; the record states whether
     the llama.cpp backend in eAI stays as a fallback'
+  - EC11 states whether it covers domain and MCU model bundles (eFirmware board-profile model slot, on-device TFLite Micro in domain packages), and eFirmware's share of model management is defined
   evidence: null
   github_issue: embeddedos-org/eAI#199
 - id: EI21
@@ -1707,6 +1713,7 @@ items:
     transport-local in eIPC or moves to eSec or eDB, and moves the ones that move, with tests
   - 'ebuild functions that overlap other owners are recorded: integration/repos (embeddedos-stack),
     model/quantize (eAI), flash/monitor, system'
+  - The programming-owner decision covers every programming path present in component repositories, including vendor secure-boot provisioning and flashing tools in eos and the eBoot UART recovery install path
   evidence: null
   github_issue: embeddedos-org/eOffice#140
 - id: EI22
@@ -1775,6 +1782,7 @@ items:
   - Host unit tests and at least one board or emulator test cover timeout and error paths
   - eos local ADR-015, which says the HAL API does not change, is amended or superseded
   - No arbitrary MMIO from userspace agents; kernel or RTOS drivers by default
+  - Application callers of the eos display and touch HAL (eApps) are listed as affected callers
   evidence: null
   github_issue: embeddedos-org/eos#638
 - id: EI24
@@ -1907,6 +1915,7 @@ items:
   - Each release attaches checksums, an SBOM, provenance and an EC07 component manifest
   - Release titles and notes claim nothing beyond the attached evidence (EI16 rule)
   - A repository whose release path failed on its recent tags is recorded as having no working release path until one release succeeds
+  - The organisation rolling release branch and the sync job product repositories copy are placed in stage 7, and portals with tag-triggered release lanes get an ADR-204 release scope
   evidence: null
   github_issue: embeddedos-org/.github#60
 - id: EI28
@@ -1933,6 +1942,8 @@ items:
   - eFPGA
   - epu
   - embeddedos-org
+  - ePhysicalAI-PCB-Hardware-Designs
+  - eBrowser
   backup_owner: null
   gates:
   - G0
@@ -1981,6 +1992,7 @@ items:
   - EC01 lists eos's own eos.yaml reader as a consumer
   - EC03 names one authoritative receipt-verification implementation in ebuild
   - Every new row states producer, consumer, authority, schema reference, minimum semantics and a negative test
+  - 'The contract index also gains a row, or a recorded no-row decision, for (second architecture pass, 2026-12-16): the Z1 authorization decision, audit append and enrolment records; the eos simulation target spec and eos schema files consumed by ebuild; the efwtool command line; the eBoot payload firmware-services API and boot records; the eOffice HTTP API and the eosim Python API used by EoStudio plugins; interfaces eNet and .github publish; the MVP pipeline golden case; the eSyncBridge-Agents connector manifest and incident routing (EC12 link); the eAI accelerator-delegate to eos-driver interface; the eIPC/eFlow/eDB trace contract; the eIPC zero-copy tensor descriptor; the bounded state and storage contract of baseline diagram 03; the eFlow MCP tool surface; whether EC03 v1 receipts cover non-product CAD dataset items'
   evidence: null
   github_issue: embeddedos-org/embeddedos-stack#71
 - id: EI30
@@ -2002,6 +2014,12 @@ items:
   - www.embeddedos.org
   - embeddedos-org.github.io
   - eos-health
+  - eBooks
+  - EoStudio
+  - eFirmware
+  - EoSim
+  - eFPGA
+  - epu
   backup_owner: null
   gates:
   - G3
@@ -2018,6 +2036,7 @@ items:
   - The adoption map gives every repository a layer (L0 to L10) or plane (EP0 to EP6)
   - eVera's operating-mode names are mapped to Z0 to Z6 in the glossary or renamed
   - Each placement cites the repository paths it covers
+  - 'Zones are also assigned for: eBooks authoring and external publication; EoStudio hosted and enterprise surfaces; the device-side eFirmware install agent on gateway-less devices; EoSim hosted service, browser and mobile shells; a configured eFPGA fabric; epu tile classes (second architecture pass, 2026-12-16)'
   evidence: null
   github_issue: embeddedos-org/.github#62
 - id: EI31
@@ -2089,6 +2108,7 @@ items:
   - One owner is named for application installation and permission enforcement
   - The eApps catalog is derived from selected stack artifacts; images eApps does not own are removed or referenced by pin
   - Catalog entries carry digest, signature and compatibility fields (with EI21)
+  - The catalog has an admission rule for products from repositories outside embeddedos-org, application components adopt the EC17 status and error codes, and stage 10 states which forbidden flows apply to optional applications
   evidence: null
   github_issue: embeddedos-org/eApps#104
 - id: EI33
@@ -2123,6 +2143,7 @@ items:
   - Artifacts planned in epu that ADR-206 and EC11 assign elsewhere are moved to their owners or dropped
   - The eNet home-systems and EV-charging tracks are placed relative to ADR-209 (in scope, deferred or out of scope)
   - The eFirmware roadmap item on signature generation is reconciled with ADR-205 decision 1
+  - 'The ownership table also names a target owner, or ''retire'', for: the gateway MQTT broker configuration and ACL policy (catalog ''eIPC/upstream Mosquitto'', register A07 and I04, baseline diagram 04 node N); the eAI host HAL (platform/include/eai/hal_*.h) relative to the eos HAL (ADR-206); and the EAI-Min sensor manager, power manager, compression advisor, lite observability, KV memory and lite security modules'
   evidence: null
   github_issue: embeddedos-org/.github#63
 - id: EI34
@@ -2135,6 +2156,9 @@ items:
   - eos
   - EoSim
   - eBoot
+  - ebuild
+  - EoStudio
+  - eFirmware
   backup_owner: null
   gates:
   - G1
@@ -2152,6 +2176,7 @@ items:
   - eos, EoSim and eBoot board descriptors carry the board ID and a pinned hardware commit
   - Each consumer's ci.yml checks that the board ID resolves at the pinned commit
   - The hardware repository's boards/README.md stops naming eos descriptors as the source of truth
+  - ebuild descriptor and HSI derivation, EoStudio firmware and device-tree generators and eFirmware board profiles consume the board ID and are named EC04 consumers or producers
   evidence: null
   github_issue: embeddedos-org/ePhysicalAI-PCB-Hardware-Designs#152
 - id: EI35
@@ -2174,6 +2199,7 @@ items:
   - eos-health
   - embeddedos-org
   - embeddedos-org.github.io
+  - ePhysicalAI-PCB-Hardware-Designs
   backup_owner: null
   gates:
   - G0
@@ -2191,6 +2217,212 @@ items:
   - A repository without a LICENSE file adds one or states its rights explicitly
   evidence: null
   github_issue: embeddedos-org/eOffice#142
+- id: EI36
+  title: Capability register allocation and owner reconciliation
+  status: proposed
+  priority: P1
+  owner_role: .github design maintainers with embeddedos-stack and the maintainers of each register owner
+  owner_repo:
+  - .github
+  - embeddedos-stack
+  - eos
+  - eSec
+  - eDB
+  - eAI
+  - ebuild
+  - eNet
+  - EoSim
+  - ePhysicalAI-PCB-Hardware-Designs
+  - eFlow
+  - eIPC
+  - eFirmware
+  - eBoot
+  - eFPGA
+  - epu
+  - eApps
+  - eOffice
+  - eVera
+  - EoStudio
+  - eBooks
+  - eLLM
+  - eSyncBridge-Agents
+  backup_owner: null
+  gates:
+  - G0
+  depends_on: []
+  adr_refs:
+  - ADR-201
+  - ADR-203
+  contract_refs: []
+  increment: null
+  source_refs:
+  - Repository architecture documents, second pass 2026-12-16 (design-flow traceability tables and Gaps tables in each owner repository)
+  acceptance_criteria:
+  - Every one of the 292 capability-register entries is allocated to a backlog item, marked deferred with a trigger, or marked not applicable, and the allocation is recorded in the register JSON
+  - Register owner columns name current repositories (crosswalk section a); joint owners such as 'ebuild/eApps' (F03, S2-26, S2-27) and 'eOffice/eApps' (S2-41, S2-42) are split into one owner per deliverable
+  - 'Owner columns agree with the component catalog and diagrams: A11 and the eNet time cluster, AO01/AO04/AO07 and eVera, processor RTL entries and epu, HW23 to HW25 (no repository today), HW28/HW29 and architecture.md section 4.3, L07/HW26 (which bitstream), B01 eRegistry and the composer prototype, C12/S2-36 eDB audit sink against Z1 auditd and flow F17, E03 trace contract, C10 crypto provider scope for boot-loader verify-only primitives'
+  - 'EI33 is reconciled with the register: parts the register already assigns are not listed as unowned'
+  - Each allocated entry names the CI lane or bench record that will hold its acceptance evidence (ADR-208)
+  evidence: null
+  github_issue: embeddedos-org/.github#67
+- id: EI37
+  title: Flow-matrix extension for engineering-plane, application and companion-device flows
+  status: proposed
+  priority: P1
+  owner_role: .github design maintainers with eSec (authority) and the maintainers of each listed repository
+  owner_repo:
+  - .github
+  - eSec
+  - eIPC
+  - EoSim
+  - ebuild
+  - eVera
+  - eApps
+  - eOffice
+  - eBrowser
+  - eos-health
+  - epu
+  - eFPGA
+  - eos
+  backup_owner: null
+  gates:
+  - G3
+  depends_on:
+  - EI30
+  adr_refs:
+  - ADR-205
+  - ADR-207
+  contract_refs:
+  - EC10
+  - EC14
+  increment: null
+  source_refs:
+  - Repository architecture documents, second pass 2026-12-16 (design-flow traceability tables and Gaps tables in each owner repository)
+  acceptance_criteria:
+  - 'The flow matrix gains a row (source, destination, class, transport, required authority, negative acceptance), or a recorded decision that no row is needed, for: Z5 bench programming, debug and serial monitoring of a physical target; opt-in Z5 engineering-tool requests to a model provider; approval-gated pull-request CI and cross-repository reusable policy workflows; Z3 agent use of Z5 engineering MCP tools; Z3 optional-application network egress and L9 clients of the Z2 operator API; an optional agent acting on third-party home-automation or messaging services; agent model-provider routing outside eAI and eLLM; a phone or companion device requesting a physical output on a domain device; an on-chip AI tile to controller path; a configured FPGA fabric and its configuration-load path'
+  - Flows whose transport is 'local IPC' name their binding (eIPC or another) and diagram 06 shows it
+  - Each new row has a negative test owner, and annex edits are listed in baseline/ANNEX-CHANGES.md
+  evidence: null
+  github_issue: embeddedos-org/.github#68
+- id: EI38
+  title: Component catalog completion and diagram placement
+  status: proposed
+  priority: P1
+  owner_role: .github design maintainers with the maintainers of each listed repository
+  owner_repo:
+  - .github
+  - eBooks
+  - embeddedos-org
+  - embeddedos-org.github.io
+  - www.embeddedos.org
+  - eBrowser
+  - eLLM
+  - eNI
+  - eOffice
+  - eApps
+  - EoStudio
+  - EoSim
+  - eVera
+  - eSyncBridge-Agents
+  - eFlow
+  - embeddedos-stack
+  - eos
+  - ebuild
+  - eBoot
+  - epu
+  - eNet
+  - eos-health
+  - eos-aero
+  - ePhysicalAI-PCB-Hardware-Designs
+  - eDB
+  - eSec
+  backup_owner: null
+  gates:
+  - G0
+  depends_on:
+  - EI36
+  adr_refs:
+  - ADR-201
+  - ADR-207
+  contract_refs: []
+  increment: null
+  source_refs:
+  - Repository architecture documents, second pass 2026-12-16 (design-flow traceability tables and Gaps tables in each owner repository)
+  acceptance_criteria:
+  - 'The component catalog gains a cluster or row (implementation home, inputs to output, acceptance) or an explicit ''out of scope'' for: public portals, documentation, education and discovery (eBooks, embeddedos-org.github.io, www.embeddedos.org, embeddedos-org, the book pipeline, community entry points and link monitoring); optional applications (eBrowser, eOffice agent and context services, eApps service apps and storefront, a database-manager UI); local LLM serving (eLLM) relative to eAI; the neural interface (eNI); the agent runtime (after open decision OD-13); hosted and enterprise surfaces of EoStudio, EoSim and eVera; organisation security processes (CVD intake and CRA reporting)'
+  - 'Engineering subsystems with no design home are placed or retired: eFlow device code generator, EoSim cross-repository runners, the composer MVP pipeline and hardware-domain checks, eos services/os, services/linux and services/datacenter, the ebuild sdk header, eBoot platform hooks, epu software/sdk and sim, eNI unwired ML code, eNet radio and fieldbus studies, domain factory and calibration tooling, eRadar360 apps and service, register H10 redundancy (AeroSwift TMR voter)'
+  - The organisation release model (rolling release branch and the sync job product repositories copy) and the portal's tag-triggered release lane are placed in stage 7 with an ADR-204 release scope
+  - Diagrams 01, 02 and 06 show every repository that has a catalog row
+  - Each repository's docs/architecture design-flow traceability table (template rule 8) is updated when its row changes
+  evidence: null
+  github_issue: embeddedos-org/.github#69
+- id: EI39
+  title: Forbidden-flow negative-test lane and AI worker acceptance
+  status: proposed
+  priority: P1
+  owner_role: eos runtime and eSec maintainers with eAI, eLLM, eIPC and EoSim maintainers; .github for the CI lane
+  owner_repo:
+  - .github
+  - eos
+  - eAI
+  - eIPC
+  - eLLM
+  - eSec
+  - EoSim
+  backup_owner: null
+  gates:
+  - G3
+  depends_on:
+  - EI04
+  adr_refs:
+  - ADR-207
+  - ADR-208
+  contract_refs:
+  - EC06
+  - EC10
+  - EC11
+  increment: null
+  source_refs:
+  - Repository architecture documents, second pass 2026-12-16 (design-flow traceability tables and Gaps tables in each owner repository)
+  acceptance_criteria:
+  - A named CI lane runs negative tests for flows F28 to F34 on each reference profile and records typed results (ADR-208); the end-to-end flow stage 10 'jobs TBD' entry names the lane
+  - Every component the flow matrix names in a deny row has at least one negative test for that row
+  - The eos-aid model worker and flows F04, F14 and F15 have acceptance tests, including invalid-handle, timeout and mock-output rejection
+  - EC10 lists the flow F15 model-worker observation producers (eAI and eLLM workers)
+  evidence: null
+  github_issue: embeddedos-org/.github#70
+- id: EI40
+  title: Silicon and fabric lanes in the build and evidence flow
+  status: proposed
+  priority: P2
+  owner_role: epu and eFPGA maintainers with ePhysicalAI-PCB-Hardware-Designs, ebuild and EoSim maintainers
+  owner_repo:
+  - epu
+  - eFPGA
+  - ePhysicalAI-PCB-Hardware-Designs
+  - ebuild
+  - EoSim
+  backup_owner: null
+  gates:
+  - X1
+  - X2
+  depends_on:
+  - EI13
+  adr_refs:
+  - ADR-206
+  - ADR-208
+  contract_refs:
+  - EC04
+  increment: null
+  source_refs:
+  - Repository architecture documents, second pass 2026-12-16 (design-flow traceability tables and Gaps tables in each owner repository)
+  acceptance_criteria:
+  - Diagram 05 gains RTL simulation, fabric generation and bitstream lanes, and stages 3 and 4 name the epu and eFPGA evidence they consume
+  - The contract index has rows for the fabric configuration bitstream and its identity (fabric ID, resource-graph digest, bit mapping), the epu profile and roadmap data consumed by eFPGA, and the eFPGA host-integration descriptor
+  - Fabric-hosted accelerator IP is placed on the accelerator path, and flow F33's accelerator contract exists or the reference is removed
+  - The owner of interconnect and register descriptions follows open decision OD-15
+  evidence: null
+  github_issue: embeddedos-org/epu#8
 sequencing_amendments:
 - id: SEQ-01
   source: EB:B05 / EB:B11 / EI22

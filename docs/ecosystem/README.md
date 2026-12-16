@@ -55,7 +55,7 @@ Every backlog item has an issue in its primary owning repository (its `github_is
 | 3 | [architecture.md](architecture.md) | The full architecture: planes and layers, ownership, engineering and hardware planes, runtime, release scopes, evidence, execution plan |
 | 4 | [adoption-map.md](adoption-map.md) | What each of the 33 repositories ratifies, documents and owns |
 | 5 | [../../decisions/README.md](../../decisions/README.md) | The organisation ADR register and ADR-201 to ADR-210 |
-| 6 | [open-decisions.md](open-decisions.md) | The twelve decisions maintainers still have to make |
+| 6 | [open-decisions.md](open-decisions.md) | The sixteen decisions maintainers still have to make |
 | 7 | [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml) | Every work item with owner, gate, dependencies and acceptance criteria |
 | 8 | [contracts/contract-index.csv](contracts/contract-index.csv) | The 19 cross-project contracts EC01 to EC19 and their current bindings |
 | 9 | [glossary.md](glossary.md) and [crosswalk.md](crosswalk.md) | Acronyms, ID families and the map from older names and IDs |
@@ -69,10 +69,11 @@ Every backlog item has an issue in its primary owning repository (its `github_is
 | [end-to-end-flow.md](end-to-end-flow.md) | The organising flow chapter, stage by stage |
 | [adoption-map.md](adoption-map.md) | Per-repository adoption table for all 33 repositories |
 | [architecture-template.md](architecture-template.md) | Template for each repository's `docs/architecture/` set (adoption step 2) |
+| [design-traceability.md](design-traceability.md) | Index of each repository's design-flow traceability table (catalog, register, flow matrix, diagrams) and what tracing all repositories showed about the design |
 | [glossary.md](glossary.md) | Acronyms and ID families |
 | [crosswalk.md](crosswalk.md) | Historical names and IDs mapped to this edition |
-| [open-decisions.md](open-decisions.md) | Open decisions OD-1 to OD-12 |
-| [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml) | Unified backlog: EB:B01 to EB:B18 (EB:B02 split into EB:B02a and EB:B02b) and EI01 to EI35 (EI11 split into EI11a and EI11b) |
+| [open-decisions.md](open-decisions.md) | Open decisions OD-1 to OD-16 |
+| [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml) | Unified backlog: EB:B01 to EB:B18 (EB:B02 split into EB:B02a and EB:B02b) and EI01 to EI40 (EI11 split into EI11a and EI11b) |
 | [backlog/ebuild-original-backlog.yaml](backlog/ebuild-original-backlog.yaml) | The original eBuild backlog, unchanged |
 | [contracts/contract-index.csv](contracts/contract-index.csv) | Contract index EC01 to EC19 |
 | [contracts/envirosense-product.example.yaml](contracts/envirosense-product.example.yaml) | Unresolved draft product envelope for the EnviroSense reference product; not deployable configuration |

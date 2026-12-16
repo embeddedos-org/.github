@@ -13,7 +13,7 @@ This glossary defines every ID family and acronym used in the package. Each entr
 | L1-L10 | The ten stable runtime layers, from L1 silicon and physical to L10 domain applications. The IDs are unchanged from v10. | [architecture.md §1.2](architecture.md#12-stable-runtime-layers) |
 | EP0-EP6 | The seven ebuild engineering planes: EP0 experience, EP1 intent and discovery, EP2 planning, EP3 execution, EP4 engineering backends, EP5 verification, EP6 delivery. Formerly EB0-EB6; renamed so they never collide with backlog IDs. | [architecture.md §3](architecture.md#3-engineering-plane-ebuild-and-eostudio), [ADR-201](../../decisions/ADR-201-engineering-planes-separate-from-runtime-layers.md) |
 | EB:Bnn | An item from the original eBuild backlog (EB:B01 to EB:B18), always written with the `EB:` prefix. EB:B02 is split into EB:B02a and EB:B02b. A bare `Bnn` is a v10 register ID (for example register B01), never a backlog item. | [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml), [backlog/ebuild-original-backlog.yaml](backlog/ebuild-original-backlog.yaml) |
-| EI01-EI35 | Integration work items that cross repositories. EI11 is split into EI11a and EI11b. They are work items, not a new count of requirements. | [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml) |
+| EI01-EI40 | Integration work items that cross repositories. EI11 is split into EI11a and EI11b. They are work items, not a new count of requirements. | [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml) |
 | ES01-ES07 | EnviroSense increments, from host C to release and recovery. Formerly F01-F07; renamed because F01-F34 are baseline flow IDs. | [architecture.md §9](architecture.md#9-reference-product-envirosense), [end-to-end-flow.md](end-to-end-flow.md#envirosense-walk-through-es01-to-es07) |
 | EC01-EC19 | Cross-project contracts. EC15 to EC19 are new in this edition. | [contracts/contract-index.csv](contracts/contract-index.csv), [architecture.md §6.2](architecture.md#62-contracts-19-cross-project-interfaces) |
 | G0-G9 | Product gates from v10: G0 truth and architecture, G1 physical platform, G2 device baseline, G3 secure local link, G4 lifecycle, G5 intelligence (optional per product), G6 qualified pilot, G7 maintainability, G8 first long-term support decision, G9 expansion. | [baseline specification §17](baseline/EoS_v10_Engineering_Specification.md#17-delivery-roadmap-and-product-strategy), [architecture.md §12.1](architecture.md#121-gate-roadmap-capacity-dependent-no-calendar-promises) |
@@ -30,7 +30,7 @@ This glossary defines every ID family and acronym used in the package. Each entr
 | M01-M17 | Items of the v10.1 review. M06 and M17 are reported security defects tracked privately under EI15. | [baseline/EoS_v10_1_Review.md](baseline/EoS_v10_1_Review.md), [crosswalk.md](crosswalk.md) |
 | T01-T25 | Baseline roadmap items. The baseline 30/60/90-day plan is superseded by [architecture.md §12.2](architecture.md#122-first-90-days-planning-windows-from-authorization). | [baseline/roadmap.md](baseline/roadmap.md), [crosswalk.md](crosswalk.md) |
 | Register IDs | Capability register entries (292), for example `L1.H00`, `HW01`, `V1028` or `B01`. | [baseline/capability-register.md](baseline/capability-register.md) |
-| OD-1 to OD-12 | Open decisions this edition does not make; "open decision N" in the text means OD-N. | [open-decisions.md](open-decisions.md) |
+| OD-1 to OD-16 | Open decisions this edition does not make; "open decision N" in the text means OD-N. | [open-decisions.md](open-decisions.md) |
 | SEQ-01 to SEQ-09 | Sequencing amendments to the backlog order. | [backlog/ecosystem-backlog.yaml](backlog/ecosystem-backlog.yaml) |
 | ADR-NNN | Organisation-unique decision numbers. ADR-201 to ADR-210 are this edition (all Proposed); eos uses ADR-012 to ADR-019, eBoot ADR-020 to ADR-022, the v10 baseline ADR-101 to ADR-114; ADR-001 to ADR-011 are reserved. | [decisions/README.md](../../decisions/README.md) |
 | EFPGA-001 to EFPGA-009 | The eFPGA local decision series, prefixed so it does not collide with organisation numbers. | [decisions/README.md](../../decisions/README.md) |
@@ -101,6 +101,11 @@ The organisation scale has six levels, in order: Experimental, Alpha, Beta, Rele
 | EI33 | Owners for unassigned components and tracks | P1 | G0 |
 | EI34 | Board-ID derivation for board descriptors | P1 | G1 |
 | EI35 | Licence and version metadata consistency | P1 | G0 |
+| EI36 | Capability register allocation and owner reconciliation | P1 | G0 |
+| EI37 | Flow-matrix extension for engineering-plane, application and companion-device flows | P1 | G3 |
+| EI38 | Component catalog completion and diagram placement | P1 | G0 |
+| EI39 | Forbidden-flow negative-test lane and AI worker acceptance | P1 | G3 |
+| EI40 | Silicon and fabric lanes in the build and evidence flow | P2 | X1, X2 |
 
 ## EnviroSense increments
 
