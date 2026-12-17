@@ -119,14 +119,14 @@ def generated_files(
         raise GovernanceError(f"Unknown repositories: {', '.join(unknown)}")
     files: dict[Path, str] = {}
     wiki_dir = templates / "wiki-templates"
-    workflow_template = templates / "templates" / "workflows" / "linked-issue.yml"
+    workflow_template = templates / "templates" / "workflows" / "pr-policy.yml"
     for name in selected:
         entry = entries[name]
         for source in sorted(wiki_dir.glob("*.md")):
             files[Path(name) / "docs" / "wiki" / source.name] = render(
                 source.read_text(encoding="utf-8"), entry, policy_sha
             )
-        files[Path(name) / ".github" / "workflows" / "linked-issue.yml"] = render(
+        files[Path(name) / ".github" / "workflows" / "pr-policy.yml"] = render(
             workflow_template.read_text(encoding="utf-8"), entry, policy_sha
         )
     return files

@@ -1,0 +1,55 @@
+name: Workflow allowlist guard
+
+# Called from every repository's ci.yml:
+#
+#   workflow-guard:
+#     uses: embeddedos-org/.github/.github/workflows/reusable-workflow-guard.yml@master
+#
+# Fails when .github/workflows/ contains a file that governance/workflows.json
+# does not allow. The allowlist is read from this repository's master branch so
+# a policy change reaches every repository without editing each caller.
+
+on:
+  workflow_call:
+    inputs:
+      policy_ref:
+        description: Ref of embeddedos-org/.github to read the allowlist and checker from
+        type: string
+        required: false
+        default: master
+
+permissions:
+  contents: read
+
+jobs:
+  workflow-guard:
+    name: Workflow allowlist
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the calling repository's workflow files
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: .github/workflows
+          persist-credentials: false
+
+      - name: Check out the allowlist and checker
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: embeddedos-org/.github
+          ref: ${{ inputs.policy_ref }}
+          path: .workflow-policy
+          sparse-checkout: |
+            governance/workflows.json
+            scripts/check_workflow_allowlist.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Check workflow files against the allowlist
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: >-
+          python3 .workflow-policy/scripts/check_workflow_allowlist.py
+          --repo "$REPO_NAME"
+          --workflows-dir .github/workflows
+          --policy .workflow-policy/governance/workflows.json

@@ -12,7 +12,7 @@ All canonical product repos tag releases as `vMAJOR.MINOR.PATCH` (SemVer):
     v0.1.0    v0.2.0    v1.0.0    v1.0.1    v1.1.0-rc.1    v1.1.0
 
 Pre-release candidates use `-rc.N`. No other suffix is recognised by the
-`release.yml` workflow or by the `sync-release-branch.yml` workflow.
+`release.yml` workflow, including its `sync-release-branch` job.
 
 ### Documented exceptions (not in canon-13)
 
@@ -33,10 +33,10 @@ Every repo has exactly two long-lived branches:
 | Branch | What it is | Who writes to it |
 | --- | --- | --- |
 | `master` | Line of development. Every PR merges here. | Maintainers via PRs. |
-| `release` | Rolling pointer to the latest released `vX.Y.Z` tag. | The `sync-release-branch.yml` workflow only. **Never** push to it directly. |
+| `release` | Rolling pointer to the latest released `vX.Y.Z` tag. | The `sync-release-branch` job in `release.yml` only. **Never** push to it directly. |
 
-When a `vX.Y.Z` tag is pushed on `master`, the `sync-release-branch.yml`
-workflow force-updates `release` to point at the same commit. Tags are
+When a `vX.Y.Z` tag is pushed on `master`, the `sync-release-branch` job in
+`release.yml` force-updates `release` to point at the same commit. Tags are
 immutable; the `release` branch is a movable pointer.
 
 Consumers integrating with a product can pin to:
@@ -79,7 +79,7 @@ A repo's README declares which frameworks it claims to support.
 
 - **Licensing**
   - All source code: [MIT License](https://opensource.org/licenses/MIT) unless a
-    repo's `LICENSE` declares otherwise (`eCAD-Hardware-Products` is
+    repo's `LICENSE` declares otherwise (`ePhysicalAI-PCB-Hardware-Designs` is
     proprietary for the hardware schematics).
   - All documentation/books: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
@@ -93,8 +93,8 @@ Repos that do not ship their own override use these by default:
 - `.github/ISSUE_TEMPLATE/config.yml` — issue routing
 - `.github/PULL_REQUEST_TEMPLATE.md` — PR template
 - `.github/dependabot-template.yml` — dependabot config template
-- `.github/workflows/sync-release-branch.yml` — release-branch auto-sync
-- `.github/workflows/check-canon.yml` — canonical-product-list validator
+- `.github/workflows/release.yml` — reference `sync-release-branch` job (release-branch auto-sync)
+- `governance/workflows.json` — the workflow files each repository may have, enforced by `.github/workflows/reusable-workflow-guard.yml`
 
 ## Standards-compliance assertions
 

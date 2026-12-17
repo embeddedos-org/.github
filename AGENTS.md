@@ -15,8 +15,10 @@ the affected component.
   define their own files.
 - `.github/ISSUE_TEMPLATE/` and `.github/PULL_REQUEST_TEMPLATE.md` define the
   organization issue and pull request intake contract.
-- `.github/workflows/` contains this repository's checks and the reusable linked
-  issue policy.
+- `.github/workflows/` contains this repository's checks and the reusable
+  workflows other repositories call.
+- `governance/workflows.json` lists the only workflow files any repository may
+  have; `scripts/check_workflow_allowlist.py` enforces it.
 - `governance/repositories.json` is the authoritative repository registry;
   `governance/repositories.schema.json` defines its schema.
 - `scripts/community_governance.py` audits live settings and renders rollout
@@ -36,6 +38,14 @@ the affected component.
 - Preserve the exact trusted automation allowlist and fail closed for human pull
   requests that do not close a same-repository issue.
 - Pin reusable workflow consumers to a reviewed full commit SHA.
+- Do not add workflow files. Put a new job in one of the files allowed by
+  `governance/workflows.json` (`ci.yml`, `pr-policy.yml`, `codeql.yml`,
+  `scorecard.yml`, `scheduled.yml`, `release.yml`, `docs.yml`). A new file needs
+  an exception, with a reason, in that JSON file, approved by a maintainer.
+- On pull requests, CI/CD jobs must depend on `reusable-approval-gate.yml`
+  (`needs: approval`, `if: needs.approval.outputs.approved == 'true'`), so they
+  run only after an approving review. Only review-stage checks (the workflow
+  guard, the linked-issue policy) run before approval.
 - Treat `wiki-templates/` as canonical and `docs/wiki/` as its rendered `.github`
   snapshot. Keep all six pages synchronized.
 - The published GitHub Wiki is currently blocked because

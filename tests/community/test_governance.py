@@ -39,7 +39,7 @@ class GovernanceConfigurationTest(unittest.TestCase):
     def test_registry_has_exact_authoritative_repositories(self):
         expected = {
             ".github", "EoSim", "EoStudio", "eAI", "eApps", "eBoot", "eBrowser",
-            "eCAD-Hardware-Products", "eDB", "eFirmware", "eFlow", "eIPC", "eNI",
+            "ePhysicalAI-PCB-Hardware-Designs", "eDB", "eFirmware", "eFlow", "eIPC", "eNI",
             "eNet", "eOffice", "eSec", "eVera", "ebuild", "embeddedos-org",
             "embeddedos-org.github.io", "embeddedos-stack", "eos", "eos-aero",
             "eos-health", "eosllm", "www.embeddedos.org",
@@ -53,7 +53,7 @@ class GovernanceConfigurationTest(unittest.TestCase):
         entries = {entry["name"]: entry for entry in self.registry["repositories"]}
         private = {name for name, entry in entries.items() if entry["visibility"] == "private"}
         main = {name for name, entry in entries.items() if entry["default_branch"] == "main"}
-        self.assertEqual(private, {"eVera", "embeddedos-stack"})
+        self.assertEqual(private, {"embeddedos-stack", "www.embeddedos.org"})
         self.assertEqual(main, {"eos-health"})
 
     def test_trusted_bot_allowlist_is_exact(self):
@@ -77,7 +77,7 @@ class GovernanceConfigurationTest(unittest.TestCase):
 
     def test_workflow_never_checks_out_pull_request_code(self):
         reusable = (ROOT / ".github" / "workflows" / "linked-issue-policy.yml").read_text(encoding="utf-8")
-        caller = (ROOT / ".github" / "workflows" / "linked-issue.yml").read_text(encoding="utf-8")
+        caller = (ROOT / ".github" / "workflows" / "pr-policy.yml").read_text(encoding="utf-8")
         self.assertIn("repository: embeddedos-org/.github", reusable)
         self.assertIn("persist-credentials: false", reusable)
         self.assertNotIn("github.event.pull_request.head", reusable)
@@ -87,7 +87,7 @@ class GovernanceConfigurationTest(unittest.TestCase):
 
     def test_generator_dry_run_model_and_refusal_to_overwrite(self):
         files = MODULE.generated_files(self.registry, ROOT, "a" * 40, ["eos-health"])
-        workflow = files[Path("eos-health/.github/workflows/linked-issue.yml")]
+        workflow = files[Path("eos-health/.github/workflows/pr-policy.yml")]
         self.assertIn("@" + "a" * 40, workflow)
         self.assertIn("policy_ref: " + "a" * 40, workflow)
         self.assertEqual(sum(path.suffix == ".md" for path in files), 6)

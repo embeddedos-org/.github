@@ -1,0 +1,3 @@
+# Workflow files are limited by governance/workflows.json; changes need maintainer review.
+/.github/workflows/  @srpatcha
+/governance/         @srpatcha

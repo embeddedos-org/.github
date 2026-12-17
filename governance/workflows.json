@@ -1,0 +1,30 @@
+{
+  "$comment": "Allowed GitHub Actions workflow files for every embeddedos-org repository. Enforced by scripts/check_workflow_allowlist.py through .github/workflows/reusable-workflow-guard.yml, which each repository's ci.yml calls. Add a job to one of the allowed files instead of adding a file. An exception needs a reason and an owner-approved pull request to this file. Pull requests get CI/CD only after an approving review (reusable-approval-gate.yml); 'approval.trusted_bot_reviewers' lists the review bots whose approval counts, in addition to owners, members and collaborators.",
+  "allowed": {
+    "ci.yml": "Every push and pull-request check: build, test, lint, simulation, policy checks, and the workflow guard. On pull requests the CI/CD jobs wait for an approving review.",
+    "pr-policy.yml": "Pull-request metadata policy: linked-issue check and reviewer auto-assign.",
+    "codeql.yml": "CodeQL code scanning.",
+    "scorecard.yml": "OSSF Scorecard. Kept in its own file because Scorecard's publish_results restricts what the workflow may contain.",
+    "scheduled.yml": "Every cron-triggered job: nightly, weekly, sanity, drift checks.",
+    "release.yml": "Tag- and release-triggered jobs: build and publish releases, release-branch sync.",
+    "docs.yml": "Documentation and media: book PDF, promo video, GitHub Pages deploy."
+  },
+  "exceptions": {
+    ".github": {
+      "linked-issue-policy.yml": "Reusable workflow called by every repository's pr-policy.yml.",
+      "reusable-kev-scan.yml": "Reusable workflow offered to every repository.",
+      "reusable-sbom.yml": "Reusable workflow offered to every repository.",
+      "reusable-server-json.yml": "Reusable workflow called @master by EoSim, eLLM and eFlow.",
+      "reusable-workflow-guard.yml": "Reusable workflow that enforces this allowlist.",
+      "reusable-approval-gate.yml": "Reusable workflow that holds pull-request CI/CD until an approving review."
+    },
+    "ebuild": {
+      "_reusable-orchestrator.yml": "Reusable workflow called @v1 by EoStudio and eNI."
+    }
+  },
+  "approval": {
+    "trusted_bot_reviewers": [
+      "coderabbitai[bot]"
+    ]
+  }
+}

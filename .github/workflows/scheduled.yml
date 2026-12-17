@@ -1,5 +1,6 @@
-name: health-check
+name: Scheduled
 
+# Every cron-triggered job for this repository.
 on:
   schedule:
     # Weekly — Mondays 06:00 UTC
@@ -9,20 +10,19 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
+  # Was health-check.yml.
   linkinator:
     name: Crawl live sites for broken links
     runs-on: ubuntu-latest
+    concurrency:
+      group: health-check-${{ github.ref }}
+      cancel-in-progress: false
     steps:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-
       - name: Crawl developer portal
         run: |
           npx --yes linkinator@6 https://embeddedos-org.github.io \
@@ -31,7 +31,6 @@ jobs:
             --timeout 10000 \
             --retry \
             --retry-errors-count 2
-
       - name: Crawl org profile
         run: |
           npx --yes linkinator@6 https://github.com/embeddedos-org \
