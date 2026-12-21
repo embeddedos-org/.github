@@ -4,7 +4,7 @@
 
 <img src="https://raw.githubusercontent.com/embeddedos-org/eos/master/docs/book/cover.png" width="180" alt="EmbeddedOS">
 
-# EmbeddedOS
+# EoS
 
 ### An open-source, modular embedded operating system and the tools around it
 
