@@ -1,0 +1,177 @@
+# EnviroSense product envelope: illustrative EC01 draft instance (EoS v10.2.1, 2026-12-15).
+# EmbeddedOS (EoS) Research Foundation. PROPOSAL ONLY. NOT DEPLOYABLE.
+# Do not feed this file to any existing ebuild command; it is not supported syntax.
+# Every null below is deliberately unresolved and blocks plan execution or promotion
+# for the profiles that need it.
+schema: eos.ecosystem-product/v0-draft
+contract_ref: EC01
+version: 0.0.0-draft
+status: illustrative_unresolved_not_deployable
+supersedes_examples:
+  - ebuild.product/v1 example in sources/eBuild_v2_source.md
+  - v10.2 contracts/envirosense-product.example.yaml
+id: envirosense
+intended_use: nonclinical low-voltage environmental/equipment monitoring demonstration
+field_conventions:
+  location: every component uses `source` (path to the native file or directory).
+  applicability: every component uses `required_for` (list of profile IDs).
+  lock: one project lock; filename decided by EB:B03 (ebuild.lock today). It references
+    the stack.lock digest, stack.lock never references the project lock, and release.json
+    references both.
+components:
+  controller:
+    kind: firmware
+    backend: null  # West is only the ES02 virtual-fixture backend; unresolved until G0
+    source: firmware/west.yml
+    target_profile_ref: null
+    required_for:
+      - virtual-device
+      - physical-device
+      - device-gateway
+      - smart-monitor
+  gateway:
+    kind: system-image
+    backend: null
+    source: gateway/
+    target_profile_ref: null
+    required_for:
+      - device-gateway
+      - smart-monitor
+    units:
+      - name: eos-trustd
+        owner_repo: eSec
+        zone: Z1
+        depends_on: []
+        readiness: null
+        restart: null
+      - name: eos-auditd
+        owner_repo: eSec
+        zone: Z1
+        depends_on: []
+        readiness: null
+        restart: null
+      - name: eos-deviced
+        owner_repo: eos
+        zone: Z2
+        depends_on:
+          - eos-trustd
+        readiness: null
+        restart: null
+      - name: eos-eventd
+        owner_repo: eDB
+        zone: Z2
+        depends_on:
+          - mosquitto
+        readiness: null
+        restart: null
+      - name: eos-apid
+        owner_repo: null
+        zone: Z2
+        depends_on:
+          - eos-trustd
+          - eos-eventd
+        readiness: null
+        restart: null
+      - name: eos-updated
+        owner_repo: eFirmware
+        zone: Z4
+        depends_on:
+          - eos-trustd
+        readiness: null
+        restart: null
+      - name: mosquitto
+        owner_repo: null
+        zone: Z2
+        depends_on: []
+        readiness: null
+        restart: null
+    optional_units:
+      eos-aid: null
+      eos-contextd: null
+      eos-workflowd: null
+      eos-mcpd: null
+      eos-agentd: null
+  hardware:
+    kind: physical-design
+    source: hardware/circuit.yaml
+    authority: ePhysicalAI-PCB-Hardware-Designs
+    board_ref: null
+    validation_bundle_ref: null
+    rights_label: null
+    generation: deny_until_verified
+    required_for:
+      - physical-device
+      - physicalai-design
+  mechanical:
+    kind: enclosure
+    source: hardware/board.step
+    geometry_digest: null
+    required_for:
+      - physicalai-design
+  model:
+    kind: model-bundle
+    source: models/model.yaml
+    bundle_digest: null
+    signature_ref: null
+    required_for:
+      - smart-monitor
+profiles:
+  native-import:
+    required_operations:
+      - import
+      - native-build
+      - test
+  virtual-device:
+    required_operations:
+      - build
+      - virtual-boot
+      - unexpected-timeout-negative-test
+      - observe
+  physical-device:
+    required_operations:
+      - build
+      - authorized-flash
+      - boot
+      - observe
+      - recover
+      - offline
+  device-gateway:
+    required_operations:
+      - build
+      - boot
+      - observe
+      - recover
+      - offline
+  physicalai-design:
+    required_operations:
+      - validate-hardware
+      - protected-generation
+      - assembly-fit
+      - product-test
+  smart-monitor:
+    required_operations:
+      - actual-inference
+      - quality-eval
+      - resource-admission
+locks:
+  project_lock: null
+  stack_lock_digest: null
+  authorization: null
+verification: null
+release:
+  state: blocked_unresolved
+  signing_identity: null
+  evidence: []
+  policy_ref: null
+notes:
+  - All null fields must be resolved before applicable plan execution or promotion.
+    Do not feed this file to an existing eBuild CLI as supported syntax.
+  - No secret values, real flash addresses, board claims, fabrication authorization
+    or clinical/flight use.
+  - gateway.backend, controller.backend and controller target_profile_ref stay null until the first MCU,
+    gateway, sensor and board are chosen (open decision 6).
+  - eos-apid and mosquitto have no owning org repository yet; owner_repo is null.
+  - Profile IDs follow the v10.2.1 stack profiles; physical-kit and native-tools from
+    v10.2 are renamed physicalai-design and native-import. Whether developer-stack
+    replaces the planned devkit profile is open decision 8.
+  - A component with open private security findings (EI15) cannot enter any profile.

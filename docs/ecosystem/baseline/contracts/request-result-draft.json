@@ -1,0 +1,26 @@
+{
+  "schema": "eos.request-result.v1.proposed",
+  "request": {
+    "request_id": "example-not-executable",
+    "operation": "device.request_inspection",
+    "target": "bench-example",
+    "issuer_identity": null,
+    "task_id": null,
+    "boot_epoch": null,
+    "session_epoch": null,
+    "receiver_lease": null,
+    "expiry": null,
+    "expected_state": null,
+    "args": {},
+    "policy_decision_ref": null,
+    "approval_ref": null
+  },
+  "result": {
+    "request_id": "example-not-executable",
+    "status": "REJECTED",
+    "reason": "design_only_missing_authority",
+    "controller_epoch": null,
+    "actual_state_ref": null
+  },
+  "note": "Non-executable example; request without mandatory authority fields must be rejected."
+}

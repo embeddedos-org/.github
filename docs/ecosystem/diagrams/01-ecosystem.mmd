@@ -1,0 +1,16 @@
+flowchart TB
+  USER["Idea: developer, researcher or product team"] --> ST["Engineering entry: EoStudio, CLI, Web Lab proposed"]
+  ST --> EB["ebuild planes EP0-EP6: discover, resolve, plan, execute"]
+  SPEC["Versioned contracts EC01-EC19 and profiles; home is open decision 4"] --> EB
+  COMP["embeddedos-stack composer: exact component locks"] --> EB
+  EB --> HW["Hardware: ePhysicalAI-PCB-Hardware-Designs, ECAD, MCAD, V0-V4"]
+  EB --> SW["Build: native SDKs, eos, firmware, AI, RTL"]
+  HW --> EVID["Verify: hardware receipts, native tests, EoSim and HIL"]
+  SW --> EVID
+  EVID --> REL["Release: independent approval and signing in allowlisted release.yml"]
+  REL --> DEV["Deploy: provisioned device, gateway, optional fleet"]
+  DEV --> OPS["Operate: observed health, updates, repair"]
+  OPS --> TRI["Feedback: issue, ADR and authorized change"]
+  TRI --> USER
+  REL --> CAT["Developer portals: scoped compatibility and releases"]
+  SPEC --> DEV

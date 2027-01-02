@@ -1,0 +1,21 @@
+flowchart LR
+  E0["G0: inventory, contracts, ownership, security track EI15, claims EI16"] --> E1["G1-G2: real device, boot, storage and control"]
+  E1 --> E2["G3-G4: identity, link, lifecycle"]
+  E2 --> G6["G6: reference product pilot"]
+  E2 --> G5["G5: real AI, AI profile only"]
+  G5 -.->|"only when the AI profile is selected"| G6
+  G6 --> E4["G7-G8: reproduce, recover, funded LTS"]
+  E4 --> E5["G9: profile expansion"]
+  B0["EB:B01 and EB:B03: native baseline + schema"] --> B2A["EB:B02a: HardwareGenerationGate core coverage"]
+  B0 --> B1["EB:B04, EB:B05, EB:B07 + EI22: import, adapter, virtual MCU, DAG"]
+  B2A --> B1
+  B1 --> REL["EI06: independent tools release"]
+  REL --> P11["EI11a: standalone developer pilot"]
+  REL --> E1
+  R03["EI03: hardware rights and scope"] --> B2B["EB:B02b: hardware-scope admission and rights"]
+  B2A --> B2B
+  B2B --> B3["EB:B08: schematic evidence"]
+  B3 --> B4["EB:B09 and EB:B10: enclosure and Web Lab, proposed"]
+  B4 --> G6
+  P11 --> G6
+  X["X1-X4: native, epu, eFPGA research"] -.->|"only qualified outputs"| E5

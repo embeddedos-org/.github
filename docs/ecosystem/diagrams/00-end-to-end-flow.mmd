@@ -1,0 +1,63 @@
+flowchart TD
+  subgraph EPLANE["Engineering plane EP0-EP6, zone Z5"]
+    S1["1 Intent and discovery: Journey A import or Journey B new product"]
+    S2["2 Engineering plan EP0-EP3: envelope, resolve, immutable plan and lock"]
+    G0{"G0 truth gate: inventory, contracts, owners, rights, EI15 security track"}
+    S3["3 Hardware design and validation: hardware-owned V0-V4 workspace"]
+    V04{"Exactly one PASS for each of V0-V4 and execution complete?"}
+    HGG{"HardwareGenerationGate: request matches pinned bundle, rights and scope valid?"}
+    DENY["Deny: no protected callback, no output, no cache restore"]
+    S4["4 Native build EP4: native tools through ebuild adapters"]
+    S5["5 Verification EP5: native tests, EoSim, HIL, typed receipts"]
+    EV{"Required receipts present, fresh, bound to bytes and PASS?"}
+    S6["6 Composition: embeddedos-stack locks and profiles"]
+    S7["7 Release EP6: candidate, SBOM, provenance, release record"]
+    REL{"Independent reviewer approves and signer policy passes?"}
+    CAND["Candidate only: no release or production authorization"]
+  end
+  subgraph RPLANE["Runtime plane L1-L10, zones Z0-Z4 and Z6"]
+    S8["8 Factory and provisioning: work order, programming, identity enrolment"]
+    FAC{"Target identity, fixture, operator and artifact digest verified?"}
+    STOP["Stop: no programming, no enrolment"]
+    S9["9 Deploy: device D and gateway G profiles"]
+    S10["10 Operate: local control authority, trust zones, observability"]
+    S11["11 Update and recovery: staged install and trial boot"]
+    UPD{"Compatible, authorized, rollback floor kept, trial health PASS?"}
+    RECOV["Recover to the authorized compatible set"]
+  end
+  subgraph CHANGE["Change control, cross-cutting"]
+    S12["12 Feedback and change: issue, triage, ADR, revised plan"]
+  end
+  S1 --> S2
+  S2 --> G0
+  G0 -->|"independent tool scope"| S4
+  G0 -->|"physical design or integrated scope"| S3
+  S3 --> V04
+  V04 -->|"no: stays a draft"| S3
+  V04 -->|"yes: immutable bundle"| HGG
+  HGG -->|"no"| DENY
+  DENY --> S3
+  HGG -->|"yes: protected generation"| S4
+  S4 --> S5
+  S5 --> EV
+  EV -->|"no: blocked, never promoted"| S4
+  EV -->|"yes: integrated stack scope"| S6
+  EV -->|"yes: tool or design kit scope"| S7
+  S6 --> S7
+  S7 --> REL
+  REL -->|"no"| CAND
+  CAND --> S12
+  REL -->|"yes: signed first install"| S8
+  REL -->|"yes: signed update"| S11
+  S8 --> FAC
+  FAC -->|"no"| STOP
+  FAC -->|"yes"| S9
+  S9 --> S10
+  S10 -->|"maintenance window"| S11
+  S11 --> UPD
+  UPD -->|"yes: confirm set"| S10
+  UPD -->|"no"| RECOV
+  RECOV --> S10
+  S10 -->|"incident or new requirement"| S12
+  STOP --> S12
+  S12 -->|"revised spec, ADR and new plan"| S2

@@ -1,0 +1,23 @@
+{
+  "schema": "eos.observation.v1.proposed",
+  "event_id": "illustrative-device-epoch-1",
+  "source_device": "bench-example",
+  "boot_epoch": "example-epoch",
+  "sequence": 1,
+  "kind": "equipment.temperature",
+  "value": 25.0,
+  "unit": "degC",
+  "observed_time": {
+    "monotonic_ns": 1000000000,
+    "clock_domain": "device-boot-example",
+    "wall_utc": null,
+    "uncertainty_ns": null
+  },
+  "valid_for_ms": 1000,
+  "quality": "illustrative_only",
+  "calibration_digest": null,
+  "model_digest": null,
+  "access_class": "nonclinical_demo",
+  "provenance_ref": null,
+  "valid_for_control": false
+}

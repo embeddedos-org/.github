@@ -82,3 +82,32 @@ def test_renamed_hardware_repo_name_is_flagged_outside_changelog(tmp_path):
         "See ePhysicalAI-PCB-Hardware-Designs for board designs.\n", encoding="utf-8")
     proc = _run(repo)
     assert proc.returncode == 0, proc.stdout
+
+
+def test_evera_is_an_active_product_and_not_flagged(tmp_path):
+    # eVera was reinstated as an active, optional component on 2026-12-15.
+    repo = _make_repo(tmp_path / "work")
+    (repo / "docs" / "roster.md").write_text(
+        "eVera is the optional local-first agent UI.\n", encoding="utf-8")
+    proc = _run(repo)
+    assert proc.returncode == 0, proc.stdout
+
+
+def test_ecosystem_crosswalk_and_baseline_may_name_renamed_repos(tmp_path):
+    repo = _make_repo(tmp_path / "work")
+    (repo / "docs" / "roster.md").write_text("Thirteen products.\n", encoding="utf-8")
+    eco = repo / "docs" / "ecosystem"
+    (eco / "baseline").mkdir(parents=True)
+    (eco / "crosswalk.md").write_text(
+        "| eCAD-Hardware-Products | ePhysicalAI-PCB-Hardware-Designs |\n", encoding="utf-8")
+    (eco / "baseline" / "spec.md").write_text(
+        "Historical: eHardware-Designs-Products.\n", encoding="utf-8")
+    proc = _run(repo)
+    assert proc.returncode == 0, proc.stdout
+
+    # The same names elsewhere in docs/ecosystem are still flagged.
+    (eco / "architecture.md").write_text(
+        "See eCAD-Hardware-Products.\n", encoding="utf-8")
+    proc = _run(repo)
+    assert proc.returncode == 1, proc.stdout
+    assert "docs/ecosystem/architecture.md:1" in proc.stdout.replace("\\", "/")

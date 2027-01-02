@@ -1,0 +1,13 @@
+flowchart TD
+  DRAFT["Untrusted draft or existing source"] --> CHECK["Hardware owner: validation workspace"]
+  CHECK --> RECEIPT["Immutable bundle, exact V0-V4 results and evidence"]
+  RECEIPT --> GATE{"EB:B02a HardwareGenerationGate: requested ID matches pinned bundle, digests match, all required PASS?"}
+  GATE -->|"No"| DENY["Deny: no protected callback, output or cache restore"]
+  GATE -->|"Yes"| RIGHT{"EB:B02b: rights, scope and execution permission valid per EI03?"}
+  RIGHT -->|"No"| DENY
+  RIGHT -->|"Yes"| STAGE["Authorized isolated candidate generation"]
+  STAGE --> OUT["Validate outputs, recheck binding, atomic promote"]
+  OUT --> SIGN{"Independent product release policy passes?"}
+  SIGN -->|"No"| LAB["Candidate only; no release or production authorization"]
+  SIGN -->|"Yes"| PKG["Signed release manifest; separate factory or flash approval"]
+  DRAFT --> PREVIEW["Separate local preview: not a hardware authorization"]

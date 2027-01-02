@@ -1,0 +1,16 @@
+flowchart LR
+  RES["Resolve project + target + exact lock"] --> HSI["Pinned HSI and board bindings"]
+  RES --> ENV["Pinned host, tools and SDK"]
+  HSI --> FW["Firmware native build"]
+  ENV --> FW
+  ENV --> OS["Linux image, optional profile"]
+  ENV --> ML["Model build, optional"]
+  HSI --> HGG["Verified V0-V4 bundle + HardwareGenerationGate"]
+  HGG --> CAD["Approved hardware + enclosure exports"]
+  FW --> VERIFY["Declared test suites + artifact manifests"]
+  OS --> VERIFY
+  ML --> VERIFY
+  CAD --> VERIFY
+  VERIFY --> REL["Release candidate + SBOM + provenance"]
+  REL --> APPROVE["Independent review and signature"]
+  APPROVE --> LOCK["Published release + exact compatibility record"]

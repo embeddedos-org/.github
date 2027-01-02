@@ -1,0 +1,16 @@
+flowchart LR
+  SPEC["Contract index: interim .github docs/ecosystem/contracts until open decision 4; eos-specs not created"] --> HW["ePhysicalAI-PCB-Hardware-Designs + epu + eFPGA"]
+  SPEC --> RT["eos, eBoot, eFirmware, eNet, eIPC, eSec"]
+  SPEC --> AI["eAI, eLLM, eDB, eFlow, eVera"]
+  SPEC --> BUILD["ebuild: plans, adapters, native build"]
+  HW --> BUILD
+  RT --> BUILD
+  AI --> BUILD
+  IDE["EoStudio"] --> BUILD
+  LOCK["embeddedos-stack composer: pins exact versions"] --> BUILD
+  BUILD --> SIM["EoSim and owner test tools"]
+  SIM --> REV["Independent approval and release"]
+  REV --> DEP["Selected stack artifact"]
+  DEP --> PORTAL["eApps, docs and portals: verified catalog"]
+  ADR["Org ADR register: embeddedos-org/.github decisions"] -.->|"ratified per repo"| BUILD
+  ADR -.->|"composition ADRs ratified"| LOCK

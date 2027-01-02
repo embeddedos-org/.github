@@ -1,0 +1,33 @@
+{
+  "schema": "eos.profile.v0.proposed",
+  "status": "design_only",
+  "profile": "D+G",
+  "intended_use": "nonclinical_equipment_monitoring",
+  "hardware": {
+    "device_part": null,
+    "revision": null,
+    "gateway_part": null,
+    "gateway_revision": null,
+    "bom_sha256": null,
+    "storage_media": null,
+    "hsi_revision": null
+  },
+  "substrates": {
+    "device": "Zephyr candidate",
+    "gateway": "Yocto Linux candidate",
+    "boot_choice": null
+  },
+  "component_locks": [],
+  "required_capabilities": [],
+  "resource_budgets": {
+    "control_period_us": null,
+    "deadline_us": null,
+    "ram_bytes": null,
+    "flash_bytes": null,
+    "max_event_queue": null
+  },
+  "authority_policy_digest": null,
+  "evidence_refs": [],
+  "support_record_id": null,
+  "promotion_allowed": false
+}

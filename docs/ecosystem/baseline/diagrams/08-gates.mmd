@@ -1,0 +1,16 @@
+flowchart LR
+  G0[Truth G0] --> G1[Platform G1]
+  G1 --> G2[Device G2]
+  G2 --> G3[Secure link G3]
+  G3 --> G4[Lifecycle G4]
+  G4 --> G6[Pilot G6]
+  G4 --> G5[AI G5 if required]
+  G5 --> G6
+  G6 --> G7[Maintainability G7]
+  G7 --> G8[Funded LTS G8]
+  G8 --> G9[Qualified expansion G9]
+  G0 --> X1[EPU study X1]
+  X1 --> X2[FPGA X2]
+  X2 --> X3[Conditional ASIC X3]
+  X3 --> X4[Actual silicon X4]
+  X4 -.-> G9

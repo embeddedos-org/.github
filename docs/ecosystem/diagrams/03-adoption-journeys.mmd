@@ -1,0 +1,14 @@
+flowchart TD
+  ENTRY["No account required"] --> EXIST["Import existing native project"]
+  ENTRY --> REMIX["Open or remix PhysicalAI-CAD example, proposed"]
+  EXIST --> PROBE["Read-only detect + doctor + overlay preview"]
+  PROBE --> NATIVE["Native build and test: no EoS dependency"]
+  REMIX --> RIGHTS{"Design marked redistributable by EI03?"}
+  RIGHTS -->|"No"| VIEW["View-only board"]
+  RIGHTS -->|"Yes"| DRAFT["Local draft schematic, BOM and 3D view"]
+  DRAFT --> VAL["Hardware-owned validation pipeline"]
+  VAL -->|"Exact V0-V4 PASS and rights"| GEN["Protected generation via HardwareGenerationGate"]
+  VAL -->|"Non-pass"| DRAFT
+  GEN --> NATIVE
+  NATIVE --> EVAL["Optional EoS modules, virtual target, physical target"]
+  EVAL --> REL["Qualified profile + signed release when eligible"]

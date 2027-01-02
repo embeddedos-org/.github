@@ -1,0 +1,37 @@
+{
+  "schema": "eos.support-record.v1.proposed",
+  "status": "design_only",
+  "release_id": null,
+  "profile_id": null,
+  "intended_use": "nonclinical_monitoring",
+  "hardware_revision": null,
+  "boot_digest": null,
+  "os_bsp_driver_digest": null,
+  "services_lock_digest": null,
+  "model_bundle_digests": [],
+  "policy_digest": null,
+  "data_schema_version": null,
+  "toolchain_digest": null,
+  "test_report_refs": [],
+  "dependencies": [],
+  "support": {
+    "tier": "proposed_standard_lts",
+    "ga_date": null,
+    "support_end": null,
+    "primary_maintainer": null,
+    "backup_maintainer": null,
+    "approved_funding": null,
+    "migration_plan": null,
+    "incident_contact": null
+  },
+  "drills": {
+    "offline_rebuild": false,
+    "spare_restore": false,
+    "offline_operation": false,
+    "trust_renewal": false,
+    "model_backend_substitution": false,
+    "data_migration": false,
+    "succession": false
+  },
+  "promotion_allowed": false
+}

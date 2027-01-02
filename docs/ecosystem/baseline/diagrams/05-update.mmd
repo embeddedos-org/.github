@@ -1,0 +1,19 @@
+stateDiagram-v2
+  [*] --> Discovered
+  Discovered --> Staged
+  Staged --> Authenticated
+  Authenticated --> Compatible
+  Compatible --> Tested
+  Tested --> AuthorizedMaintenance
+  AuthorizedMaintenance --> Trial
+  Trial --> Confirmed: required health passes
+  Confirmed --> Committed
+  Staged --> Rejected: invalid or unavailable
+  Authenticated --> Rejected: incompatible
+  Trial --> Recovery: failed health or power interruption
+  Recovery --> AuthorizedPrevious: verify eligible fallback
+  Recovery --> ForwardRecovery: schema or security barrier
+  AuthorizedPrevious --> [*]
+  ForwardRecovery --> [*]
+  Committed --> [*]
+  Rejected --> [*]
