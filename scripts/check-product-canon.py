@@ -39,6 +39,10 @@ EXCLUDE_DIR_NAMES = {
     # precisely in order to ban them, so it can never satisfy the canon.
     # Excluded rather than rewritten — see issue #2.
     'audit-2026-05',
+    # Dated audit record (2026-12-15) of every live repository, including
+    # ones the canon drops (eVera) and repo counts, so it cannot follow the
+    # product canon either.
+    'audit-2026-12',
 }
 EXCLUDE_PATH_FRAGMENTS = (
     'tests/screenshots',
